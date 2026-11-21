@@ -1,0 +1,61 @@
+# Stato del progetto MiniPLE – traccia A
+
+Aggiornato: sabato 21/11/2026, 12:10
+
+## Fatto
+
+### Analisi (verificata sul codice v1.0.2 e sui log storici)
+- Letti `AGENTS.md`, `docs/PROTOCOL.md`, `docs/TRACKS.md` (A), `docs/BASELINE.md`, `docs/DELIVERABLES.md`, `docs/SETUP.md`, `train.py`, `muon.py`, `scripts/train.sh`.
+- `check_starter.py` e `verify_artifacts.py --checkpoints none`: **PASS** (CPU, nessun download).
+- Correzioni rispetto alle ipotesi iniziali:
+  - Il mini-corpus **150M/50M/100M non è valido**: i cicli del mix non si chiudono. Si usa **140M/60M/100M**, con le stesse proporzioni della run completa (70/30/50%).
+  - `train.sh` accetta solo `--resume`: per cambiare LR, weight decay o cooldown va modificato il launcher.
+  - Muon applica w ← w·(1 − lr·wd): alzare l'LR alza anche il weight decay effettivo. Da qui l'ablation con lr·wd costante.
+  - Il resume controlla LR, warmup e budget, ma non la forma del decadimento: i branch del cooldown da `stage1_end.pt` sono possibili senza disattivare controlli. **Da confermare con un test.**
+  - Tempi dal log storico: ~7,3 h fino a `stage1_end.pt` + ~3,6 h di cooldown (il cooldown è più lento per step: softmax completa).
+  - Errore standard dei benchmark storici: 0,5–1,3 punti. Differenze più piccole non sono risolvibili.
+- Citazioni verificate (abstract): Hägele et al. 2024 (1−√ meglio di lineare), Bergsma et al. 2025 (decadimento lineare a 0), Bjorck et al. 2025 (LR ottimale cala con l'orizzonte), Wang & Aitchison 2025 (weight decay come media mobile esponenziale).
+
+### Decisioni del gruppo (20/11)
+- **Studio principale:** forma del cooldown (1−√ contro lineare) + ablation sul punto finale (0 contro 10%), con branch da `stage1_end.pt` di C0.
+- **Studio secondario:** moltiplicatore k dell'LR di picco; ablation con lr·wd costante.
+- **Soglia:** δ = max(0,005 nats; 3·ε), con ε = |CE(C0) − CE(C1)|.
+
+### Repo `MaxTheOne05/MiniPLE`
+- `main` = v1.0.2 del prof (`ab78ea3`), invariata, con la storia completa.
+- [PR #1](https://github.com/MaxTheOne05/MiniPLE/pull/1) `setup/structure` (solo documenti): bozza `templates/PROPOSAL.md`, `experiments/LEDGER.md`, `experiments/README.md`, `experiments/PLAN.md`, `analysis/README.md`, questo file.
+- Clone locale in `C:\Users\massi\Desktop\FDS\Exam\Project\MiniPLE`, collegato a Claude (lettura, scrittura, cancellazione).
+- **Nessuna modifica al codice, nessuna run, nessuna spesa GPU.**
+
+## Le run in breve
+
+| Run | Cosa | Ruolo |
+|---|---|---|
+| C0 | Modello del prof invariato, da zero, sui nostri dati, 2.999.910.400 token (~11 h su 3090) | Controllo + tronco comune (`stage1_end.pt` a 2,1B token) |
+| C1 | Branch da `stage1_end.pt`, cooldown lineare → 0 | Misura del rumore ε |
+| T1 | Branch, cooldown 1−√ → 0 | Ipotesi H1 (forma) |
+| T2 | Branch, cooldown lineare → 10% | Ablation H2 (punto finale) |
+| T3 | Branch, 1−√ → 10% (opzionale) | Completa il disegno 2×2 |
+
+## Prossimi passi
+
+| # | Cosa | Chi | Quando |
+|---|---|---|---|
+| 1 | Push dei tag: `git fetch https://github.com/spindro/miniple-challenge.git --tags` e poi `git push origin --tags` | Massimo | Oggi |
+| 2 | Revisione e merge della PR #1 | Gruppo | Oggi/domani |
+| 3 | PR `feat/decay-shape`: forma e punto finale del cooldown in `train.py`, variabili d'ambiente in `train.sh` (LR, MUON_LR, WEIGHT_DECAY, DECAY_SHAPE, DECAY_FLOOR), test sullo schedule; i predefiniti restano quelli del prof | Claude | Oggi |
+| 4 | 3060: WSL2 + Python 3.12, `bash scripts/install.sh`, `check_starter`, `verify_artifacts`, unit test | Gruppo (comandi preparati da Claude) | Oggi |
+| 5 | Mini-corpus: `prepare_data.py --out-dir data/mini_200m --stage1-tokens 140000000 --decay-tokens 60000000 --mix-start-tokens 100000000` | Gruppo (CPU) | Oggi |
+| 6 | Account Vast.ai o Runpod: limite di spesa, chiave SSH, disco persistente | Gruppo | Oggi |
+| 7 | ⚠ **C0**: affitto 3090, `install.sh`, `prepare_data.py` (~6 GB), `--validate-data-only`, hash nel registro, lancio da v1.0.2 in `tmux` (~11 h, ~3–4 $) | Serve l'approvazione di Massimo | Stasera |
+| 8 | 3060: misura di velocità e memoria, test di resume e branch sul mini-corpus | Gruppo + Claude | Domenica |
+| 9 | Proposta finale, poi tag `proposal-v1` **prima** di qualunque risultato dei branch | Massimo + Claude | Domenica |
+| 10 | Presentazione | Gruppo | Lunedì 23 |
+| 11 | ⚠ Branch C1, T1, T2 (+T3), ~3,7 h ciascuno; benchmark sulla 3060 | Approvazione | Mar 24 – Mer 25 |
+| 12 | ⚠ Studio LR (pilot sulla 3060, poi k* e ablation 2 × 11 h) oppure secondo seed | Approvazione | Gio 26 – Dom 29 |
+| 13 | Analisi, grafici, report, checkpoint e hash | Gruppo + Claude | Lun 30 – Mer 2/12 |
+
+## Domande aperte
+- La proposta va scritta in inglese o in italiano?
+- Usiamo Vast.ai o Runpod?
+- Chi segue l'infrastruttura (affitto e lancio delle run)?
