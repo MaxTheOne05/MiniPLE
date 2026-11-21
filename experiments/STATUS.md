@@ -1,6 +1,6 @@
 # Stato del progetto MiniPLE – traccia A
 
-Aggiornato: sabato 21/11/2026, 12:10
+Aggiornato: sabato 21/11/2026, pomeriggio
 
 ## Fatto
 
@@ -11,7 +11,12 @@ Aggiornato: sabato 21/11/2026, 12:10
   - Il mini-corpus **150M/50M/100M non è valido**: i cicli del mix non si chiudono. Si usa **140M/60M/100M**, con le stesse proporzioni della run completa (70/30/50%).
   - `train.sh` accetta solo `--resume`: per cambiare LR, weight decay o cooldown va modificato il launcher.
   - Muon applica w ← w·(1 − lr·wd): alzare l'LR alza anche il weight decay effettivo. Da qui l'ablation con lr·wd costante.
-  - Il resume controlla LR, warmup e budget, ma non la forma del decadimento: i branch del cooldown da `stage1_end.pt` sono possibili senza disattivare controlli. **Da confermare con un test.**
+  - Branch del cooldown da `stage1_end.pt`: **verificato** (PR #2, `scripts/check_cooldown_branch.py`, CPU fp32, modello reale da 146,5M su token sintetici). Run di controllo fatta con il `train.py` della v1.0.2 invariato, come sarà C0. Risultati:
+    - un branch lineare dallo `stage1_end.pt` riproduce il controllo esattamente: |ΔCE| = 0 e pesi identici;
+    - un branch 1−√ viene accettato da tutti i controlli e l'LR registrato segue 1−√ dal primo update del cooldown;
+    - cambiare il cooldown a metà viene rifiutato (controllo nuovo);
+    - un LR di picco diverso viene ancora rifiutato (dal controllo sullo stato dell'ottimizzatore Muon).
+    - Manca la stessa prova sulla 3060 (`--gpu`: bf16, FlashAttention, Liger), dove A e B possono differire di poco.
   - Tempi dal log storico: ~7,3 h fino a `stage1_end.pt` + ~3,6 h di cooldown (il cooldown è più lento per step: softmax completa).
   - Errore standard dei benchmark storici: 0,5–1,3 punti. Differenze più piccole non sono risolvibili.
 - Citazioni verificate (abstract): Hägele et al. 2024 (1−√ meglio di lineare), Bergsma et al. 2025 (decadimento lineare a 0), Bjorck et al. 2025 (LR ottimale cala con l'orizzonte), Wang & Aitchison 2025 (weight decay come media mobile esponenziale).
@@ -25,7 +30,8 @@ Aggiornato: sabato 21/11/2026, 12:10
 - `main` = v1.0.2 del prof (`ab78ea3`), invariata, con la storia completa.
 - [PR #1](https://github.com/MaxTheOne05/MiniPLE/pull/1) `setup/structure` (solo documenti): bozza `templates/PROPOSAL.md`, `experiments/LEDGER.md`, `experiments/README.md`, `experiments/PLAN.md`, `analysis/README.md`, questo file.
 - Clone locale in `C:\Users\massi\Desktop\FDS\Exam\Project\MiniPLE`, collegato a Claude (lettura, scrittura, cancellazione).
-- **Nessuna modifica al codice, nessuna run, nessuna spesa GPU.**
+- [PR #2](https://github.com/MaxTheOne05/MiniPLE/pull/2) `feat/decay-shape`: forma e punto finale del cooldown in `train.py`, variabili d'ambiente in `train.sh`, 11 test nuovi (40/40 OK) e il controllo end-to-end dei branch. I predefiniti riproducono la v1.0.2 bit per bit.
+- **Nessuna run GPU, nessuna spesa.**
 
 ## Le run in breve
 
@@ -43,12 +49,12 @@ Aggiornato: sabato 21/11/2026, 12:10
 |---|---|---|---|
 | 1 | Push dei tag: `git fetch https://github.com/spindro/miniple-challenge.git --tags` e poi `git push origin --tags` | Massimo | Oggi |
 | 2 | Revisione e merge della PR #1 | Gruppo | Oggi/domani |
-| 3 | PR `feat/decay-shape`: forma e punto finale del cooldown in `train.py`, variabili d'ambiente in `train.sh` (LR, MUON_LR, WEIGHT_DECAY, DECAY_SHAPE, DECAY_FLOOR), test sullo schedule; i predefiniti restano quelli del prof | Claude | Oggi |
+| 3 | ✅ PR #2 `feat/decay-shape` scritta e testata su CPU → revisione e merge | Gruppo | Oggi |
 | 4 | 3060: WSL2 + Python 3.12, `bash scripts/install.sh`, `check_starter`, `verify_artifacts`, unit test | Gruppo (comandi preparati da Claude) | Oggi |
 | 5 | Mini-corpus: `prepare_data.py --out-dir data/mini_200m --stage1-tokens 140000000 --decay-tokens 60000000 --mix-start-tokens 100000000` | Gruppo (CPU) | Oggi |
 | 6 | Account Vast.ai o Runpod: limite di spesa, chiave SSH, disco persistente | Gruppo | Oggi |
 | 7 | ⚠ **C0**: affitto 3090, `install.sh`, `prepare_data.py` (~6 GB), `--validate-data-only`, hash nel registro, lancio da v1.0.2 in `tmux` (~11 h, ~3–4 $) | Serve l'approvazione di Massimo | Stasera |
-| 8 | 3060: misura di velocità e memoria, test di resume e branch sul mini-corpus | Gruppo + Claude | Domenica |
+| 8 | 3060: misura di velocità e memoria; `python scripts/check_cooldown_branch.py --gpu` | Gruppo + Claude | Domenica |
 | 9 | Proposta finale, poi tag `proposal-v1` **prima** di qualunque risultato dei branch | Massimo + Claude | Domenica |
 | 10 | Presentazione | Gruppo | Lunedì 23 |
 | 11 | ⚠ Branch C1, T1, T2 (+T3), ~3,7 h ciascuno; benchmark sulla 3060 | Approvazione | Mar 24 – Mer 25 |
