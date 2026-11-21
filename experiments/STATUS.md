@@ -1,6 +1,6 @@
 # Stato del progetto MiniPLE – traccia A
 
-Aggiornato: sabato 21/11/2026, pomeriggio
+Aggiornato: sabato 21/11/2026, 12:40
 
 ## Fatto
 
@@ -20,6 +20,17 @@ Aggiornato: sabato 21/11/2026, pomeriggio
   - Tempi dal log storico: ~7,3 h fino a `stage1_end.pt` + ~3,6 h di cooldown (il cooldown è più lento per step: softmax completa).
   - Errore standard dei benchmark storici: 0,5–1,3 punti. Differenze più piccole non sono risolvibili.
 - Citazioni verificate (abstract): Hägele et al. 2024 (1−√ meglio di lineare), Bergsma et al. 2025 (decadimento lineare a 0), Bjorck et al. 2025 (LR ottimale cala con l'orizzonte), Wang & Aitchison 2025 (weight decay come media mobile esponenziale).
+
+### Scoperte durante l'implementazione e i test (21/11)
+- **Le varianti di LR non possono partire da un checkpoint.** Il resume le blocca già al caricamento dello stato di Muon (`Muon checkpoint mismatch for initial_lr`), prima del controllo sullo schedule. Confermato con un test: lo studio LR richiede run complete da ~11 h ciascuna.
+- **Il resume è deterministico bit per bit su CPU fp32.** RNG, stato dei loader e ottimizzatore vengono ripristinati senza differenze. Quindi sulla GPU ogni differenza tra C0 e C1 viene dal non-determinismo numerico di bf16 e dei kernel, cioè proprio ciò che ε deve misurare.
+- **`check_starter.py` estrae `parse_args()` da sola.** Dentro quella funzione non si possono usare costanti definite altrove in `train.py`, altrimenti il controllo fallisce.
+- **Con token sintetici la CE resta ~10,47**, vicina a ln(32768) ≈ 10,40, cioè quella di un modello che non sa niente. Lo script di verifica controlla solo uguaglianze e accettazione, non la qualità.
+- **Ambiente dei test:** PyTorch 2.8.0 (da PyPI) su CPU, Python 3.13. Unit test e verifica dei branch girano anche senza GPU.
+
+### Limiti degli strumenti
+- **Tag su GitHub:** la sessione di Claude non può caricarli (bloccato dal proxy). I tag `v1.0*` e `run/<ID>` li carica il gruppo. **I tag v1.0.2 non sono ancora sulla repo.**
+- **Accesso al PC:** Claude lavora in una VM Linux che vede la cartella del progetto, senza GPU, con Python 3.10 e senza credenziali GitHub. I comandi GPU li lanciate voi da WSL; commit e push li fa Claude dal cloud oppure voi dal PC.
 
 ### Decisioni del gruppo (20/11)
 - **Studio principale:** forma del cooldown (1−√ contro lineare) + ablation sul punto finale (0 contro 10%), con branch da `stage1_end.pt` di C0.
