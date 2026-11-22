@@ -129,7 +129,7 @@ class LauncherTests(unittest.TestCase):
             for f in bindir.iterdir():
                 f.chmod(0o755)
             env = {k: v for k, v in os.environ.items()
-                   if k not in {"LR", "MUON_LR", "WEIGHT_DECAY", "DECAY_SHAPE", "DECAY_FLOOR",
+                   if k not in {"LR", "MUON_LR", "WEIGHT_DECAY", "DECAY_SHAPE", "DECAY_FLOOR", "SEED",
                                 "OUT_DIR", "DATA_DIR", "PYTHON"}}
             env.update(PATH=str(bindir) + os.pathsep + env["PATH"], CALL_LOG=str(log),
                        PYTHON=str(bindir / "python"), **extra_env)
@@ -144,7 +144,7 @@ class LauncherTests(unittest.TestCase):
     def test_defaults_are_the_reference_recipe(self):
         cmd = self.run_launcher({})
         expected = {"--lr": "6e-4", "--muon-lr": "8e-4", "--weight-decay": "0.1",
-                    "--decay-shape": "linear", "--decay-floor": "0.0"}
+                    "--decay-shape": "linear", "--decay-floor": "0.0", "--seed": "1337"}
         for name, value in expected.items():
             self.assertEqual(self.flag(cmd, name), value, name)
         parsed = {name: float(self.flag(cmd, name)) for name in ("--lr", "--muon-lr", "--weight-decay")}
@@ -152,10 +152,12 @@ class LauncherTests(unittest.TestCase):
 
     def test_overrides_are_forwarded(self):
         cmd = self.run_launcher({"LR": "1.2e-3", "MUON_LR": "1.6e-3", "WEIGHT_DECAY": "0.05",
-                                 "DECAY_SHAPE": "1-sqrt", "DECAY_FLOOR": "0.1"})
+                                 "DECAY_SHAPE": "1-sqrt", "DECAY_FLOOR": "0.1",
+                                 "SEED": "1338"})
         self.assertEqual([self.flag(cmd, n) for n in
-                          ("--lr", "--muon-lr", "--weight-decay", "--decay-shape", "--decay-floor")],
-                         ["1.2e-3", "1.6e-3", "0.05", "1-sqrt", "0.1"])
+                          ("--lr", "--muon-lr", "--weight-decay", "--decay-shape", "--decay-floor",
+                           "--seed")],
+                         ["1.2e-3", "1.6e-3", "0.05", "1-sqrt", "0.1", "1338"])
 
 
 if __name__ == "__main__":

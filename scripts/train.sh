@@ -16,6 +16,7 @@ muon_lr="${MUON_LR:-8e-4}"
 weight_decay="${WEIGHT_DECAY:-0.1}"
 decay_shape="${DECAY_SHAPE:-linear}"
 decay_floor="${DECAY_FLOOR:-0.0}"
+seed="${SEED:-1337}"
 export OMP_NUM_THREADS="${OMP_NUM_THREADS:-4}"
 export TORCHINDUCTOR_COMPILE_THREADS="${TORCHINDUCTOR_COMPILE_THREADS:-4}"
 export PYTHONUNBUFFERED=1
@@ -74,6 +75,6 @@ printf '%s\n' training >"$out_dir/status"
   --attn flash --loss-backend liger --dtype bf16 \
   --sampled-softmax pr360 --full-softmax-at-decay \
   --compile --compile-mode max-autotune-no-cudagraphs \
-  --log-interval 10 --eval-interval 250 --eval-sequences 128 --save-interval 1000 --seed 1337 \
+  --log-interval 10 --eval-interval 250 --eval-sequences 128 --save-interval 1000 --seed "$seed" \
   "$@" 2>&1 | tee -a "$out_dir/train.log"
 printf '%s\n' complete >"$out_dir/status"
