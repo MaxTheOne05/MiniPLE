@@ -1,6 +1,6 @@
 # Stato del progetto MiniPLE – traccia A
 
-Aggiornato: sabato 21/11/2026, 12:40
+Aggiornato: domenica 22/11/2026
 
 ## Fatto
 
@@ -29,12 +29,18 @@ Aggiornato: sabato 21/11/2026, 12:40
 - **Ambiente dei test:** PyTorch 2.8.0 (da PyPI) su CPU, Python 3.13. Unit test e verifica dei branch girano anche senza GPU.
 
 ### Limiti degli strumenti
-- **Tag su GitHub:** la sessione di Claude non può caricarli (bloccato dal proxy). I tag `v1.0*` e `run/<ID>` li carica il gruppo. **I tag v1.0.2 non sono ancora sulla repo.**
+- **Tag su GitHub:** la sessione di Claude non può caricarli (bloccato dal proxy). I tag `run/<ID>` e `proposal-v1` li carica il gruppo. I tag `v1.0`, `v1.0.1`, `v1.0.2` sono sulla repo dal 21/11 (hash verificati contro la repo del prof).
 - **Accesso al PC:** Claude lavora in una VM Linux che vede la cartella del progetto, senza GPU, con Python 3.10 e senza credenziali GitHub. I comandi GPU li lanciate voi da WSL; commit e push li fa Claude dal cloud oppure voi dal PC.
 
 ### Decisioni del gruppo (20/11)
 - **Studio principale:** forma del cooldown (1−√ contro lineare) + ablation sul punto finale (0 contro 10%), con branch da `stage1_end.pt` di C0.
 - **Studio secondario:** moltiplicatore k dell'LR di picco; ablation con lr·wd costante.
+
+### Decisioni dopo la revisione interna (22/11, dettagli in `experiments/AUDIT_RESPONSE.md`)
+- **Estensioni condizionali:** impegnati solo C0 + C1 + T1 + T2 (~22 GPU-h). T3, seed 1338 o studio LR si decidono giovedì 26, dopo i risultati.
+- **Dati:** preparati una volta sola su un pod Runpod solo CPU che scrive su un network volume (Secure Cloud), con `--tokenizer-json` relativo; mai rigenerati.
+- **Metrica primaria:** nuovo calcolo della CE di tutti i finali con `evaluate_loss.py` su un'unica macchina e un unico batch size (20, oppure 4 per tutti); la CE di `metrics.jsonl` è secondaria.
+- **PR #2:** aggiunta la variabile `SEED` in `train.sh` (predefinito 1337).
 - **Soglia:** δ = max(0,005 nats; 3·ε), con ε = |CE(C0) − CE(C1)|.
 
 ### Repo `MaxTheOne05/MiniPLE`
@@ -58,21 +64,21 @@ Aggiornato: sabato 21/11/2026, 12:40
 
 | # | Cosa | Chi | Quando |
 |---|---|---|---|
-| 1 | Push dei tag: `git fetch https://github.com/spindro/miniple-challenge.git --tags` e poi `git push origin --tags` | Massimo | Oggi |
+| 1 | ✅ Push dei tag v1.0* (21/11) | Massimo | Fatto |
 | 2 | Revisione e merge della PR #1 | Gruppo | Oggi/domani |
 | 3 | ✅ PR #2 `feat/decay-shape` scritta e testata su CPU → revisione e merge | Gruppo | Oggi |
 | 4 | 3060: WSL2 + Python 3.12, `bash scripts/install.sh`, `check_starter`, `verify_artifacts`, unit test | Gruppo (comandi preparati da Claude) | Oggi |
 | 5 | Mini-corpus: `prepare_data.py --out-dir data/mini_200m --stage1-tokens 140000000 --decay-tokens 60000000 --mix-start-tokens 100000000` | Gruppo (CPU) | Oggi |
-| 6 | Account Vast.ai o Runpod: limite di spesa, chiave SSH, disco persistente | Gruppo | Oggi |
-| 7 | ⚠ **C0**: affitto 3090, `install.sh`, `prepare_data.py` (~6 GB), `--validate-data-only`, hash nel registro, lancio da v1.0.2 in `tmux` (~11 h, ~3–4 $) | Serve l'approvazione di Massimo | Stasera |
+| 6 | Runpod: limite di spesa, chiave SSH, network volume ≥ 50 GB in un datacenter Secure Cloud con RTX 3090 | Massimo | Domenica |
+| 7a | Pod **solo CPU** sul volume: `install.sh`, `prepare_data.py --out-dir data/ultrafineweb_3b --tokenizer-json baselines/validation/tokenizer.json`, `--validate-data-only`, SHA256 + `pip freeze` nel registro | Massimo | Domenica |
+| 7b | ⚠ **C0**: pod 3090 sullo stesso volume, lancio da v1.0.2 in `tmux` (~11 h) | Serve l'approvazione di Massimo | Domenica sera |
 | 8 | 3060: misura di velocità e memoria; `python scripts/check_cooldown_branch.py --gpu` | Gruppo + Claude | Domenica |
 | 9 | Proposta finale, poi tag `proposal-v1` **prima** di qualunque risultato dei branch | Massimo + Claude | Domenica |
 | 10 | Presentazione | Gruppo | Lunedì 23 |
-| 11 | ⚠ Branch C1, T1, T2 (+T3), ~3,7 h ciascuno; benchmark sulla 3060 | Approvazione | Mar 24 – Mer 25 |
-| 12 | ⚠ Studio LR (pilot sulla 3060, poi k* e ablation 2 × 11 h) oppure secondo seed | Approvazione | Gio 26 – Dom 29 |
+| 11 | ⚠ Branch C1, T1, T2, ~3,7 h ciascuno; benchmark e nuovo calcolo della CE su un'unica macchina | Approvazione | Mar 24 – Mer 25 |
+| 12 | Decisione sulle estensioni (T3 → seed 1338 → studio LR, al massimo una) | Gruppo | Gio 26 |
 | 13 | Analisi, grafici, report, checkpoint e hash | Gruppo + Claude | Lun 30 – Mer 2/12 |
 
 ## Domande aperte
 - La proposta va scritta in inglese o in italiano?
-- Usiamo Vast.ai o Runpod?
 - Chi segue l'infrastruttura (affitto e lancio delle run)?
