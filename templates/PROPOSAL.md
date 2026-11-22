@@ -20,7 +20,7 @@ With the stable phase of the reference WSD schedule held fixed, does the **shape
 
 ## Primary metric and exact success criterion (fixed before any result)
 
-- **Metric:** mean full-vocabulary next-token CE (nats) on the first 128×2048 targets of `baselines/validation/val_l2.bin`, via `scripts/evaluate_loss.py`, all final checkpoints re-scored on the **same machine, precision, backend and batch size**.
+- **Metric:** mean full-vocabulary next-token CE (nats) on the first 128×2048 targets of `baselines/validation/val_l2.bin`, via `scripts/evaluate_loss.py`, all final checkpoints re-scored on the **same machine, precision, backend and batch size**: `--batch-size 20` (the trainer's micro-batch and the historical reference), or `--batch-size 4` for **every** arm if 20 does not fit. This re-scored value is the primary number. The CE logged by `train.py` at update 18,310 is reported as a secondary column and never mixed with it.
 - **Noise estimate:** ε = |CE(C0) − CE(C1)|, the gap between the original control and a linear-to-zero re-branch from the same checkpoint (same schedule, same data, only GPU non-determinism and resume path differ).
 - **Threshold:** δ = max(**0.005 nats**, 3·ε).
 - **H1 supported** if CE(T1) ≤ min(CE(C0), CE(C1)) − δ. **H1 rejected** if CE(T1) ≥ max(CE(C0), CE(C1)) + δ. Otherwise **inconclusive** (reported as such, never rounded).
@@ -37,7 +37,7 @@ All arms share **one** trunk: the unchanged reference run (C0), launched from ta
 | C1 | shared (`stage1_end.pt` of C0) | linear → 0, resumed | noise / resume-equivalence |
 | T1 | shared | 1−√ → 0 | treatment (H1) |
 | T2 | shared | linear → 0.1·peak | ablation (H2) |
-| T3 *(optional)* | shared | 1−√ → 0.1·peak | completes the 2×2 factorial |
+| T3 *(optional, decided after C0–T2)* | shared | 0.1 + 0.9·(1−√t) | completes the 2×2 factorial |
 
 Held fixed: prepared data bytes and order (same `data/ultrafineweb_3b`, SHA256 recorded), tokenizer, context 2048, mixture schedule (75/12.5/12.5 → 50/25/25), batch geometry 20×2048×4 on an RTX 3090, peak LRs (AdamW 6e-4, Muon 8e-4), warmup (62 updates), cooldown start (update 12,817) and length (5,493 updates), sampled-softmax schedule, BF16/FlashAttention/Liger/compile, seed 1337. Only the cooldown LR multiplier function changes.
 
@@ -53,7 +53,9 @@ Random initialization, seed 1337. No supplied checkpoint is loaded. Branches loa
 
 ## Data
 
-Reconstructed with the pinned `prepare_data.py` defaults (Ultra-FineWeb L2 rev `02c8564…`, Ultra-FineWeb-L3 rev `bc3b1ba…`), validated with `train.py --validate-data-only`. No repeated exposure beyond the reference recipe. Data are prepared once and frozen; per-file SHA256 recorded. [Planned: prepare the corpus twice, on two machines, to check that preparation is deterministic.]
+Reconstructed with the pinned `prepare_data.py` defaults (Ultra-FineWeb L2 rev `02c8564…`, Ultra-FineWeb-L3 rev `bc3b1ba…`), validated with `train.py --validate-data-only`. No repeated exposure beyond the reference recipe.
+
+Prepared **once**, on a CPU-only pod writing to a persistent network volume, with the relative `--tokenizer-json baselines/validation/tokenizer.json` (as the launcher does), and **never regenerated**: the resume fingerprint hashes the whole `metadata.json`, which also stores the tokenizer path and the installed package versions, so a regenerated corpus with identical tokens can still fail the resume check. SHA256 of `metadata.json` and of every `.bin`, plus `pip freeze`, are recorded in the ledger. All runs (C0 and branches) mount the same `data/ultrafineweb_3b/`.
 
 ## Budget, evaluation grid, schedule
 
@@ -61,7 +63,7 @@ Exact budget 2,999,910,400 tokens (18,310 updates × 163,840). Validation every 
 
 ## Compute
 
-RTX 3090 rented (Vast.ai / Runpod). Historical timing: ≈7.3 h trunk + ≈3.6 h cooldown. Estimate (to be re-measured): C0 ≈ 11 h; each branch ≈ 3.7 h (+ resume compile). Primary study ≈ 22 GPU-h. Benchmarks ≈ 10 min per checkpoint on the historical setup. Secondary study ≈ 22 GPU-h; optional T3 and seed-1338 replication ≈ 19 GPU-h. Maximum ≈ 63 GPU-h plus data preparation (≈ 16–22 USD at 0.25–0.35 USD/h); see `experiments/PLAN.md`.
+RTX 3090 rented on Runpod (Secure Cloud, so that a network volume can be attached), plus a CPU-only pod for data preparation on the same volume. Historical timing: ≈7.3 h trunk + ≈3.6 h cooldown. Estimate (to be re-measured): C0 ≈ 11 h; each branch ≈ 3.7 h (+ resume compile). **Committed: primary study C0 + C1 + T1 + T2 ≈ 22 GPU-h.** Conditional extensions (see secondary study): T3 ≈ 3.7 h, seed-1338 trunk + branch ≈ 15 h, LR study ≈ 22 h. Benchmarks ≈ 10 min per checkpoint on the historical setup. Prices to be checked on Secure Cloud before renting; see `experiments/PLAN.md`.
 
 ## Correctness checks (before any paid run)
 
@@ -81,9 +83,17 @@ Mini-corpus (stage1 140M, decay 60M, mix start 100M tokens: same 70/30/50% propo
 
 ## Final evaluation
 
-Final CE of every arm re-scored with `scripts/evaluate_loss.py` on one machine; full four-task suite without `--limit` (HellaSwag acc_norm, PIQA acc, ARC-E acc, ARC-C acc_norm). Benchmarks are secondary: with stderr ≈0.5–1.3 points in the historical run, differences below that are reported as not resolved. Historical 3.0081611946225166 reported as reference only (different training slices). No hidden test set has been announced; all claims are development-set claims.
+Final CE of every arm re-scored with `scripts/evaluate_loss.py` on one machine with one batch size (see primary metric); full four-task suite without `--limit` (HellaSwag acc_norm, PIQA acc, ARC-E acc, ARC-C acc_norm). Benchmarks are secondary: with stderr ≈0.5–1.3 points in the historical run, differences below that are reported as not resolved. Historical 3.0081611946225166 reported as reference only (different training slices). No hidden test set has been announced; all claims are development-set claims.
 
-## Secondary study (exploratory, reported separately from the primary claim)
+## Secondary study (exploratory, conditional, reported separately from the primary claim)
+
+**Not committed in advance.** After C0, C1, T1, T2 are scored, and only if time and budget remain before 2/12, the team picks at most one extension, in this order of priority:
+1. T3 (≈3.7 GPU-h), to complete the shape × endpoint factorial.
+2. If T1 or T2 differs from control by more than δ: a second trunk (seed 1338, `SEED=1338`) plus the same branch (≈15 GPU-h), to test robustness to initialization. One extra seed gives N = 2, not the three-seed mean/spread of the protocol.
+3. Otherwise, optionally, the LR study below (≈22 GPU-h plus pilot).
+If none is run, the primary result stays single-seed and is labelled preliminary, as allowed by `docs/PROTOCOL.md`.
+
+LR study design (if chosen):
 
 - **Candidate:** peak-LR multiplier k on both optimizers (Muon/AdamW ratio fixed at 8:6), full 3B run vs C0, linear cooldown unchanged.
 - **Choice of k:** pilot sweep k ∈ {0.5, 1, 2, 3} on the mini-corpus (4 short runs on the 3060 = declared tuning budget; the control gets none). k* = lowest pilot CE; if k* = 1, we run the best k ≠ 1 and report it as a robustness check.
@@ -99,6 +109,8 @@ Final CE of every arm re-scored with `scripts/evaluate_loss.py` on one machine; 
 - Secondary: Bjorck et al., *Scaling Optimal LR Across Token Horizons*, ICLR 2025, arXiv:2409.19913; Wang & Aitchison, *How to set AdamW's weight decay as you scale model and dataset size*, ICML 2025, arXiv:2405.13698.
 
 ## Known risks
+- **Scope of the comparison.** At the cooldown start (update 12,817) the reference recipe also switches the training loss from sampled softmax (14,336 candidates) to the full 32,768-token softmax and the mixture from 75/12.5/12.5 to 50/25/25. These switches are identical in every arm, so the comparison stays controlled, but 1−√ lowers the LR (to ≈0.70× peak after 500 updates, vs ≈0.91× for linear) while the model adapts to them. Results are therefore stated for this recipe, at fixed peak LR and 70/30 split; they are not a general test of Hägele et al. The analysis reports the CE change separately for the first ≈1,000 cooldown updates (12,750 → 13,750) and for the tail (17,250 → 18,310).
+- **H2 may be inconclusive.** In the historical run, the last 560 updates (LR ≤ 0.10× peak) lowered validation CE by only 0.0107 nats. If 3·ε is of similar size, T2 can fall in the inconclusive band; this is a valid, reported outcome.
 
 - The true effect may be smaller than run-to-run noise → inconclusive (a valid, reportable outcome).
 - ε measures only GPU non-determinism around one trunk, not seed variability of the trunk; a second trunk (seed 1338) is the planned extension if budget allows.
@@ -109,7 +121,7 @@ Final CE of every arm re-scored with `scripts/evaluate_loss.py` on one machine; 
 
 | Date | Change | Reason |
 |---|---|---|
-| | | |
+| 22/11/2026 | Primary CE = single-machine re-score with one batch size; data prepared once on a persistent volume and never regenerated; secondary study made conditional; T3 decided after C0–T2; scope and H2-power risks added. | Internal review. All changes made before any training run. |
 
 ## Experiment ledger
 
