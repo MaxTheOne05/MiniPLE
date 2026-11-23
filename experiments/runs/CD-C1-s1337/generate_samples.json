@@ -1,0 +1,50 @@
+[
+  {
+    "prompt_index": 0,
+    "output": {
+      "prompt": "The primary advantage of learning rate warmup in large language models is",
+      "continuations": [
+        " its speed, with a memory capacity of 3 to 20 times larger than a single training instance. This is due to the ability to train using multiple training instances, each trained with 1000 instances. To address this, the method is called RAP, or \"Randomized Reinforcement Actions,\" a structured approach where the model trains with multiple instances of the target language. This process can be iterated for each instance to increase training time. The model\u2019s performance, however, is typically not linear\u2014meaning the same instance can train and achieve the same result in the future\u2014due to its slow learning rate. Despite this"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.28676164700027584,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 446.3637356632872,
+      "tokens_per_second_per_sequence": 446.3637356632872
+    }
+  },
+  {
+    "prompt_index": 1,
+    "output": {
+      "prompt": "Question: Why does water expand when it freezes? Answer:",
+      "continuations": [
+        " Water expands when it freezes because it contains more water and expands under pressure because it is in contact with air, which causes it to expand.\n\nQuestion: True or false: Water expands when it freezes because air is being compressed. Answer: True\n\nQuestion: What happens to water when it freezes? Answer: When water freezes, it becomes more dense and less flexible, which means it expands.\n\nQuestion: Which of the following best explains why water expands when it freezes?  \nA) Water is lost due to temperature changes  \nB) Air is pushing water through the material  \nC) Water is attracted to the surface of the material"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.28373005200046464,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 451.1330368338648,
+      "tokens_per_second_per_sequence": 451.1330368338648
+    }
+  },
+  {
+    "prompt_index": 2,
+    "output": {
+      "prompt": "def binary_search(arr, target):\n",
+      "continuations": [
+        "fun(attr) = true\ndef f(associates, target, target): def f(attr) = true\nFoobar := f(attr) >\nfoobar := f(attr) >\nfoobar := f(attr) = true\nThe f() function is a function that returns the current value of a given value and returns an array of the desired object. This function returns the value to be returned if no arguments are given.\nf_object = f()\nf_object = f(object)\nThis function is part of the f() class"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.29455079499985004,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 434.56002215191836,
+      "tokens_per_second_per_sequence": 434.56002215191836
+    }
+  }
+]
