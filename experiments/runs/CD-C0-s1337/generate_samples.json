@@ -1,0 +1,50 @@
+[
+  {
+    "prompt_index": 0,
+    "output": {
+      "prompt": "The primary advantage of learning rate warmup in large language models is",
+      "continuations": [
+        " its speed, with a memory capacity of 3 to 20 times larger than a single training instance. This is due to the ability to train using multiple training instances, each trained using its own internal data. Additionally, the model can adapt to various target language variations, enabling it to learn from data it has already encountered over time and adjust its performance based on new input.\n\nDespite its efficiency, the speed of learning rate warmup is not 100% accurate. In most applications, the model has an error rate of approximately 10% to 20%, meaning it is likely overfitting and may struggle to generalize to new input"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.37525773999914236,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 341.0988937904187,
+      "tokens_per_second_per_sequence": 341.0988937904187
+    }
+  },
+  {
+    "prompt_index": 1,
+    "output": {
+      "prompt": "Question: Why does water expand when it freezes? Answer:",
+      "continuations": [
+        " Water expands when it freezes because it can hold more fluid than liquid, meaning it can hold more pressure than liquid.\nQuestion: How can you determine if the water is boiling or boiling and freezing? Answer: You can check the temperature of the water before entering the kettle by pouring it into a test tube. If the boiling point is reached, the water will expand to the boiling point, indicating a change of state. If the boiling point is reached, the water will remain solid and the temperature will rise.\nQuestion: Is it true that boiling water can retain more pressure than freezing water? Answer: Yes, it is true. The higher the"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.31981059899953834,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 400.2368914614514,
+      "tokens_per_second_per_sequence": 400.2368914614514
+    }
+  },
+  {
+    "prompt_index": 2,
+    "output": {
+      "prompt": "def binary_search(arr, target):\n",
+      "continuations": [
+        "[1, 2, 3, 4, 5, 6];\ndef search_type (arr, target):\n[1, 2, 3, 4, 5, 6, 7];\nint search_type (arr, target):\n[1, 2, 3, 4, 5, 6, 7, 8, 9, 10];\nint search_type (arr, target):\n[1, 2, 3, 4, 5, 6, 7, 8, 9, 10"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.3223688320013025,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 397.0607183249118,
+      "tokens_per_second_per_sequence": 397.0607183249118
+    }
+  }
+]
