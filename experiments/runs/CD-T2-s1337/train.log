@@ -1,0 +1,890 @@
+device: cuda; autocast dtype: torch.bfloat16
+trainable parameters: 146,496,016 (146.496M)
+position encoding: local=RoPE; global=NoPE
+attention layout: GGLLLGLLLGLLLGLLLG
+attention windows: local=256; global/context=2048
+learned attention sinks: 144 (one logit per head)
+optimizer muon: 87,736,320 parameters; peak_lr=0.0008; decay=0.1
+optimizer adamw: 58,759,696 parameters; peak_lr=0.0006; decay=0.0
+effective tokens/update: 163,840
+stable LR: 12,817 steps (2,099,937,280 predicted tokens; requested 2,100,000,000)
+data mix starts: step 9,155 after 1,499,955,200 tokens
+decay:   5,493 steps (899,973,120 predicted tokens; requested 900,000,000)
+total:   18,310 steps (2,999,910,400 predicted tokens)
+warmup:  62 steps (10,158,080 predicted tokens; requested 10,000,000) -> peak LR 6.00e-04
+cooldown: linear to 0.1 x peak LR
+uniform-prediction NLL baseline: log(V)=10.3972
+sampled softmax (PR #360 schedule): step 0: P=10,240, step 10,437: P=14,336, step 12,817: full
+validation loss remains full-vocabulary cross entropy
+cooldown branch: checkpoint used linear/0.0; this run uses linear/0.1 from step 12817
+resumed from /workspace/runs/CD-C0-s1337/stage1_end.pt at optimizer step 12817
+compiling model with torch.compile(mode='max-autotune-no-cudagraphs') ...
+AUTOTUNE mm(40960x640, 640x3072)
+strides: [640, 1], [1, 640]
+dtypes: torch.bfloat16, torch.bfloat16
+  triton_mm_74 0.7260 ms 100.0% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=64, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_73 0.7895 ms 92.0% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_68 0.8008 ms 90.7% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=64, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_70 0.8172 ms 88.8% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_66 0.8202 ms 88.5% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  mm 0.8428 ms 86.1% 
+  triton_mm_75 0.8776 ms 82.7% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=64, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=5, num_warps=8
+  triton_mm_72 0.9042 ms 80.3% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=2, num_warps=8
+  triton_mm_67 0.9769 ms 74.3% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+  triton_mm_71 1.0025 ms 72.4% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+SingleProcess AUTOTUNE benchmarking takes 1.1439 seconds and 0.0006 seconds precompiling for 20 choices
+AUTOTUNE mm(40960x3072, 3072x640)
+strides: [3072, 1], [1, 3072]
+dtypes: torch.bfloat16, torch.bfloat16
+  mm 0.6287 ms 100.0% 
+  triton_mm_93 0.6502 ms 96.7% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=64, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_92 0.7363 ms 85.4% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_87 0.7721 ms 81.4% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=64, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_89 0.7967 ms 78.9% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_85 0.8417 ms 74.7% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_94 0.8520 ms 73.8% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=64, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=5, num_warps=8
+  triton_mm_86 0.9226 ms 68.1% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+  triton_mm_88 0.9277 ms 67.8% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=128, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=4
+  triton_mm_90 0.9400 ms 66.9% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+SingleProcess AUTOTUNE benchmarking takes 0.8615 seconds and 0.0004 seconds precompiling for 20 choices
+AUTOTUNE mm(40960x640, 640x64)
+strides: [640, 1], [1, 640]
+dtypes: torch.bfloat16, torch.bfloat16
+  triton_mm_111 0.0625 ms 100.0% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=64, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_106 0.0635 ms 98.4% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=64, BLOCK_M=64, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_102 0.0645 ms 96.8% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=64, BLOCK_M=64, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=8
+  triton_mm_112 0.0645 ms 96.8% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=64, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=5, num_warps=8
+  triton_mm_103 0.0666 ms 93.8% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=128, BLOCK_M=64, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=5, num_warps=4
+  triton_mm_107 0.0666 ms 93.8% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=128, BLOCK_M=64, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=4
+  mm 0.0717 ms 87.1% 
+  triton_mm_96 0.0717 ms 87.1% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=128, BLOCK_M=32, BLOCK_N=32, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=2, num_warps=4
+  triton_mm_99 0.0737 ms 84.7% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=128, BLOCK_M=64, BLOCK_N=32, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=5, num_warps=4
+  triton_mm_105 0.0788 ms 79.2% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+SingleProcess AUTOTUNE benchmarking takes 0.4137 seconds and 0.0004 seconds precompiling for 19 choices
+AUTOTUNE mm(40960x640, 640x1152)
+strides: [640, 1], [1, 640]
+dtypes: torch.bfloat16, torch.bfloat16
+  triton_mm_17 0.2806 ms 100.0% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=64, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_11 0.3103 ms 90.4% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=64, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_16 0.3113 ms 90.1% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_9 0.3226 ms 87.0% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_13 0.3246 ms 86.4% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_18 0.3348 ms 83.8% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=64, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=5, num_warps=8
+  mm 0.3430 ms 81.8% 
+  triton_mm_14 0.3860 ms 72.7% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+  triton_mm_10 0.3891 ms 72.1% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+  triton_mm_15 0.3963 ms 70.8% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=2, num_warps=8
+SingleProcess AUTOTUNE benchmarking takes 0.8092 seconds and 0.0024 seconds precompiling for 20 choices
+AUTOTUNE mm(40960x640, 640x768)
+strides: [640, 1], [1, 640]
+dtypes: torch.bfloat16, torch.bfloat16
+  mm 0.1915 ms 100.0% 
+  triton_mm_36 0.1925 ms 99.5% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=64, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_35 0.2109 ms 90.8% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_30 0.2130 ms 89.9% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=64, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_32 0.2181 ms 87.8% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_28 0.2232 ms 85.8% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_37 0.2263 ms 84.6% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=64, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=5, num_warps=8
+  triton_mm_33 0.2591 ms 73.9% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+  triton_mm_29 0.2621 ms 73.0% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+  triton_mm_34 0.2683 ms 71.4% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=2, num_warps=8
+SingleProcess AUTOTUNE benchmarking takes 0.7811 seconds and 0.0024 seconds precompiling for 20 choices
+AUTOTUNE mm(40960x512, 512x640)
+strides: [512, 1], [1, 512]
+dtypes: torch.bfloat16, torch.bfloat16
+  mm 0.1321 ms 100.0% 
+  triton_mm_55 0.1341 ms 98.5% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=64, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_54 0.1362 ms 97.0% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_51 0.1495 ms 88.4% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_49 0.1516 ms 87.2% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=64, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_47 0.1546 ms 85.4% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_56 0.1638 ms 80.6% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=64, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=5, num_warps=8
+  triton_mm_52 0.1772 ms 74.6% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+  triton_mm_48 0.1782 ms 74.1% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+  triton_mm_53 0.1874 ms 70.5% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=2, num_warps=8
+SingleProcess AUTOTUNE benchmarking takes 0.6982 seconds and 0.0023 seconds precompiling for 20 choices
+AUTOTUNE mm(40960x64, 64x640)
+strides: [64, 1], [1, 64]
+dtypes: torch.bfloat16, torch.bfloat16
+  triton_mm_121 0.0502 ms 100.0% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=64, BLOCK_M=64, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=5, num_warps=4
+  triton_mm_124 0.0502 ms 100.0% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=64, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_125 0.0502 ms 100.0% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=64, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=4
+  triton_mm_122 0.0522 ms 96.1% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_126 0.0522 ms 96.1% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_129 0.0522 ms 96.1% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_130 0.0522 ms 96.1% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=64, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_131 0.0522 ms 96.1% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=64, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=5, num_warps=8
+  triton_mm_120 0.0543 ms 92.5% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=64, BLOCK_M=64, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=8
+  triton_mm_123 0.0543 ms 92.5% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+SingleProcess AUTOTUNE benchmarking takes 0.4161 seconds and 0.0022 seconds precompiling for 20 choices
+AUTOTUNE mm(40960x640, 640x3072)
+strides: [640, 1], [3072, 1]
+dtypes: torch.bfloat16, torch.bfloat16
+  triton_mm_2161 0.7107 ms 100.0% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=64, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_2160 0.7680 ms 92.5% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_2153 0.7834 ms 90.7% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_2155 0.8120 ms 87.5% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=64, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_2157 0.8131 ms 87.4% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  mm 0.8233 ms 86.3% 
+  triton_mm_2162 0.8653 ms 82.1% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=64, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=5, num_warps=8
+  triton_mm_2159 0.9011 ms 78.9% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=2, num_warps=8
+  triton_mm_2154 0.9359 ms 75.9% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+  triton_mm_2158 0.9933 ms 71.5% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+SingleProcess AUTOTUNE benchmarking takes 0.8607 seconds and 0.0004 seconds precompiling for 20 choices
+AUTOTUNE mm(40960x64, 64x640)
+strides: [64, 1], [640, 1]
+dtypes: torch.bfloat16, torch.bfloat16
+  triton_mm_2114 0.0502 ms 100.0% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=64, BLOCK_M=64, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=5, num_warps=4
+  triton_mm_2115 0.0512 ms 98.0% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_2117 0.0512 ms 98.0% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=64, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_2122 0.0512 ms 98.0% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_2118 0.0522 ms 96.1% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=64, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=4
+  triton_mm_2119 0.0522 ms 96.1% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_2123 0.0522 ms 96.1% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=64, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_2113 0.0543 ms 92.5% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=64, BLOCK_M=64, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=8
+  triton_mm_2116 0.0543 ms 92.5% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+  triton_mm_2120 0.0553 ms 90.7% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+SingleProcess AUTOTUNE benchmarking takes 0.4087 seconds and 0.0002 seconds precompiling for 20 choices
+AUTOTUNE mm(640x40960, 40960x3072)
+strides: [1, 640], [3072, 1]
+dtypes: torch.bfloat16, torch.bfloat16
+  mm 0.6615 ms 100.0% 
+  triton_mm_2136 0.9759 ms 67.8% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=64, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_2134 0.9974 ms 66.3% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_2138 1.0711 ms 61.8% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_2133 1.1008 ms 60.1% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=128, BLOCK_M=64, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=5, num_warps=4
+  triton_mm_2142 1.1469 ms 57.7% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=64, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_2137 1.1653 ms 56.8% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=128, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=4
+  triton_mm_2139 1.1704 ms 56.5% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+  triton_mm_2132 1.2073 ms 54.8% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=64, BLOCK_M=64, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=8
+  triton_mm_2141 1.2237 ms 54.1% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+SingleProcess AUTOTUNE benchmarking takes 0.8722 seconds and 0.0002 seconds precompiling for 20 choices
+AUTOTUNE mm(3072x40960, 40960x640)
+strides: [1, 3072], [640, 1]
+dtypes: torch.bfloat16, torch.bfloat16
+  mm 0.6083 ms 100.0% 
+  triton_mm_2174 0.9810 ms 62.0% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=64, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_2172 0.9933 ms 61.2% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_2176 1.0824 ms 56.2% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_2171 1.1028 ms 55.2% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=128, BLOCK_M=64, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=5, num_warps=4
+  triton_mm_2180 1.1489 ms 52.9% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=64, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_2175 1.1643 ms 52.2% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=128, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=4
+  triton_mm_2177 1.1786 ms 51.6% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+  triton_mm_2170 1.1909 ms 51.1% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=64, BLOCK_M=64, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=8
+  triton_mm_2169 1.1950 ms 50.9% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=2, num_warps=4
+SingleProcess AUTOTUNE benchmarking takes 0.8873 seconds and 0.0002 seconds precompiling for 20 choices
+AUTOTUNE mm(1152x40960, 40960x640)
+strides: [1, 1152], [640, 1]
+dtypes: torch.bfloat16, torch.bfloat16
+  mm 0.2693 ms 100.0% 
+  decompose_k_mm_5_split_360 0.3185 ms 84.6% 
+  decompose_k_mm_2_split_363 0.3318 ms 81.2% 
+  decompose_k_mm_4_split_364 0.3359 ms 80.2% 
+  decompose_k_mm_10_split_361 0.3594 ms 74.9% 
+  decompose_k_mm_20_split_362 0.3645 ms 73.9% 
+  triton_mm_6097 0.3942 ms 68.3% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=128, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=4
+  triton_mm_6096 0.4321 ms 62.3% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=64, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_6093 0.4424 ms 60.9% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=128, BLOCK_M=64, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=5, num_warps=4
+  triton_mm_6092 0.4997 ms 53.9% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=64, BLOCK_M=64, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=8
+SingleProcess AUTOTUNE benchmarking takes 7.4747 seconds and 0.0002 seconds precompiling for 25 choices
+AUTOTUNE mm(768x40960, 40960x640)
+strides: [1, 768], [640, 1]
+dtypes: torch.bfloat16, torch.bfloat16
+  decompose_k_mm_10_split_16 0.2232 ms 100.0% 
+  mm 0.2294 ms 97.3% 
+  decompose_k_mm_20_split_17 0.2529 ms 88.3% 
+  decompose_k_mm_5_split_15 0.2632 ms 84.8% 
+  decompose_k_mm_40_split_18 0.2980 ms 74.9% 
+  decompose_k_mm_2_split_19 0.3922 ms 56.9% 
+  triton_mm_2251 0.3932 ms 56.8% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=128, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=4
+  triton_mm_2250 0.4260 ms 52.4% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=64, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_2247 0.4383 ms 50.9% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=128, BLOCK_M=64, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=5, num_warps=4
+  triton_mm_2246 0.5007 ms 44.6% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=64, BLOCK_M=64, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=8
+SingleProcess AUTOTUNE benchmarking takes 8.4848 seconds and 0.0003 seconds precompiling for 25 choices
+AUTOTUNE mm(640x40960, 40960x512)
+strides: [1, 640], [512, 1]
+dtypes: torch.bfloat16, torch.bfloat16
+  mm 0.1516 ms 100.0% 
+  decompose_k_mm_10_split_11 0.1587 ms 95.5% 
+  decompose_k_mm_20_split_12 0.1731 ms 87.6% 
+  decompose_k_mm_5_split_10 0.1802 ms 84.1% 
+  decompose_k_mm_40_split_13 0.2089 ms 72.5% 
+  triton_mm_2209 0.2222 ms 68.2% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=128, BLOCK_M=64, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=5, num_warps=4
+  decompose_k_mm_2_split_14 0.2324 ms 65.2% 
+  triton_mm_2208 0.3604 ms 42.0% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=64, BLOCK_M=64, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=8
+  triton_mm_2213 0.3932 ms 38.5% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=128, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=4
+  triton_mm_2212 0.4229 ms 35.8% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=64, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+SingleProcess AUTOTUNE benchmarking takes 9.3079 seconds and 0.0002 seconds precompiling for 25 choices
+AUTOTUNE mm(640x40960, 40960x64)
+strides: [1, 640], [64, 1]
+dtypes: torch.bfloat16, torch.bfloat16
+  decompose_k_mm_5_split_0 0.0717 ms 100.0% 
+  mm 0.0737 ms 97.2% 
+  decompose_k_mm_10_split_1 0.0748 ms 95.9% 
+  decompose_k_mm_20_split_2 0.0758 ms 94.6% 
+  decompose_k_mm_40_split_3 0.0788 ms 90.9% 
+  decompose_k_mm_2_split_4 0.1147 ms 62.5% 
+  triton_mm_2061 0.2232 ms 32.1% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=128, BLOCK_M=64, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=5, num_warps=4
+  triton_mm_2065 0.2232 ms 32.1% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=128, BLOCK_M=64, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=4
+  triton_mm_2057 0.2683 ms 26.7% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=128, BLOCK_M=64, BLOCK_N=32, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=5, num_warps=4
+  triton_mm_2064 0.3492 ms 20.5% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=64, BLOCK_M=64, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+SingleProcess AUTOTUNE benchmarking takes 6.3290 seconds and 0.0002 seconds precompiling for 24 choices
+AUTOTUNE mm(64x40960, 40960x640)
+strides: [1, 64], [640, 1]
+dtypes: torch.bfloat16, torch.bfloat16
+  decompose_k_mm_10_split_6 0.0707 ms 100.0% 
+  decompose_k_mm_5_split_5 0.0717 ms 98.6% 
+  mm 0.0727 ms 97.2% 
+  decompose_k_mm_40_split_8 0.0758 ms 93.2% 
+  decompose_k_mm_20_split_7 0.0768 ms 92.0% 
+  decompose_k_mm_2_split_9 0.0963 ms 73.4% 
+  triton_mm_2097 0.2263 ms 31.2% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=128, BLOCK_M=64, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=5, num_warps=4
+  triton_mm_2093 0.3410 ms 20.7% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=128, BLOCK_M=64, BLOCK_N=32, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=5, num_warps=4
+  triton_mm_2096 0.3686 ms 19.2% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=64, BLOCK_M=64, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=8
+  triton_mm_2091 0.3727 ms 19.0% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=32, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=5, num_warps=8
+SingleProcess AUTOTUNE benchmarking takes 1.8005 seconds and 0.0003 seconds precompiling for 23 choices
+AUTOTUNE mm(40960x640, 640x64)
+strides: [640, 1], [64, 1]
+dtypes: torch.bfloat16, torch.bfloat16
+  mm 0.0635 ms 100.0% 
+  triton_mm_2082 0.0635 ms 100.0% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=64, BLOCK_M=64, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_2087 0.0635 ms 100.0% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=64, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_2088 0.0635 ms 100.0% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=64, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=5, num_warps=8
+  triton_mm_2078 0.0645 ms 98.4% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=64, BLOCK_M=64, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=8
+  triton_mm_2079 0.0645 ms 98.4% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=128, BLOCK_M=64, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=5, num_warps=4
+  triton_mm_2083 0.0645 ms 98.4% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=128, BLOCK_M=64, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=4
+  triton_mm_2075 0.0707 ms 89.9% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=128, BLOCK_M=64, BLOCK_N=32, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=5, num_warps=4
+  triton_mm_2081 0.0727 ms 87.3% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+  triton_mm_2072 0.0748 ms 84.9% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=128, BLOCK_M=32, BLOCK_N=32, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=2, num_warps=4
+SingleProcess AUTOTUNE benchmarking takes 0.4074 seconds and 0.0002 seconds precompiling for 19 choices
+AUTOTUNE mm(40960x3072, 3072x640)
+strides: [3072, 1], [640, 1]
+dtypes: torch.bfloat16, torch.bfloat16
+  mm 0.6298 ms 100.0% 
+  triton_mm_2199 0.6728 ms 93.6% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=64, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_2198 0.7127 ms 88.4% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_2191 0.7690 ms 81.9% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_2193 0.7864 ms 80.1% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=64, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_2195 0.7987 ms 78.8% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_2200 0.7987 ms 78.8% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=64, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=5, num_warps=8
+  triton_mm_2196 0.9134 ms 68.9% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+  triton_mm_2194 0.9277 ms 67.9% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=128, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=4
+  triton_mm_2192 0.9933 ms 63.4% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+SingleProcess AUTOTUNE benchmarking takes 0.8395 seconds and 0.0002 seconds precompiling for 20 choices
+AUTOTUNE mm(40960x640, 640x512)
+strides: [640, 1], [512, 1]
+dtypes: torch.bfloat16, torch.bfloat16
+  mm 0.1311 ms 100.0% 
+  triton_mm_2237 0.1321 ms 99.2% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=64, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_2236 0.1444 ms 90.8% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_2231 0.1464 ms 89.5% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=64, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_2229 0.1475 ms 88.9% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_2233 0.1495 ms 87.7% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_2238 0.1577 ms 83.1% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=64, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=5, num_warps=8
+  triton_mm_2230 0.1700 ms 77.1% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+  triton_mm_2234 0.1761 ms 74.4% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+  triton_mm_2235 0.1874 ms 69.9% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=2, num_warps=8
+SingleProcess AUTOTUNE benchmarking takes 0.6764 seconds and 0.0003 seconds precompiling for 20 choices
+AUTOTUNE mm(40960x768, 768x640)
+strides: [768, 1], [640, 1]
+dtypes: torch.bfloat16, torch.bfloat16
+  mm 0.1802 ms 100.0% 
+  triton_mm_2275 0.1864 ms 96.7% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=64, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_2274 0.2028 ms 88.9% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_2267 0.2109 ms 85.4% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_2271 0.2109 ms 85.4% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_2269 0.2140 ms 84.2% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=64, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_2276 0.2212 ms 81.5% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=64, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=5, num_warps=8
+  triton_mm_2268 0.2447 ms 73.6% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+  triton_mm_2272 0.2509 ms 71.8% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+  triton_mm_2273 0.2683 ms 67.2% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=2, num_warps=8
+SingleProcess AUTOTUNE benchmarking takes 0.7618 seconds and 0.0002 seconds precompiling for 20 choices
+AUTOTUNE mm(40960x1152, 1152x640)
+strides: [1152, 1], [640, 1]
+dtypes: torch.bfloat16, torch.bfloat16
+  mm 0.2468 ms 100.0% 
+  triton_mm_6121 0.2703 ms 91.3% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=64, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_6120 0.2867 ms 86.1% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_6115 0.3021 ms 81.7% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=64, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_6113 0.3072 ms 80.3% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_6117 0.3174 ms 77.7% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_6122 0.3328 ms 74.2% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=64, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=5, num_warps=8
+  triton_mm_6114 0.3430 ms 71.9% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+  triton_mm_6118 0.3717 ms 66.4% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+  triton_mm_6116 0.3727 ms 66.2% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=128, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=4
+SingleProcess AUTOTUNE benchmarking takes 0.7905 seconds and 0.0002 seconds precompiling for 20 choices
+step  12818/18310 | decay-l3_mix_50    | tokens  2100.1M | loss 2.9212 | lr 6.00e-04 | grad 0.43 | softmax full | 482 tok/s | peak 19.24 GiB
+step  12820/18310 | decay-l3_mix_50    | tokens  2100.4M | loss 2.9536 | lr 6.00e-04 | grad 0.27 | softmax full | 191,868 tok/s | peak 19.24 GiB
+step  12830/18310 | decay-l3_mix_50    | tokens  2102.1M | loss 2.9654 | lr 5.99e-04 | grad 0.23 | softmax full | 174,506 tok/s | peak 19.24 GiB
+step  12840/18310 | decay-l3_mix_50    | tokens  2103.7M | loss 2.9021 | lr 5.98e-04 | grad 0.22 | softmax full | 191,660 tok/s | peak 19.24 GiB
+step  12850/18310 | decay-l3_mix_50    | tokens  2105.3M | loss 2.8946 | lr 5.97e-04 | grad 0.22 | softmax full | 191,381 tok/s | peak 19.24 GiB
+step  12860/18310 | decay-l3_mix_50    | tokens  2107.0M | loss 2.9289 | lr 5.96e-04 | grad 0.24 | softmax full | 191,271 tok/s | peak 19.24 GiB
+step  12870/18310 | decay-l3_mix_50    | tokens  2108.6M | loss 2.9174 | lr 5.95e-04 | grad 0.23 | softmax full | 191,041 tok/s | peak 19.24 GiB
+step  12880/18310 | decay-l3_mix_50    | tokens  2110.3M | loss 2.8879 | lr 5.94e-04 | grad 0.21 | softmax full | 190,977 tok/s | peak 19.24 GiB
+step  12890/18310 | decay-l3_mix_50    | tokens  2111.9M | loss 2.8982 | lr 5.93e-04 | grad 0.22 | softmax full | 190,416 tok/s | peak 19.24 GiB
+step  12900/18310 | decay-l3_mix_50    | tokens  2113.5M | loss 2.8997 | lr 5.92e-04 | grad 0.23 | softmax full | 190,488 tok/s | peak 19.24 GiB
+step  12910/18310 | decay-l3_mix_50    | tokens  2115.2M | loss 2.9184 | lr 5.91e-04 | grad 0.21 | softmax full | 190,579 tok/s | peak 19.24 GiB
+step  12920/18310 | decay-l3_mix_50    | tokens  2116.8M | loss 2.8959 | lr 5.90e-04 | grad 0.21 | softmax full | 190,695 tok/s | peak 19.24 GiB
+step  12930/18310 | decay-l3_mix_50    | tokens  2118.5M | loss 2.9056 | lr 5.89e-04 | grad 0.21 | softmax full | 190,928 tok/s | peak 19.24 GiB
+step  12940/18310 | decay-l3_mix_50    | tokens  2120.1M | loss 2.8938 | lr 5.88e-04 | grad 0.22 | softmax full | 190,623 tok/s | peak 19.24 GiB
+step  12950/18310 | decay-l3_mix_50    | tokens  2121.7M | loss 2.9154 | lr 5.87e-04 | grad 0.20 | softmax full | 190,814 tok/s | peak 19.24 GiB
+step  12960/18310 | decay-l3_mix_50    | tokens  2123.4M | loss 2.9021 | lr 5.86e-04 | grad 0.24 | softmax full | 190,715 tok/s | peak 19.24 GiB
+step  12970/18310 | decay-l3_mix_50    | tokens  2125.0M | loss 2.9048 | lr 5.85e-04 | grad 0.21 | softmax full | 190,679 tok/s | peak 19.24 GiB
+step  12980/18310 | decay-l3_mix_50    | tokens  2126.6M | loss 2.8851 | lr 5.84e-04 | grad 0.23 | softmax full | 190,384 tok/s | peak 19.24 GiB
+step  12990/18310 | decay-l3_mix_50    | tokens  2128.3M | loss 2.8982 | lr 5.83e-04 | grad 0.23 | softmax full | 190,070 tok/s | peak 19.24 GiB
+step  13000/18310 | decay-l3_mix_50    | tokens  2129.9M | loss 2.8690 | lr 5.82e-04 | grad 0.21 | softmax full | 189,930 tok/s | peak 19.24 GiB
+  validation L2 loss: 3.1570 | ppl 23.50
+step  13010/18310 | decay-l3_mix_50    | tokens  2131.6M | loss 2.8958 | lr 5.81e-04 | grad 0.22 | softmax full | 127,301 tok/s | peak 19.24 GiB
+step  13020/18310 | decay-l3_mix_50    | tokens  2133.2M | loss 2.9083 | lr 5.80e-04 | grad 0.27 | softmax full | 190,575 tok/s | peak 19.24 GiB
+step  13030/18310 | decay-l3_mix_50    | tokens  2134.8M | loss 2.9078 | lr 5.79e-04 | grad 0.23 | softmax full | 190,624 tok/s | peak 19.24 GiB
+step  13040/18310 | decay-l3_mix_50    | tokens  2136.5M | loss 2.8852 | lr 5.78e-04 | grad 0.23 | softmax full | 190,621 tok/s | peak 19.24 GiB
+step  13050/18310 | decay-l3_mix_50    | tokens  2138.1M | loss 2.8937 | lr 5.77e-04 | grad 0.22 | softmax full | 190,580 tok/s | peak 19.24 GiB
+step  13060/18310 | decay-l3_mix_50    | tokens  2139.8M | loss 2.9863 | lr 5.76e-04 | grad 0.24 | softmax full | 190,598 tok/s | peak 19.24 GiB
+step  13070/18310 | decay-l3_mix_50    | tokens  2141.4M | loss 2.8898 | lr 5.75e-04 | grad 0.23 | softmax full | 190,574 tok/s | peak 19.24 GiB
+step  13080/18310 | decay-l3_mix_50    | tokens  2143.0M | loss 2.9101 | lr 5.74e-04 | grad 0.20 | softmax full | 190,498 tok/s | peak 19.24 GiB
+step  13090/18310 | decay-l3_mix_50    | tokens  2144.7M | loss 2.8539 | lr 5.73e-04 | grad 0.22 | softmax full | 190,405 tok/s | peak 19.24 GiB
+step  13100/18310 | decay-l3_mix_50    | tokens  2146.3M | loss 2.9008 | lr 5.72e-04 | grad 0.22 | softmax full | 190,300 tok/s | peak 19.24 GiB
+step  13110/18310 | decay-l3_mix_50    | tokens  2147.9M | loss 2.9020 | lr 5.71e-04 | grad 0.21 | softmax full | 189,771 tok/s | peak 19.24 GiB
+step  13120/18310 | decay-l3_mix_50    | tokens  2149.6M | loss 2.9041 | lr 5.70e-04 | grad 0.22 | softmax full | 190,238 tok/s | peak 19.24 GiB
+step  13130/18310 | decay-l3_mix_50    | tokens  2151.2M | loss 2.8900 | lr 5.69e-04 | grad 0.22 | softmax full | 190,117 tok/s | peak 19.24 GiB
+step  13140/18310 | decay-l3_mix_50    | tokens  2152.9M | loss 2.8560 | lr 5.68e-04 | grad 0.21 | softmax full | 189,921 tok/s | peak 19.24 GiB
+step  13150/18310 | decay-l3_mix_50    | tokens  2154.5M | loss 2.8636 | lr 5.67e-04 | grad 0.21 | softmax full | 189,920 tok/s | peak 19.24 GiB
+step  13160/18310 | decay-l3_mix_50    | tokens  2156.1M | loss 2.9020 | lr 5.66e-04 | grad 0.31 | softmax full | 189,858 tok/s | peak 19.24 GiB
+step  13170/18310 | decay-l3_mix_50    | tokens  2157.8M | loss 2.9127 | lr 5.65e-04 | grad 0.23 | softmax full | 189,782 tok/s | peak 19.24 GiB
+step  13180/18310 | decay-l3_mix_50    | tokens  2159.4M | loss 2.8893 | lr 5.64e-04 | grad 0.22 | softmax full | 189,723 tok/s | peak 19.24 GiB
+step  13190/18310 | decay-l3_mix_50    | tokens  2161.0M | loss 2.8660 | lr 5.63e-04 | grad 0.24 | softmax full | 189,662 tok/s | peak 19.24 GiB
+step  13200/18310 | decay-l3_mix_50    | tokens  2162.7M | loss 2.9009 | lr 5.62e-04 | grad 0.23 | softmax full | 189,767 tok/s | peak 19.24 GiB
+step  13210/18310 | decay-l3_mix_50    | tokens  2164.3M | loss 2.8883 | lr 5.61e-04 | grad 0.22 | softmax full | 189,819 tok/s | peak 19.24 GiB
+step  13220/18310 | decay-l3_mix_50    | tokens  2166.0M | loss 2.9206 | lr 5.60e-04 | grad 0.22 | softmax full | 189,970 tok/s | peak 19.24 GiB
+step  13230/18310 | decay-l3_mix_50    | tokens  2167.6M | loss 2.8846 | lr 5.59e-04 | grad 0.22 | softmax full | 190,048 tok/s | peak 19.24 GiB
+step  13240/18310 | decay-l3_mix_50    | tokens  2169.2M | loss 2.8673 | lr 5.59e-04 | grad 0.22 | softmax full | 190,072 tok/s | peak 19.24 GiB
+step  13250/18310 | decay-l3_mix_50    | tokens  2170.9M | loss 2.8848 | lr 5.58e-04 | grad 0.22 | softmax full | 190,157 tok/s | peak 19.24 GiB
+  validation L2 loss: 3.1557 | ppl 23.47
+step  13260/18310 | decay-l3_mix_50    | tokens  2172.5M | loss 2.8885 | lr 5.57e-04 | grad 0.23 | softmax full | 167,190 tok/s | peak 19.24 GiB
+step  13270/18310 | decay-l3_mix_50    | tokens  2174.2M | loss 2.8873 | lr 5.56e-04 | grad 0.24 | softmax full | 190,041 tok/s | peak 19.24 GiB
+step  13280/18310 | decay-l3_mix_50    | tokens  2175.8M | loss 2.8967 | lr 5.55e-04 | grad 0.23 | softmax full | 190,145 tok/s | peak 19.24 GiB
+step  13290/18310 | decay-l3_mix_50    | tokens  2177.4M | loss 2.8631 | lr 5.54e-04 | grad 0.23 | softmax full | 190,089 tok/s | peak 19.24 GiB
+step  13300/18310 | decay-l3_mix_50    | tokens  2179.1M | loss 2.8789 | lr 5.53e-04 | grad 0.23 | softmax full | 190,064 tok/s | peak 19.24 GiB
+step  13310/18310 | decay-l3_mix_50    | tokens  2180.7M | loss 2.8540 | lr 5.52e-04 | grad 0.22 | softmax full | 190,028 tok/s | peak 19.24 GiB
+step  13320/18310 | decay-l3_mix_50    | tokens  2182.3M | loss 2.8807 | lr 5.51e-04 | grad 0.21 | softmax full | 190,104 tok/s | peak 19.24 GiB
+step  13330/18310 | decay-l3_mix_50    | tokens  2184.0M | loss 2.9171 | lr 5.50e-04 | grad 0.22 | softmax full | 189,964 tok/s | peak 19.24 GiB
+step  13340/18310 | decay-l3_mix_50    | tokens  2185.6M | loss 2.8681 | lr 5.49e-04 | grad 0.22 | softmax full | 190,033 tok/s | peak 19.24 GiB
+step  13350/18310 | decay-l3_mix_50    | tokens  2187.3M | loss 2.8809 | lr 5.48e-04 | grad 0.22 | softmax full | 189,752 tok/s | peak 19.24 GiB
+step  13360/18310 | decay-l3_mix_50    | tokens  2188.9M | loss 2.8506 | lr 5.47e-04 | grad 0.20 | softmax full | 189,709 tok/s | peak 19.24 GiB
+step  13370/18310 | decay-l3_mix_50    | tokens  2190.5M | loss 2.8814 | lr 5.46e-04 | grad 0.23 | softmax full | 189,724 tok/s | peak 19.24 GiB
+step  13380/18310 | decay-l3_mix_50    | tokens  2192.2M | loss 2.8795 | lr 5.45e-04 | grad 0.23 | softmax full | 189,945 tok/s | peak 19.24 GiB
+step  13390/18310 | decay-l3_mix_50    | tokens  2193.8M | loss 2.9493 | lr 5.44e-04 | grad 0.22 | softmax full | 190,057 tok/s | peak 19.24 GiB
+step  13400/18310 | decay-l3_mix_50    | tokens  2195.5M | loss 2.8995 | lr 5.43e-04 | grad 0.22 | softmax full | 190,190 tok/s | peak 19.24 GiB
+step  13410/18310 | decay-l3_mix_50    | tokens  2197.1M | loss 2.9018 | lr 5.42e-04 | grad 0.21 | softmax full | 190,245 tok/s | peak 19.24 GiB
+step  13420/18310 | decay-l3_mix_50    | tokens  2198.7M | loss 2.8886 | lr 5.41e-04 | grad 0.22 | softmax full | 190,132 tok/s | peak 19.24 GiB
+step  13430/18310 | decay-l3_mix_50    | tokens  2200.4M | loss 2.9000 | lr 5.40e-04 | grad 0.21 | softmax full | 189,839 tok/s | peak 19.24 GiB
+step  13440/18310 | decay-l3_mix_50    | tokens  2202.0M | loss 2.9077 | lr 5.39e-04 | grad 0.23 | softmax full | 190,017 tok/s | peak 19.24 GiB
+step  13450/18310 | decay-l3_mix_50    | tokens  2203.6M | loss 2.9168 | lr 5.38e-04 | grad 0.23 | softmax full | 190,095 tok/s | peak 19.24 GiB
+step  13460/18310 | decay-l3_mix_50    | tokens  2205.3M | loss 2.8429 | lr 5.37e-04 | grad 0.22 | softmax full | 190,187 tok/s | peak 19.24 GiB
+step  13470/18310 | decay-l3_mix_50    | tokens  2206.9M | loss 2.8771 | lr 5.36e-04 | grad 0.23 | softmax full | 190,194 tok/s | peak 19.24 GiB
+step  13480/18310 | decay-l3_mix_50    | tokens  2208.6M | loss 2.8865 | lr 5.35e-04 | grad 0.23 | softmax full | 190,260 tok/s | peak 19.24 GiB
+step  13490/18310 | decay-l3_mix_50    | tokens  2210.2M | loss 2.9004 | lr 5.34e-04 | grad 0.22 | softmax full | 190,131 tok/s | peak 19.24 GiB
+step  13500/18310 | decay-l3_mix_50    | tokens  2211.8M | loss 2.8591 | lr 5.33e-04 | grad 0.23 | softmax full | 190,053 tok/s | peak 19.24 GiB
+  validation L2 loss: 3.1483 | ppl 23.30
+step  13510/18310 | decay-l3_mix_50    | tokens  2213.5M | loss 2.8877 | lr 5.32e-04 | grad 0.22 | softmax full | 167,175 tok/s | peak 19.24 GiB
+step  13520/18310 | decay-l3_mix_50    | tokens  2215.1M | loss 2.9000 | lr 5.31e-04 | grad 0.24 | softmax full | 190,018 tok/s | peak 19.24 GiB
+step  13530/18310 | decay-l3_mix_50    | tokens  2216.8M | loss 2.8671 | lr 5.30e-04 | grad 0.21 | softmax full | 190,011 tok/s | peak 19.24 GiB
+step  13540/18310 | decay-l3_mix_50    | tokens  2218.4M | loss 2.9012 | lr 5.29e-04 | grad 0.21 | softmax full | 190,109 tok/s | peak 19.24 GiB
+step  13550/18310 | decay-l3_mix_50    | tokens  2220.0M | loss 2.8895 | lr 5.28e-04 | grad 0.25 | softmax full | 190,172 tok/s | peak 19.24 GiB
+step  13560/18310 | decay-l3_mix_50    | tokens  2221.7M | loss 2.8615 | lr 5.27e-04 | grad 0.20 | softmax full | 190,178 tok/s | peak 19.24 GiB
+step  13570/18310 | decay-l3_mix_50    | tokens  2223.3M | loss 2.8328 | lr 5.26e-04 | grad 0.23 | softmax full | 190,209 tok/s | peak 19.24 GiB
+step  13580/18310 | decay-l3_mix_50    | tokens  2224.9M | loss 2.8747 | lr 5.25e-04 | grad 0.22 | softmax full | 190,138 tok/s | peak 19.24 GiB
+step  13590/18310 | decay-l3_mix_50    | tokens  2226.6M | loss 2.9067 | lr 5.24e-04 | grad 0.21 | softmax full | 190,016 tok/s | peak 19.24 GiB
+step  13600/18310 | decay-l3_mix_50    | tokens  2228.2M | loss 2.8896 | lr 5.23e-04 | grad 0.27 | softmax full | 189,997 tok/s | peak 19.24 GiB
+step  13610/18310 | decay-l3_mix_50    | tokens  2229.9M | loss 2.8344 | lr 5.22e-04 | grad 0.22 | softmax full | 190,129 tok/s | peak 19.24 GiB
+step  13620/18310 | decay-l3_mix_50    | tokens  2231.5M | loss 2.8874 | lr 5.21e-04 | grad 0.22 | softmax full | 190,291 tok/s | peak 19.24 GiB
+step  13630/18310 | decay-l3_mix_50    | tokens  2233.1M | loss 2.8861 | lr 5.20e-04 | grad 0.24 | softmax full | 190,364 tok/s | peak 19.24 GiB
+step  13640/18310 | decay-l3_mix_50    | tokens  2234.8M | loss 2.8991 | lr 5.19e-04 | grad 0.21 | softmax full | 190,356 tok/s | peak 19.24 GiB
+step  13650/18310 | decay-l3_mix_50    | tokens  2236.4M | loss 2.9104 | lr 5.18e-04 | grad 0.21 | softmax full | 190,210 tok/s | peak 19.24 GiB
+step  13660/18310 | decay-l3_mix_50    | tokens  2238.1M | loss 2.8790 | lr 5.17e-04 | grad 0.22 | softmax full | 190,126 tok/s | peak 19.24 GiB
+step  13670/18310 | decay-l3_mix_50    | tokens  2239.7M | loss 2.8840 | lr 5.16e-04 | grad 0.20 | softmax full | 189,939 tok/s | peak 19.24 GiB
+step  13680/18310 | decay-l3_mix_50    | tokens  2241.3M | loss 2.8731 | lr 5.15e-04 | grad 0.23 | softmax full | 190,249 tok/s | peak 19.24 GiB
+step  13690/18310 | decay-l3_mix_50    | tokens  2243.0M | loss 2.8462 | lr 5.14e-04 | grad 0.22 | softmax full | 190,170 tok/s | peak 19.24 GiB
+step  13700/18310 | decay-l3_mix_50    | tokens  2244.6M | loss 2.9105 | lr 5.13e-04 | grad 0.22 | softmax full | 190,040 tok/s | peak 19.24 GiB
+step  13710/18310 | decay-l3_mix_50    | tokens  2246.2M | loss 2.8575 | lr 5.12e-04 | grad 0.21 | softmax full | 190,235 tok/s | peak 19.24 GiB
+step  13720/18310 | decay-l3_mix_50    | tokens  2247.9M | loss 2.8529 | lr 5.11e-04 | grad 0.24 | softmax full | 190,243 tok/s | peak 19.24 GiB
+step  13730/18310 | decay-l3_mix_50    | tokens  2249.5M | loss 2.8678 | lr 5.10e-04 | grad 0.23 | softmax full | 190,072 tok/s | peak 19.24 GiB
+step  13740/18310 | decay-l3_mix_50    | tokens  2251.2M | loss 2.8587 | lr 5.09e-04 | grad 0.21 | softmax full | 190,193 tok/s | peak 19.24 GiB
+step  13750/18310 | decay-l3_mix_50    | tokens  2252.8M | loss 2.8734 | lr 5.08e-04 | grad 0.24 | softmax full | 189,967 tok/s | peak 19.24 GiB
+  validation L2 loss: 3.1382 | ppl 23.06
+step  13760/18310 | decay-l3_mix_50    | tokens  2254.4M | loss 2.8466 | lr 5.07e-04 | grad 0.23 | softmax full | 166,972 tok/s | peak 19.24 GiB
+step  13770/18310 | decay-l3_mix_50    | tokens  2256.1M | loss 2.8419 | lr 5.06e-04 | grad 0.22 | softmax full | 190,107 tok/s | peak 19.24 GiB
+step  13780/18310 | decay-l3_mix_50    | tokens  2257.7M | loss 2.8789 | lr 5.05e-04 | grad 0.21 | softmax full | 190,010 tok/s | peak 19.24 GiB
+step  13790/18310 | decay-l3_mix_50    | tokens  2259.4M | loss 2.8214 | lr 5.04e-04 | grad 0.22 | softmax full | 190,105 tok/s | peak 19.24 GiB
+step  13800/18310 | decay-l3_mix_50    | tokens  2261.0M | loss 2.8352 | lr 5.03e-04 | grad 0.22 | softmax full | 190,027 tok/s | peak 19.24 GiB
+step  13810/18310 | decay-l3_mix_50    | tokens  2262.6M | loss 2.8710 | lr 5.02e-04 | grad 0.22 | softmax full | 189,882 tok/s | peak 19.24 GiB
+step  13820/18310 | decay-l3_mix_50    | tokens  2264.3M | loss 2.8549 | lr 5.01e-04 | grad 0.22 | softmax full | 189,845 tok/s | peak 19.24 GiB
+step  13830/18310 | decay-l3_mix_50    | tokens  2265.9M | loss 2.8625 | lr 5.00e-04 | grad 0.23 | softmax full | 189,762 tok/s | peak 19.24 GiB
+step  13840/18310 | decay-l3_mix_50    | tokens  2267.5M | loss 2.8615 | lr 5.00e-04 | grad 0.20 | softmax full | 190,160 tok/s | peak 19.24 GiB
+step  13850/18310 | decay-l3_mix_50    | tokens  2269.2M | loss 2.8597 | lr 4.99e-04 | grad 0.23 | softmax full | 189,993 tok/s | peak 19.24 GiB
+step  13860/18310 | decay-l3_mix_50    | tokens  2270.8M | loss 2.8864 | lr 4.98e-04 | grad 0.29 | softmax full | 190,266 tok/s | peak 19.24 GiB
+step  13870/18310 | decay-l3_mix_50    | tokens  2272.5M | loss 2.8341 | lr 4.97e-04 | grad 0.23 | softmax full | 190,168 tok/s | peak 19.24 GiB
+step  13880/18310 | decay-l3_mix_50    | tokens  2274.1M | loss 2.8212 | lr 4.96e-04 | grad 0.51 | softmax full | 190,045 tok/s | peak 19.24 GiB
+step  13890/18310 | decay-l3_mix_50    | tokens  2275.7M | loss 2.8555 | lr 4.95e-04 | grad 0.22 | softmax full | 189,926 tok/s | peak 19.24 GiB
+step  13900/18310 | decay-l3_mix_50    | tokens  2277.4M | loss 2.8164 | lr 4.94e-04 | grad 0.23 | softmax full | 189,775 tok/s | peak 19.24 GiB
+step  13910/18310 | decay-l3_mix_50    | tokens  2279.0M | loss 2.8666 | lr 4.93e-04 | grad 0.23 | softmax full | 189,653 tok/s | peak 19.24 GiB
+step  13920/18310 | decay-l3_mix_50    | tokens  2280.7M | loss 2.8921 | lr 4.92e-04 | grad 0.21 | softmax full | 188,691 tok/s | peak 19.24 GiB
+step  13930/18310 | decay-l3_mix_50    | tokens  2282.3M | loss 2.8599 | lr 4.91e-04 | grad 0.23 | softmax full | 189,226 tok/s | peak 19.24 GiB
+step  13940/18310 | decay-l3_mix_50    | tokens  2283.9M | loss 2.8548 | lr 4.90e-04 | grad 0.23 | softmax full | 188,841 tok/s | peak 19.24 GiB
+step  13950/18310 | decay-l3_mix_50    | tokens  2285.6M | loss 2.8710 | lr 4.89e-04 | grad 0.21 | softmax full | 188,983 tok/s | peak 19.24 GiB
+step  13960/18310 | decay-l3_mix_50    | tokens  2287.2M | loss 2.8716 | lr 4.88e-04 | grad 0.21 | softmax full | 189,104 tok/s | peak 19.24 GiB
+step  13970/18310 | decay-l3_mix_50    | tokens  2288.8M | loss 2.8539 | lr 4.87e-04 | grad 0.21 | softmax full | 189,425 tok/s | peak 19.24 GiB
+step  13980/18310 | decay-l3_mix_50    | tokens  2290.5M | loss 2.8585 | lr 4.86e-04 | grad 0.21 | softmax full | 189,521 tok/s | peak 19.24 GiB
+step  13990/18310 | decay-l3_mix_50    | tokens  2292.1M | loss 2.8498 | lr 4.85e-04 | grad 0.22 | softmax full | 189,389 tok/s | peak 19.24 GiB
+step  14000/18310 | decay-l3_mix_50    | tokens  2293.8M | loss 2.8655 | lr 4.84e-04 | grad 0.21 | softmax full | 189,474 tok/s | peak 19.24 GiB
+  validation L2 loss: 3.1302 | ppl 22.88
+step  14010/18310 | decay-l3_mix_50    | tokens  2295.4M | loss 2.8655 | lr 4.83e-04 | grad 0.21 | softmax full | 124,110 tok/s | peak 19.24 GiB
+step  14020/18310 | decay-l3_mix_50    | tokens  2297.0M | loss 2.8658 | lr 4.82e-04 | grad 0.23 | softmax full | 190,030 tok/s | peak 19.24 GiB
+step  14030/18310 | decay-l3_mix_50    | tokens  2298.7M | loss 2.8332 | lr 4.81e-04 | grad 0.21 | softmax full | 190,336 tok/s | peak 19.24 GiB
+step  14040/18310 | decay-l3_mix_50    | tokens  2300.3M | loss 2.8893 | lr 4.80e-04 | grad 0.21 | softmax full | 190,486 tok/s | peak 19.24 GiB
+step  14050/18310 | decay-l3_mix_50    | tokens  2302.0M | loss 2.8366 | lr 4.79e-04 | grad 0.20 | softmax full | 190,315 tok/s | peak 19.24 GiB
+step  14060/18310 | decay-l3_mix_50    | tokens  2303.6M | loss 2.9084 | lr 4.78e-04 | grad 0.20 | softmax full | 190,059 tok/s | peak 19.24 GiB
+step  14070/18310 | decay-l3_mix_50    | tokens  2305.2M | loss 2.8610 | lr 4.77e-04 | grad 0.22 | softmax full | 176,196 tok/s | peak 19.24 GiB
+step  14080/18310 | decay-l3_mix_50    | tokens  2306.9M | loss 2.8414 | lr 4.76e-04 | grad 0.21 | softmax full | 190,650 tok/s | peak 19.24 GiB
+step  14090/18310 | decay-l3_mix_50    | tokens  2308.5M | loss 2.8493 | lr 4.75e-04 | grad 0.22 | softmax full | 190,442 tok/s | peak 19.24 GiB
+step  14100/18310 | decay-l3_mix_50    | tokens  2310.1M | loss 2.8398 | lr 4.74e-04 | grad 0.21 | softmax full | 190,379 tok/s | peak 19.24 GiB
+step  14110/18310 | decay-l3_mix_50    | tokens  2311.8M | loss 2.8702 | lr 4.73e-04 | grad 0.21 | softmax full | 190,335 tok/s | peak 19.24 GiB
+step  14120/18310 | decay-l3_mix_50    | tokens  2313.4M | loss 2.8574 | lr 4.72e-04 | grad 0.20 | softmax full | 190,075 tok/s | peak 19.24 GiB
+step  14130/18310 | decay-l3_mix_50    | tokens  2315.1M | loss 2.8472 | lr 4.71e-04 | grad 0.22 | softmax full | 189,649 tok/s | peak 19.24 GiB
+step  14140/18310 | decay-l3_mix_50    | tokens  2316.7M | loss 2.8414 | lr 4.70e-04 | grad 0.23 | softmax full | 189,241 tok/s | peak 19.24 GiB
+step  14150/18310 | decay-l3_mix_50    | tokens  2318.3M | loss 2.8570 | lr 4.69e-04 | grad 0.20 | softmax full | 189,747 tok/s | peak 19.24 GiB
+step  14160/18310 | decay-l3_mix_50    | tokens  2320.0M | loss 2.8347 | lr 4.68e-04 | grad 0.20 | softmax full | 189,228 tok/s | peak 19.24 GiB
+step  14170/18310 | decay-l3_mix_50    | tokens  2321.6M | loss 2.8235 | lr 4.67e-04 | grad 0.23 | softmax full | 189,008 tok/s | peak 19.24 GiB
+step  14180/18310 | decay-l3_mix_50    | tokens  2323.3M | loss 2.8488 | lr 4.66e-04 | grad 0.20 | softmax full | 189,153 tok/s | peak 19.24 GiB
+step  14190/18310 | decay-l3_mix_50    | tokens  2324.9M | loss 2.8396 | lr 4.65e-04 | grad 0.22 | softmax full | 189,310 tok/s | peak 19.24 GiB
+step  14200/18310 | decay-l3_mix_50    | tokens  2326.5M | loss 2.8966 | lr 4.64e-04 | grad 0.21 | softmax full | 189,507 tok/s | peak 19.24 GiB
+step  14210/18310 | decay-l3_mix_50    | tokens  2328.2M | loss 2.8498 | lr 4.63e-04 | grad 0.24 | softmax full | 189,498 tok/s | peak 19.24 GiB
+step  14220/18310 | decay-l3_mix_50    | tokens  2329.8M | loss 2.8468 | lr 4.62e-04 | grad 0.22 | softmax full | 189,590 tok/s | peak 19.24 GiB
+step  14230/18310 | decay-l3_mix_50    | tokens  2331.4M | loss 2.8649 | lr 4.61e-04 | grad 0.21 | softmax full | 189,884 tok/s | peak 19.24 GiB
+step  14240/18310 | decay-l3_mix_50    | tokens  2333.1M | loss 2.8473 | lr 4.60e-04 | grad 0.22 | softmax full | 189,788 tok/s | peak 19.24 GiB
+step  14250/18310 | decay-l3_mix_50    | tokens  2334.7M | loss 2.8522 | lr 4.59e-04 | grad 0.21 | softmax full | 190,061 tok/s | peak 19.24 GiB
+  validation L2 loss: 3.1295 | ppl 22.86
+step  14260/18310 | decay-l3_mix_50    | tokens  2336.4M | loss 2.8368 | lr 4.58e-04 | grad 0.20 | softmax full | 167,280 tok/s | peak 19.24 GiB
+step  14270/18310 | decay-l3_mix_50    | tokens  2338.0M | loss 2.8448 | lr 4.57e-04 | grad 0.22 | softmax full | 190,245 tok/s | peak 19.24 GiB
+step  14280/18310 | decay-l3_mix_50    | tokens  2339.6M | loss 2.8374 | lr 4.56e-04 | grad 0.20 | softmax full | 190,216 tok/s | peak 19.24 GiB
+step  14290/18310 | decay-l3_mix_50    | tokens  2341.3M | loss 2.8594 | lr 4.55e-04 | grad 0.22 | softmax full | 190,326 tok/s | peak 19.24 GiB
+step  14300/18310 | decay-l3_mix_50    | tokens  2342.9M | loss 2.8352 | lr 4.54e-04 | grad 0.21 | softmax full | 189,965 tok/s | peak 19.24 GiB
+step  14310/18310 | decay-l3_mix_50    | tokens  2344.6M | loss 2.8125 | lr 4.53e-04 | grad 0.23 | softmax full | 189,892 tok/s | peak 19.24 GiB
+step  14320/18310 | decay-l3_mix_50    | tokens  2346.2M | loss 2.8570 | lr 4.52e-04 | grad 0.20 | softmax full | 189,693 tok/s | peak 19.24 GiB
+step  14330/18310 | decay-l3_mix_50    | tokens  2347.8M | loss 2.8380 | lr 4.51e-04 | grad 0.21 | softmax full | 189,780 tok/s | peak 19.24 GiB
+step  14340/18310 | decay-l3_mix_50    | tokens  2349.5M | loss 2.8462 | lr 4.50e-04 | grad 0.22 | softmax full | 189,699 tok/s | peak 19.24 GiB
+step  14350/18310 | decay-l3_mix_50    | tokens  2351.1M | loss 2.8779 | lr 4.49e-04 | grad 0.24 | softmax full | 189,627 tok/s | peak 19.24 GiB
+step  14360/18310 | decay-l3_mix_50    | tokens  2352.7M | loss 2.8579 | lr 4.48e-04 | grad 0.21 | softmax full | 189,452 tok/s | peak 19.24 GiB
+step  14370/18310 | decay-l3_mix_50    | tokens  2354.4M | loss 2.8381 | lr 4.47e-04 | grad 0.20 | softmax full | 189,490 tok/s | peak 19.24 GiB
+step  14380/18310 | decay-l3_mix_50    | tokens  2356.0M | loss 2.8528 | lr 4.46e-04 | grad 0.21 | softmax full | 189,653 tok/s | peak 19.24 GiB
+step  14390/18310 | decay-l3_mix_50    | tokens  2357.7M | loss 2.8388 | lr 4.45e-04 | grad 0.21 | softmax full | 189,510 tok/s | peak 19.24 GiB
+step  14400/18310 | decay-l3_mix_50    | tokens  2359.3M | loss 2.8357 | lr 4.44e-04 | grad 0.22 | softmax full | 189,614 tok/s | peak 19.24 GiB
+step  14410/18310 | decay-l3_mix_50    | tokens  2360.9M | loss 2.8334 | lr 4.43e-04 | grad 0.21 | softmax full | 189,654 tok/s | peak 19.24 GiB
+step  14420/18310 | decay-l3_mix_50    | tokens  2362.6M | loss 2.8500 | lr 4.42e-04 | grad 0.21 | softmax full | 189,657 tok/s | peak 19.24 GiB
+step  14430/18310 | decay-l3_mix_50    | tokens  2364.2M | loss 2.8681 | lr 4.42e-04 | grad 0.20 | softmax full | 189,883 tok/s | peak 19.24 GiB
+step  14440/18310 | decay-l3_mix_50    | tokens  2365.8M | loss 2.8110 | lr 4.41e-04 | grad 0.22 | softmax full | 189,767 tok/s | peak 19.24 GiB
+step  14450/18310 | decay-l3_mix_50    | tokens  2367.5M | loss 2.8405 | lr 4.40e-04 | grad 0.22 | softmax full | 189,722 tok/s | peak 19.24 GiB
+step  14460/18310 | decay-l3_mix_50    | tokens  2369.1M | loss 2.7958 | lr 4.39e-04 | grad 0.21 | softmax full | 189,846 tok/s | peak 19.24 GiB
+step  14470/18310 | decay-l3_mix_50    | tokens  2370.8M | loss 2.8326 | lr 4.38e-04 | grad 0.23 | softmax full | 189,792 tok/s | peak 19.24 GiB
+step  14480/18310 | decay-l3_mix_50    | tokens  2372.4M | loss 2.8640 | lr 4.37e-04 | grad 0.21 | softmax full | 189,580 tok/s | peak 19.24 GiB
+step  14490/18310 | decay-l3_mix_50    | tokens  2374.0M | loss 2.8192 | lr 4.36e-04 | grad 0.22 | softmax full | 189,678 tok/s | peak 19.24 GiB
+step  14500/18310 | decay-l3_mix_50    | tokens  2375.7M | loss 2.8151 | lr 4.35e-04 | grad 0.21 | softmax full | 189,595 tok/s | peak 19.24 GiB
+  validation L2 loss: 3.1222 | ppl 22.70
+step  14510/18310 | decay-l3_mix_50    | tokens  2377.3M | loss 2.8299 | lr 4.34e-04 | grad 0.22 | softmax full | 166,948 tok/s | peak 19.24 GiB
+step  14520/18310 | decay-l3_mix_50    | tokens  2379.0M | loss 2.8562 | lr 4.33e-04 | grad 0.22 | softmax full | 189,742 tok/s | peak 19.24 GiB
+step  14530/18310 | decay-l3_mix_50    | tokens  2380.6M | loss 2.8390 | lr 4.32e-04 | grad 0.24 | softmax full | 189,975 tok/s | peak 19.24 GiB
+step  14540/18310 | decay-l3_mix_50    | tokens  2382.2M | loss 2.8465 | lr 4.31e-04 | grad 0.23 | softmax full | 190,290 tok/s | peak 19.24 GiB
+step  14550/18310 | decay-l3_mix_50    | tokens  2383.9M | loss 2.8366 | lr 4.30e-04 | grad 0.22 | softmax full | 190,396 tok/s | peak 19.24 GiB
+step  14560/18310 | decay-l3_mix_50    | tokens  2385.5M | loss 2.8478 | lr 4.29e-04 | grad 0.22 | softmax full | 190,226 tok/s | peak 19.24 GiB
+step  14570/18310 | decay-l3_mix_50    | tokens  2387.1M | loss 2.8323 | lr 4.28e-04 | grad 0.22 | softmax full | 190,131 tok/s | peak 19.24 GiB
+step  14580/18310 | decay-l3_mix_50    | tokens  2388.8M | loss 2.8464 | lr 4.27e-04 | grad 0.27 | softmax full | 190,290 tok/s | peak 19.24 GiB
+step  14590/18310 | decay-l3_mix_50    | tokens  2390.4M | loss 2.8545 | lr 4.26e-04 | grad 0.21 | softmax full | 190,325 tok/s | peak 19.24 GiB
+step  14600/18310 | decay-l3_mix_50    | tokens  2392.1M | loss 2.8681 | lr 4.25e-04 | grad 0.24 | softmax full | 190,330 tok/s | peak 19.24 GiB
+step  14610/18310 | decay-l3_mix_50    | tokens  2393.7M | loss 2.8296 | lr 4.24e-04 | grad 0.21 | softmax full | 190,234 tok/s | peak 19.24 GiB
+step  14620/18310 | decay-l3_mix_50    | tokens  2395.3M | loss 2.8486 | lr 4.23e-04 | grad 0.21 | softmax full | 190,528 tok/s | peak 19.24 GiB
+step  14630/18310 | decay-l3_mix_50    | tokens  2397.0M | loss 2.8568 | lr 4.22e-04 | grad 0.22 | softmax full | 190,657 tok/s | peak 19.24 GiB
+step  14640/18310 | decay-l3_mix_50    | tokens  2398.6M | loss 2.7957 | lr 4.21e-04 | grad 0.22 | softmax full | 190,603 tok/s | peak 19.24 GiB
+step  14650/18310 | decay-l3_mix_50    | tokens  2400.3M | loss 2.8052 | lr 4.20e-04 | grad 0.21 | softmax full | 190,404 tok/s | peak 19.24 GiB
+step  14660/18310 | decay-l3_mix_50    | tokens  2401.9M | loss 2.8666 | lr 4.19e-04 | grad 0.22 | softmax full | 190,255 tok/s | peak 19.24 GiB
+step  14670/18310 | decay-l3_mix_50    | tokens  2403.5M | loss 2.8574 | lr 4.18e-04 | grad 0.22 | softmax full | 190,480 tok/s | peak 19.24 GiB
+step  14680/18310 | decay-l3_mix_50    | tokens  2405.2M | loss 2.8459 | lr 4.17e-04 | grad 0.22 | softmax full | 190,556 tok/s | peak 19.24 GiB
+step  14690/18310 | decay-l3_mix_50    | tokens  2406.8M | loss 2.8558 | lr 4.16e-04 | grad 0.22 | softmax full | 190,489 tok/s | peak 19.24 GiB
+step  14700/18310 | decay-l3_mix_50    | tokens  2408.4M | loss 2.8364 | lr 4.15e-04 | grad 0.22 | softmax full | 190,018 tok/s | peak 19.24 GiB
+step  14710/18310 | decay-l3_mix_50    | tokens  2410.1M | loss 2.8155 | lr 4.14e-04 | grad 0.22 | softmax full | 189,852 tok/s | peak 19.24 GiB
+step  14720/18310 | decay-l3_mix_50    | tokens  2411.7M | loss 2.8439 | lr 4.13e-04 | grad 0.21 | softmax full | 190,138 tok/s | peak 19.24 GiB
+step  14730/18310 | decay-l3_mix_50    | tokens  2413.4M | loss 2.8404 | lr 4.12e-04 | grad 0.22 | softmax full | 189,986 tok/s | peak 19.24 GiB
+step  14740/18310 | decay-l3_mix_50    | tokens  2415.0M | loss 2.8395 | lr 4.11e-04 | grad 0.22 | softmax full | 189,851 tok/s | peak 19.24 GiB
+step  14750/18310 | decay-l3_mix_50    | tokens  2416.6M | loss 2.8132 | lr 4.10e-04 | grad 0.22 | softmax full | 189,991 tok/s | peak 19.24 GiB
+  validation L2 loss: 3.1133 | ppl 22.50
+step  14760/18310 | decay-l3_mix_50    | tokens  2418.3M | loss 2.8938 | lr 4.09e-04 | grad 0.24 | softmax full | 167,380 tok/s | peak 19.24 GiB
+step  14770/18310 | decay-l3_mix_50    | tokens  2419.9M | loss 2.8581 | lr 4.08e-04 | grad 0.21 | softmax full | 190,406 tok/s | peak 19.24 GiB
+step  14780/18310 | decay-l3_mix_50    | tokens  2421.6M | loss 2.8333 | lr 4.07e-04 | grad 0.21 | softmax full | 190,396 tok/s | peak 19.24 GiB
+step  14790/18310 | decay-l3_mix_50    | tokens  2423.2M | loss 2.8410 | lr 4.06e-04 | grad 0.20 | softmax full | 190,459 tok/s | peak 19.24 GiB
+step  14800/18310 | decay-l3_mix_50    | tokens  2424.8M | loss 2.8216 | lr 4.05e-04 | grad 0.21 | softmax full | 190,419 tok/s | peak 19.24 GiB
+step  14810/18310 | decay-l3_mix_50    | tokens  2426.5M | loss 2.8334 | lr 4.04e-04 | grad 0.21 | softmax full | 190,474 tok/s | peak 19.24 GiB
+step  14820/18310 | decay-l3_mix_50    | tokens  2428.1M | loss 2.7877 | lr 4.03e-04 | grad 0.21 | softmax full | 190,068 tok/s | peak 19.24 GiB
+step  14830/18310 | decay-l3_mix_50    | tokens  2429.7M | loss 2.8170 | lr 4.02e-04 | grad 0.24 | softmax full | 190,008 tok/s | peak 19.24 GiB
+step  14840/18310 | decay-l3_mix_50    | tokens  2431.4M | loss 2.7962 | lr 4.01e-04 | grad 0.20 | softmax full | 189,888 tok/s | peak 19.24 GiB
+step  14850/18310 | decay-l3_mix_50    | tokens  2433.0M | loss 2.8117 | lr 4.00e-04 | grad 0.22 | softmax full | 189,708 tok/s | peak 19.24 GiB
+step  14860/18310 | decay-l3_mix_50    | tokens  2434.7M | loss 2.8510 | lr 3.99e-04 | grad 0.20 | softmax full | 189,708 tok/s | peak 19.24 GiB
+step  14870/18310 | decay-l3_mix_50    | tokens  2436.3M | loss 2.8063 | lr 3.98e-04 | grad 0.24 | softmax full | 189,685 tok/s | peak 19.24 GiB
+step  14880/18310 | decay-l3_mix_50    | tokens  2437.9M | loss 2.7858 | lr 3.97e-04 | grad 0.21 | softmax full | 189,584 tok/s | peak 19.24 GiB
+step  14890/18310 | decay-l3_mix_50    | tokens  2439.6M | loss 2.8159 | lr 3.96e-04 | grad 0.24 | softmax full | 189,857 tok/s | peak 19.24 GiB
+step  14900/18310 | decay-l3_mix_50    | tokens  2441.2M | loss 2.8081 | lr 3.95e-04 | grad 0.22 | softmax full | 189,621 tok/s | peak 19.24 GiB
+step  14910/18310 | decay-l3_mix_50    | tokens  2442.9M | loss 2.8255 | lr 3.94e-04 | grad 0.21 | softmax full | 189,605 tok/s | peak 19.24 GiB
+step  14920/18310 | decay-l3_mix_50    | tokens  2444.5M | loss 2.8238 | lr 3.93e-04 | grad 0.21 | softmax full | 189,408 tok/s | peak 19.24 GiB
+step  14930/18310 | decay-l3_mix_50    | tokens  2446.1M | loss 2.8327 | lr 3.92e-04 | grad 0.20 | softmax full | 189,263 tok/s | peak 19.24 GiB
+step  14940/18310 | decay-l3_mix_50    | tokens  2447.8M | loss 2.8105 | lr 3.91e-04 | grad 0.21 | softmax full | 189,743 tok/s | peak 19.24 GiB
+step  14950/18310 | decay-l3_mix_50    | tokens  2449.4M | loss 2.7702 | lr 3.90e-04 | grad 0.20 | softmax full | 190,017 tok/s | peak 19.24 GiB
+step  14960/18310 | decay-l3_mix_50    | tokens  2451.0M | loss 2.7856 | lr 3.89e-04 | grad 0.21 | softmax full | 190,021 tok/s | peak 19.24 GiB
+step  14970/18310 | decay-l3_mix_50    | tokens  2452.7M | loss 2.8008 | lr 3.88e-04 | grad 0.23 | softmax full | 190,219 tok/s | peak 19.24 GiB
+step  14980/18310 | decay-l3_mix_50    | tokens  2454.3M | loss 2.8406 | lr 3.87e-04 | grad 0.21 | softmax full | 190,423 tok/s | peak 19.24 GiB
+step  14990/18310 | decay-l3_mix_50    | tokens  2456.0M | loss 2.7895 | lr 3.86e-04 | grad 0.21 | softmax full | 190,555 tok/s | peak 19.24 GiB
+step  15000/18310 | decay-l3_mix_50    | tokens  2457.6M | loss 2.8167 | lr 3.85e-04 | grad 0.21 | softmax full | 190,354 tok/s | peak 19.24 GiB
+  validation L2 loss: 3.1048 | ppl 22.31
+step  15010/18310 | decay-l3_mix_50    | tokens  2459.2M | loss 2.8487 | lr 3.84e-04 | grad 0.20 | softmax full | 120,523 tok/s | peak 19.24 GiB
+step  15020/18310 | decay-l3_mix_50    | tokens  2460.9M | loss 2.8057 | lr 3.83e-04 | grad 0.21 | softmax full | 190,914 tok/s | peak 19.24 GiB
+step  15030/18310 | decay-l3_mix_50    | tokens  2462.5M | loss 2.8371 | lr 3.83e-04 | grad 0.21 | softmax full | 190,896 tok/s | peak 19.24 GiB
+step  15040/18310 | decay-l3_mix_50    | tokens  2464.2M | loss 2.8029 | lr 3.82e-04 | grad 0.22 | softmax full | 190,817 tok/s | peak 19.24 GiB
+step  15050/18310 | decay-l3_mix_50    | tokens  2465.8M | loss 2.8090 | lr 3.81e-04 | grad 0.23 | softmax full | 191,076 tok/s | peak 19.24 GiB
+step  15060/18310 | decay-l3_mix_50    | tokens  2467.4M | loss 2.8032 | lr 3.80e-04 | grad 0.22 | softmax full | 190,920 tok/s | peak 19.24 GiB
+step  15070/18310 | decay-l3_mix_50    | tokens  2469.1M | loss 2.8197 | lr 3.79e-04 | grad 0.24 | softmax full | 190,994 tok/s | peak 19.24 GiB
+step  15080/18310 | decay-l3_mix_50    | tokens  2470.7M | loss 2.8094 | lr 3.78e-04 | grad 0.22 | softmax full | 190,786 tok/s | peak 19.24 GiB
+step  15090/18310 | decay-l3_mix_50    | tokens  2472.3M | loss 2.7927 | lr 3.77e-04 | grad 0.22 | softmax full | 190,814 tok/s | peak 19.24 GiB
+step  15100/18310 | decay-l3_mix_50    | tokens  2474.0M | loss 2.8385 | lr 3.76e-04 | grad 0.21 | softmax full | 190,796 tok/s | peak 19.24 GiB
+step  15110/18310 | decay-l3_mix_50    | tokens  2475.6M | loss 2.8186 | lr 3.75e-04 | grad 0.22 | softmax full | 190,571 tok/s | peak 19.24 GiB
+step  15120/18310 | decay-l3_mix_50    | tokens  2477.3M | loss 2.8232 | lr 3.74e-04 | grad 0.22 | softmax full | 190,576 tok/s | peak 19.24 GiB
+step  15130/18310 | decay-l3_mix_50    | tokens  2478.9M | loss 2.8185 | lr 3.73e-04 | grad 0.22 | softmax full | 190,315 tok/s | peak 19.24 GiB
+step  15140/18310 | decay-l3_mix_50    | tokens  2480.5M | loss 2.8030 | lr 3.72e-04 | grad 0.20 | softmax full | 190,194 tok/s | peak 19.24 GiB
+step  15150/18310 | decay-l3_mix_50    | tokens  2482.2M | loss 2.8519 | lr 3.71e-04 | grad 0.22 | softmax full | 190,178 tok/s | peak 19.24 GiB
+step  15160/18310 | decay-l3_mix_50    | tokens  2483.8M | loss 2.7495 | lr 3.70e-04 | grad 0.23 | softmax full | 190,155 tok/s | peak 19.24 GiB
+step  15170/18310 | decay-l3_mix_50    | tokens  2485.5M | loss 2.8220 | lr 3.69e-04 | grad 0.22 | softmax full | 189,905 tok/s | peak 19.24 GiB
+step  15180/18310 | decay-l3_mix_50    | tokens  2487.1M | loss 2.8148 | lr 3.68e-04 | grad 0.21 | softmax full | 189,736 tok/s | peak 19.24 GiB
+step  15190/18310 | decay-l3_mix_50    | tokens  2488.7M | loss 2.8225 | lr 3.67e-04 | grad 0.22 | softmax full | 189,773 tok/s | peak 19.24 GiB
+step  15200/18310 | decay-l3_mix_50    | tokens  2490.4M | loss 2.7985 | lr 3.66e-04 | grad 0.22 | softmax full | 189,862 tok/s | peak 19.24 GiB
+step  15210/18310 | decay-l3_mix_50    | tokens  2492.0M | loss 2.8138 | lr 3.65e-04 | grad 0.21 | softmax full | 189,745 tok/s | peak 19.24 GiB
+step  15220/18310 | decay-l3_mix_50    | tokens  2493.6M | loss 2.7937 | lr 3.64e-04 | grad 0.22 | softmax full | 189,803 tok/s | peak 19.24 GiB
+step  15230/18310 | decay-l3_mix_50    | tokens  2495.3M | loss 2.8484 | lr 3.63e-04 | grad 0.22 | softmax full | 189,913 tok/s | peak 19.24 GiB
+step  15240/18310 | decay-l3_mix_50    | tokens  2496.9M | loss 2.8167 | lr 3.62e-04 | grad 0.23 | softmax full | 190,001 tok/s | peak 19.24 GiB
+step  15250/18310 | decay-l3_mix_50    | tokens  2498.6M | loss 2.8246 | lr 3.61e-04 | grad 0.22 | softmax full | 189,811 tok/s | peak 19.24 GiB
+  validation L2 loss: 3.0969 | ppl 22.13
+step  15260/18310 | decay-l3_mix_50    | tokens  2500.2M | loss 2.8378 | lr 3.60e-04 | grad 0.23 | softmax full | 166,729 tok/s | peak 19.24 GiB
+step  15270/18310 | decay-l3_mix_50    | tokens  2501.8M | loss 2.8471 | lr 3.59e-04 | grad 0.23 | softmax full | 189,524 tok/s | peak 19.24 GiB
+step  15280/18310 | decay-l3_mix_50    | tokens  2503.5M | loss 2.8220 | lr 3.58e-04 | grad 0.22 | softmax full | 189,584 tok/s | peak 19.24 GiB
+step  15290/18310 | decay-l3_mix_50    | tokens  2505.1M | loss 2.8162 | lr 3.57e-04 | grad 0.22 | softmax full | 189,314 tok/s | peak 19.24 GiB
+step  15300/18310 | decay-l3_mix_50    | tokens  2506.8M | loss 2.7951 | lr 3.56e-04 | grad 0.22 | softmax full | 189,336 tok/s | peak 19.24 GiB
+step  15310/18310 | decay-l3_mix_50    | tokens  2508.4M | loss 2.8113 | lr 3.55e-04 | grad 0.20 | softmax full | 189,369 tok/s | peak 19.24 GiB
+step  15320/18310 | decay-l3_mix_50    | tokens  2510.0M | loss 2.8483 | lr 3.54e-04 | grad 0.22 | softmax full | 189,572 tok/s | peak 19.24 GiB
+step  15330/18310 | decay-l3_mix_50    | tokens  2511.7M | loss 2.8187 | lr 3.53e-04 | grad 0.21 | softmax full | 177,018 tok/s | peak 19.24 GiB
+step  15340/18310 | decay-l3_mix_50    | tokens  2513.3M | loss 2.8236 | lr 3.52e-04 | grad 0.22 | softmax full | 189,957 tok/s | peak 19.24 GiB
+step  15350/18310 | decay-l3_mix_50    | tokens  2514.9M | loss 2.8101 | lr 3.51e-04 | grad 0.21 | softmax full | 190,224 tok/s | peak 19.24 GiB
+step  15360/18310 | decay-l3_mix_50    | tokens  2516.6M | loss 2.8011 | lr 3.50e-04 | grad 0.20 | softmax full | 190,429 tok/s | peak 19.24 GiB
+step  15370/18310 | decay-l3_mix_50    | tokens  2518.2M | loss 2.8287 | lr 3.49e-04 | grad 0.23 | softmax full | 190,283 tok/s | peak 19.24 GiB
+step  15380/18310 | decay-l3_mix_50    | tokens  2519.9M | loss 2.7960 | lr 3.48e-04 | grad 0.21 | softmax full | 190,025 tok/s | peak 19.24 GiB
+step  15390/18310 | decay-l3_mix_50    | tokens  2521.5M | loss 2.8210 | lr 3.47e-04 | grad 0.21 | softmax full | 190,127 tok/s | peak 19.24 GiB
+step  15400/18310 | decay-l3_mix_50    | tokens  2523.1M | loss 2.8266 | lr 3.46e-04 | grad 0.21 | softmax full | 190,357 tok/s | peak 19.24 GiB
+step  15410/18310 | decay-l3_mix_50    | tokens  2524.8M | loss 2.8463 | lr 3.45e-04 | grad 0.31 | softmax full | 190,569 tok/s | peak 19.24 GiB
+step  15420/18310 | decay-l3_mix_50    | tokens  2526.4M | loss 2.8234 | lr 3.44e-04 | grad 0.22 | softmax full | 190,363 tok/s | peak 19.24 GiB
+step  15430/18310 | decay-l3_mix_50    | tokens  2528.1M | loss 2.8120 | lr 3.43e-04 | grad 0.22 | softmax full | 190,413 tok/s | peak 19.24 GiB
+step  15440/18310 | decay-l3_mix_50    | tokens  2529.7M | loss 2.8253 | lr 3.42e-04 | grad 0.22 | softmax full | 190,137 tok/s | peak 19.24 GiB
+step  15450/18310 | decay-l3_mix_50    | tokens  2531.3M | loss 2.7845 | lr 3.41e-04 | grad 0.24 | softmax full | 190,522 tok/s | peak 19.24 GiB
+step  15460/18310 | decay-l3_mix_50    | tokens  2533.0M | loss 2.7756 | lr 3.40e-04 | grad 0.23 | softmax full | 190,629 tok/s | peak 19.24 GiB
+step  15470/18310 | decay-l3_mix_50    | tokens  2534.6M | loss 2.8216 | lr 3.39e-04 | grad 0.22 | softmax full | 190,409 tok/s | peak 19.24 GiB
+step  15480/18310 | decay-l3_mix_50    | tokens  2536.2M | loss 2.8161 | lr 3.38e-04 | grad 0.22 | softmax full | 190,572 tok/s | peak 19.24 GiB
+step  15490/18310 | decay-l3_mix_50    | tokens  2537.9M | loss 2.7908 | lr 3.37e-04 | grad 0.21 | softmax full | 190,567 tok/s | peak 19.24 GiB
+step  15500/18310 | decay-l3_mix_50    | tokens  2539.5M | loss 2.8172 | lr 3.36e-04 | grad 0.21 | softmax full | 190,495 tok/s | peak 19.24 GiB
+  validation L2 loss: 3.0907 | ppl 21.99
+step  15510/18310 | decay-l3_mix_50    | tokens  2541.2M | loss 2.8179 | lr 3.35e-04 | grad 0.21 | softmax full | 167,366 tok/s | peak 19.24 GiB
+step  15520/18310 | decay-l3_mix_50    | tokens  2542.8M | loss 2.8208 | lr 3.34e-04 | grad 0.21 | softmax full | 190,382 tok/s | peak 19.24 GiB
+step  15530/18310 | decay-l3_mix_50    | tokens  2544.4M | loss 2.8120 | lr 3.33e-04 | grad 0.21 | softmax full | 190,325 tok/s | peak 19.24 GiB
+step  15540/18310 | decay-l3_mix_50    | tokens  2546.1M | loss 2.7936 | lr 3.32e-04 | grad 0.24 | softmax full | 190,191 tok/s | peak 19.24 GiB
+step  15550/18310 | decay-l3_mix_50    | tokens  2547.7M | loss 2.8007 | lr 3.31e-04 | grad 0.22 | softmax full | 188,951 tok/s | peak 19.24 GiB
+step  15560/18310 | decay-l3_mix_50    | tokens  2549.4M | loss 2.8180 | lr 3.30e-04 | grad 0.21 | softmax full | 190,026 tok/s | peak 19.24 GiB
+step  15570/18310 | decay-l3_mix_50    | tokens  2551.0M | loss 2.8391 | lr 3.29e-04 | grad 0.22 | softmax full | 189,974 tok/s | peak 19.24 GiB
+step  15580/18310 | decay-l3_mix_50    | tokens  2552.6M | loss 2.7806 | lr 3.28e-04 | grad 0.21 | softmax full | 190,271 tok/s | peak 19.24 GiB
+step  15590/18310 | decay-l3_mix_50    | tokens  2554.3M | loss 2.7847 | lr 3.27e-04 | grad 0.21 | softmax full | 189,892 tok/s | peak 19.24 GiB
+step  15600/18310 | decay-l3_mix_50    | tokens  2555.9M | loss 2.8189 | lr 3.26e-04 | grad 0.20 | softmax full | 190,213 tok/s | peak 19.24 GiB
+step  15610/18310 | decay-l3_mix_50    | tokens  2557.5M | loss 2.8401 | lr 3.25e-04 | grad 0.21 | softmax full | 190,435 tok/s | peak 19.24 GiB
+step  15620/18310 | decay-l3_mix_50    | tokens  2559.2M | loss 2.8047 | lr 3.24e-04 | grad 0.24 | softmax full | 189,915 tok/s | peak 19.24 GiB
+step  15630/18310 | decay-l3_mix_50    | tokens  2560.8M | loss 2.7945 | lr 3.24e-04 | grad 0.22 | softmax full | 190,006 tok/s | peak 19.24 GiB
+step  15640/18310 | decay-l3_mix_50    | tokens  2562.5M | loss 2.7755 | lr 3.23e-04 | grad 0.22 | softmax full | 190,267 tok/s | peak 19.24 GiB
+step  15650/18310 | decay-l3_mix_50    | tokens  2564.1M | loss 2.8165 | lr 3.22e-04 | grad 0.21 | softmax full | 190,018 tok/s | peak 19.24 GiB
+step  15660/18310 | decay-l3_mix_50    | tokens  2565.7M | loss 2.7876 | lr 3.21e-04 | grad 0.21 | softmax full | 189,921 tok/s | peak 19.24 GiB
+step  15670/18310 | decay-l3_mix_50    | tokens  2567.4M | loss 2.8068 | lr 3.20e-04 | grad 0.21 | softmax full | 189,883 tok/s | peak 19.24 GiB
+step  15680/18310 | decay-l3_mix_50    | tokens  2569.0M | loss 2.7807 | lr 3.19e-04 | grad 0.23 | softmax full | 189,805 tok/s | peak 19.24 GiB
+step  15690/18310 | decay-l3_mix_50    | tokens  2570.6M | loss 2.8227 | lr 3.18e-04 | grad 0.20 | softmax full | 189,616 tok/s | peak 19.24 GiB
+step  15700/18310 | decay-l3_mix_50    | tokens  2572.3M | loss 2.7900 | lr 3.17e-04 | grad 0.22 | softmax full | 189,677 tok/s | peak 19.24 GiB
+step  15710/18310 | decay-l3_mix_50    | tokens  2573.9M | loss 2.8151 | lr 3.16e-04 | grad 0.22 | softmax full | 189,908 tok/s | peak 19.24 GiB
+step  15720/18310 | decay-l3_mix_50    | tokens  2575.6M | loss 2.7841 | lr 3.15e-04 | grad 0.23 | softmax full | 190,407 tok/s | peak 19.24 GiB
+step  15730/18310 | decay-l3_mix_50    | tokens  2577.2M | loss 2.7901 | lr 3.14e-04 | grad 0.21 | softmax full | 190,459 tok/s | peak 19.24 GiB
+step  15740/18310 | decay-l3_mix_50    | tokens  2578.8M | loss 2.8101 | lr 3.13e-04 | grad 0.22 | softmax full | 190,338 tok/s | peak 19.24 GiB
+step  15750/18310 | decay-l3_mix_50    | tokens  2580.5M | loss 2.7964 | lr 3.12e-04 | grad 0.21 | softmax full | 190,288 tok/s | peak 19.24 GiB
+  validation L2 loss: 3.0826 | ppl 21.82
+step  15760/18310 | decay-l3_mix_50    | tokens  2582.1M | loss 2.7801 | lr 3.11e-04 | grad 0.22 | softmax full | 167,510 tok/s | peak 19.24 GiB
+step  15770/18310 | decay-l3_mix_50    | tokens  2583.8M | loss 2.8497 | lr 3.10e-04 | grad 0.47 | softmax full | 190,289 tok/s | peak 19.24 GiB
+step  15780/18310 | decay-l3_mix_50    | tokens  2585.4M | loss 2.8313 | lr 3.09e-04 | grad 0.22 | softmax full | 190,245 tok/s | peak 19.24 GiB
+step  15790/18310 | decay-l3_mix_50    | tokens  2587.0M | loss 2.7904 | lr 3.08e-04 | grad 0.21 | softmax full | 190,251 tok/s | peak 19.24 GiB
+step  15800/18310 | decay-l3_mix_50    | tokens  2588.7M | loss 2.7973 | lr 3.07e-04 | grad 0.21 | softmax full | 190,400 tok/s | peak 19.24 GiB
+step  15810/18310 | decay-l3_mix_50    | tokens  2590.3M | loss 2.7862 | lr 3.06e-04 | grad 0.22 | softmax full | 190,343 tok/s | peak 19.24 GiB
+step  15820/18310 | decay-l3_mix_50    | tokens  2591.9M | loss 2.7850 | lr 3.05e-04 | grad 0.22 | softmax full | 190,381 tok/s | peak 19.24 GiB
+step  15830/18310 | decay-l3_mix_50    | tokens  2593.6M | loss 2.7690 | lr 3.04e-04 | grad 0.22 | softmax full | 190,479 tok/s | peak 19.24 GiB
+step  15840/18310 | decay-l3_mix_50    | tokens  2595.2M | loss 2.7889 | lr 3.03e-04 | grad 0.21 | softmax full | 190,407 tok/s | peak 19.24 GiB
+step  15850/18310 | decay-l3_mix_50    | tokens  2596.9M | loss 2.8148 | lr 3.02e-04 | grad 0.21 | softmax full | 190,761 tok/s | peak 19.24 GiB
+step  15860/18310 | decay-l3_mix_50    | tokens  2598.5M | loss 2.7945 | lr 3.01e-04 | grad 0.20 | softmax full | 190,278 tok/s | peak 19.24 GiB
+step  15870/18310 | decay-l3_mix_50    | tokens  2600.1M | loss 2.8027 | lr 3.00e-04 | grad 0.21 | softmax full | 190,656 tok/s | peak 19.24 GiB
+step  15880/18310 | decay-l3_mix_50    | tokens  2601.8M | loss 2.7871 | lr 2.99e-04 | grad 0.21 | softmax full | 190,532 tok/s | peak 19.24 GiB
+step  15890/18310 | decay-l3_mix_50    | tokens  2603.4M | loss 2.7930 | lr 2.98e-04 | grad 0.21 | softmax full | 190,433 tok/s | peak 19.24 GiB
+step  15900/18310 | decay-l3_mix_50    | tokens  2605.1M | loss 2.7810 | lr 2.97e-04 | grad 0.22 | softmax full | 190,293 tok/s | peak 19.24 GiB
+step  15910/18310 | decay-l3_mix_50    | tokens  2606.7M | loss 2.8041 | lr 2.96e-04 | grad 0.20 | softmax full | 190,185 tok/s | peak 19.24 GiB
+step  15920/18310 | decay-l3_mix_50    | tokens  2608.3M | loss 2.7858 | lr 2.95e-04 | grad 0.22 | softmax full | 190,566 tok/s | peak 19.24 GiB
+step  15930/18310 | decay-l3_mix_50    | tokens  2610.0M | loss 2.7847 | lr 2.94e-04 | grad 0.21 | softmax full | 190,610 tok/s | peak 19.24 GiB
+step  15940/18310 | decay-l3_mix_50    | tokens  2611.6M | loss 2.8049 | lr 2.93e-04 | grad 0.22 | softmax full | 190,767 tok/s | peak 19.24 GiB
+step  15950/18310 | decay-l3_mix_50    | tokens  2613.2M | loss 2.7738 | lr 2.92e-04 | grad 0.23 | softmax full | 190,694 tok/s | peak 19.24 GiB
+step  15960/18310 | decay-l3_mix_50    | tokens  2614.9M | loss 2.7878 | lr 2.91e-04 | grad 0.23 | softmax full | 190,631 tok/s | peak 19.24 GiB
+step  15970/18310 | decay-l3_mix_50    | tokens  2616.5M | loss 2.7817 | lr 2.90e-04 | grad 0.23 | softmax full | 190,412 tok/s | peak 19.24 GiB
+step  15980/18310 | decay-l3_mix_50    | tokens  2618.2M | loss 2.8002 | lr 2.89e-04 | grad 0.23 | softmax full | 190,256 tok/s | peak 19.24 GiB
+step  15990/18310 | decay-l3_mix_50    | tokens  2619.8M | loss 2.7876 | lr 2.88e-04 | grad 0.21 | softmax full | 190,202 tok/s | peak 19.24 GiB
+step  16000/18310 | decay-l3_mix_50    | tokens  2621.4M | loss 2.7872 | lr 2.87e-04 | grad 0.21 | softmax full | 190,079 tok/s | peak 19.24 GiB
+  validation L2 loss: 3.0754 | ppl 21.66
+step  16010/18310 | decay-l3_mix_50    | tokens  2623.1M | loss 2.8069 | lr 2.86e-04 | grad 0.22 | softmax full | 120,899 tok/s | peak 19.24 GiB
+step  16020/18310 | decay-l3_mix_50    | tokens  2624.7M | loss 2.7955 | lr 2.85e-04 | grad 0.21 | softmax full | 190,083 tok/s | peak 19.24 GiB
+step  16030/18310 | decay-l3_mix_50    | tokens  2626.4M | loss 2.7540 | lr 2.84e-04 | grad 0.21 | softmax full | 190,754 tok/s | peak 19.24 GiB
+step  16040/18310 | decay-l3_mix_50    | tokens  2628.0M | loss 2.7619 | lr 2.83e-04 | grad 0.24 | softmax full | 190,894 tok/s | peak 19.24 GiB
+step  16050/18310 | decay-l3_mix_50    | tokens  2629.6M | loss 2.8041 | lr 2.82e-04 | grad 0.21 | softmax full | 190,904 tok/s | peak 19.24 GiB
+step  16060/18310 | decay-l3_mix_50    | tokens  2631.3M | loss 2.8007 | lr 2.81e-04 | grad 0.23 | softmax full | 189,882 tok/s | peak 19.24 GiB
+step  16070/18310 | decay-l3_mix_50    | tokens  2632.9M | loss 2.7826 | lr 2.80e-04 | grad 0.22 | softmax full | 190,709 tok/s | peak 19.24 GiB
+step  16080/18310 | decay-l3_mix_50    | tokens  2634.5M | loss 2.7956 | lr 2.79e-04 | grad 0.21 | softmax full | 190,416 tok/s | peak 19.24 GiB
+step  16090/18310 | decay-l3_mix_50    | tokens  2636.2M | loss 2.8174 | lr 2.78e-04 | grad 0.20 | softmax full | 190,483 tok/s | peak 19.24 GiB
+step  16100/18310 | decay-l3_mix_50    | tokens  2637.8M | loss 2.7758 | lr 2.77e-04 | grad 0.21 | softmax full | 190,495 tok/s | peak 19.24 GiB
+step  16110/18310 | decay-l3_mix_50    | tokens  2639.5M | loss 2.7780 | lr 2.76e-04 | grad 0.20 | softmax full | 190,372 tok/s | peak 19.24 GiB
+step  16120/18310 | decay-l3_mix_50    | tokens  2641.1M | loss 2.7814 | lr 2.75e-04 | grad 0.22 | softmax full | 190,319 tok/s | peak 19.24 GiB
+step  16130/18310 | decay-l3_mix_50    | tokens  2642.7M | loss 2.8237 | lr 2.74e-04 | grad 0.22 | softmax full | 190,229 tok/s | peak 19.24 GiB
+step  16140/18310 | decay-l3_mix_50    | tokens  2644.4M | loss 2.8110 | lr 2.73e-04 | grad 0.20 | softmax full | 190,144 tok/s | peak 19.24 GiB
+step  16150/18310 | decay-l3_mix_50    | tokens  2646.0M | loss 2.7820 | lr 2.72e-04 | grad 0.21 | softmax full | 190,057 tok/s | peak 19.24 GiB
+step  16160/18310 | decay-l3_mix_50    | tokens  2647.7M | loss 2.7971 | lr 2.71e-04 | grad 0.22 | softmax full | 189,985 tok/s | peak 19.24 GiB
+step  16170/18310 | decay-l3_mix_50    | tokens  2649.3M | loss 2.7818 | lr 2.70e-04 | grad 0.22 | softmax full | 189,862 tok/s | peak 19.24 GiB
+step  16180/18310 | decay-l3_mix_50    | tokens  2650.9M | loss 2.8119 | lr 2.69e-04 | grad 0.21 | softmax full | 189,896 tok/s | peak 19.24 GiB
+step  16190/18310 | decay-l3_mix_50    | tokens  2652.6M | loss 2.7982 | lr 2.68e-04 | grad 0.22 | softmax full | 189,785 tok/s | peak 19.24 GiB
+step  16200/18310 | decay-l3_mix_50    | tokens  2654.2M | loss 2.7889 | lr 2.67e-04 | grad 0.21 | softmax full | 189,559 tok/s | peak 19.24 GiB
+step  16210/18310 | decay-l3_mix_50    | tokens  2655.8M | loss 2.7912 | lr 2.66e-04 | grad 0.21 | softmax full | 189,786 tok/s | peak 19.24 GiB
+step  16220/18310 | decay-l3_mix_50    | tokens  2657.5M | loss 2.9007 | lr 2.65e-04 | grad 0.21 | softmax full | 190,147 tok/s | peak 19.24 GiB
+step  16230/18310 | decay-l3_mix_50    | tokens  2659.1M | loss 2.7941 | lr 2.65e-04 | grad 0.21 | softmax full | 190,142 tok/s | peak 19.24 GiB
+step  16240/18310 | decay-l3_mix_50    | tokens  2660.8M | loss 2.8003 | lr 2.64e-04 | grad 0.22 | softmax full | 190,201 tok/s | peak 19.24 GiB
+step  16250/18310 | decay-l3_mix_50    | tokens  2662.4M | loss 2.7600 | lr 2.63e-04 | grad 0.22 | softmax full | 190,241 tok/s | peak 19.24 GiB
+  validation L2 loss: 3.0680 | ppl 21.50
+step  16260/18310 | decay-l3_mix_50    | tokens  2664.0M | loss 2.8149 | lr 2.62e-04 | grad 0.21 | softmax full | 167,139 tok/s | peak 19.24 GiB
+step  16270/18310 | decay-l3_mix_50    | tokens  2665.7M | loss 2.7751 | lr 2.61e-04 | grad 0.22 | softmax full | 189,673 tok/s | peak 19.24 GiB
+step  16280/18310 | decay-l3_mix_50    | tokens  2667.3M | loss 2.7838 | lr 2.60e-04 | grad 0.21 | softmax full | 189,762 tok/s | peak 19.24 GiB
+step  16290/18310 | decay-l3_mix_50    | tokens  2669.0M | loss 2.7851 | lr 2.59e-04 | grad 0.22 | softmax full | 189,457 tok/s | peak 19.24 GiB
+step  16300/18310 | decay-l3_mix_50    | tokens  2670.6M | loss 2.8052 | lr 2.58e-04 | grad 0.21 | softmax full | 189,385 tok/s | peak 19.24 GiB
+step  16310/18310 | decay-l3_mix_50    | tokens  2672.2M | loss 2.8036 | lr 2.57e-04 | grad 0.21 | softmax full | 189,618 tok/s | peak 19.24 GiB
+step  16320/18310 | decay-l3_mix_50    | tokens  2673.9M | loss 2.7920 | lr 2.56e-04 | grad 0.21 | softmax full | 189,540 tok/s | peak 19.24 GiB
+step  16330/18310 | decay-l3_mix_50    | tokens  2675.5M | loss 2.7779 | lr 2.55e-04 | grad 0.23 | softmax full | 189,693 tok/s | peak 19.24 GiB
+step  16340/18310 | decay-l3_mix_50    | tokens  2677.1M | loss 2.8105 | lr 2.54e-04 | grad 0.21 | softmax full | 189,071 tok/s | peak 19.24 GiB
+step  16350/18310 | decay-l3_mix_50    | tokens  2678.8M | loss 2.7898 | lr 2.53e-04 | grad 0.23 | softmax full | 189,518 tok/s | peak 19.24 GiB
+step  16360/18310 | decay-l3_mix_50    | tokens  2680.4M | loss 2.7935 | lr 2.52e-04 | grad 0.22 | softmax full | 189,465 tok/s | peak 19.24 GiB
+step  16370/18310 | decay-l3_mix_50    | tokens  2682.1M | loss 2.7688 | lr 2.51e-04 | grad 0.21 | softmax full | 189,436 tok/s | peak 19.24 GiB
+step  16380/18310 | decay-l3_mix_50    | tokens  2683.7M | loss 2.7861 | lr 2.50e-04 | grad 0.21 | softmax full | 189,333 tok/s | peak 19.24 GiB
+step  16390/18310 | decay-l3_mix_50    | tokens  2685.3M | loss 2.7649 | lr 2.49e-04 | grad 0.22 | softmax full | 189,449 tok/s | peak 19.24 GiB
+step  16400/18310 | decay-l3_mix_50    | tokens  2687.0M | loss 2.7570 | lr 2.48e-04 | grad 0.22 | softmax full | 189,310 tok/s | peak 19.24 GiB
+step  16410/18310 | decay-l3_mix_50    | tokens  2688.6M | loss 2.7552 | lr 2.47e-04 | grad 0.21 | softmax full | 189,475 tok/s | peak 19.24 GiB
+step  16420/18310 | decay-l3_mix_50    | tokens  2690.3M | loss 2.7659 | lr 2.46e-04 | grad 0.22 | softmax full | 189,398 tok/s | peak 19.24 GiB
+step  16430/18310 | decay-l3_mix_50    | tokens  2691.9M | loss 2.7913 | lr 2.45e-04 | grad 0.22 | softmax full | 189,493 tok/s | peak 19.24 GiB
+step  16440/18310 | decay-l3_mix_50    | tokens  2693.5M | loss 2.7840 | lr 2.44e-04 | grad 0.22 | softmax full | 189,622 tok/s | peak 19.24 GiB
+step  16450/18310 | decay-l3_mix_50    | tokens  2695.2M | loss 2.7728 | lr 2.43e-04 | grad 0.23 | softmax full | 189,756 tok/s | peak 19.24 GiB
+step  16460/18310 | decay-l3_mix_50    | tokens  2696.8M | loss 2.7485 | lr 2.42e-04 | grad 0.20 | softmax full | 189,798 tok/s | peak 19.24 GiB
+step  16470/18310 | decay-l3_mix_50    | tokens  2698.4M | loss 2.8085 | lr 2.41e-04 | grad 0.24 | softmax full | 189,818 tok/s | peak 19.24 GiB
+step  16480/18310 | decay-l3_mix_50    | tokens  2700.1M | loss 2.7681 | lr 2.40e-04 | grad 0.22 | softmax full | 189,731 tok/s | peak 19.24 GiB
+step  16490/18310 | decay-l3_mix_50    | tokens  2701.7M | loss 2.8039 | lr 2.39e-04 | grad 0.21 | softmax full | 189,806 tok/s | peak 19.24 GiB
+step  16500/18310 | decay-l3_mix_50    | tokens  2703.4M | loss 2.7569 | lr 2.38e-04 | grad 0.21 | softmax full | 189,786 tok/s | peak 19.24 GiB
+  validation L2 loss: 3.0630 | ppl 21.39
+step  16510/18310 | decay-l3_mix_50    | tokens  2705.0M | loss 2.7824 | lr 2.37e-04 | grad 0.22 | softmax full | 166,900 tok/s | peak 19.24 GiB
+step  16520/18310 | decay-l3_mix_50    | tokens  2706.6M | loss 2.7619 | lr 2.36e-04 | grad 0.22 | softmax full | 189,583 tok/s | peak 19.24 GiB
+step  16530/18310 | decay-l3_mix_50    | tokens  2708.3M | loss 2.7612 | lr 2.35e-04 | grad 0.21 | softmax full | 189,888 tok/s | peak 19.24 GiB
+step  16540/18310 | decay-l3_mix_50    | tokens  2709.9M | loss 2.7876 | lr 2.34e-04 | grad 0.23 | softmax full | 190,221 tok/s | peak 19.24 GiB
+step  16550/18310 | decay-l3_mix_50    | tokens  2711.6M | loss 2.7527 | lr 2.33e-04 | grad 0.20 | softmax full | 189,934 tok/s | peak 19.24 GiB
+step  16560/18310 | decay-l3_mix_50    | tokens  2713.2M | loss 2.8080 | lr 2.32e-04 | grad 0.21 | softmax full | 190,165 tok/s | peak 19.24 GiB
+step  16570/18310 | decay-l3_mix_50    | tokens  2714.8M | loss 2.7752 | lr 2.31e-04 | grad 0.21 | softmax full | 189,910 tok/s | peak 19.24 GiB
+step  16580/18310 | decay-l3_mix_50    | tokens  2716.5M | loss 2.7752 | lr 2.30e-04 | grad 0.21 | softmax full | 176,907 tok/s | peak 19.24 GiB
+step  16590/18310 | decay-l3_mix_50    | tokens  2718.1M | loss 2.7962 | lr 2.29e-04 | grad 0.22 | softmax full | 189,934 tok/s | peak 19.24 GiB
+step  16600/18310 | decay-l3_mix_50    | tokens  2719.7M | loss 2.7920 | lr 2.28e-04 | grad 0.22 | softmax full | 190,262 tok/s | peak 19.24 GiB
+step  16610/18310 | decay-l3_mix_50    | tokens  2721.4M | loss 2.8072 | lr 2.27e-04 | grad 0.22 | softmax full | 189,745 tok/s | peak 19.24 GiB
+step  16620/18310 | decay-l3_mix_50    | tokens  2723.0M | loss 2.7290 | lr 2.26e-04 | grad 0.22 | softmax full | 190,226 tok/s | peak 19.24 GiB
+step  16630/18310 | decay-l3_mix_50    | tokens  2724.7M | loss 2.7551 | lr 2.25e-04 | grad 0.21 | softmax full | 188,085 tok/s | peak 19.24 GiB
+step  16640/18310 | decay-l3_mix_50    | tokens  2726.3M | loss 2.7647 | lr 2.24e-04 | grad 0.21 | softmax full | 189,662 tok/s | peak 19.24 GiB
+step  16650/18310 | decay-l3_mix_50    | tokens  2727.9M | loss 2.7564 | lr 2.23e-04 | grad 0.21 | softmax full | 190,119 tok/s | peak 19.24 GiB
+step  16660/18310 | decay-l3_mix_50    | tokens  2729.6M | loss 2.8069 | lr 2.22e-04 | grad 0.22 | softmax full | 190,097 tok/s | peak 19.24 GiB
+step  16670/18310 | decay-l3_mix_50    | tokens  2731.2M | loss 2.7703 | lr 2.21e-04 | grad 0.21 | softmax full | 190,206 tok/s | peak 19.24 GiB
+step  16680/18310 | decay-l3_mix_50    | tokens  2732.9M | loss 2.7706 | lr 2.20e-04 | grad 0.21 | softmax full | 190,346 tok/s | peak 19.24 GiB
+step  16690/18310 | decay-l3_mix_50    | tokens  2734.5M | loss 2.7914 | lr 2.19e-04 | grad 0.25 | softmax full | 190,413 tok/s | peak 19.24 GiB
+step  16700/18310 | decay-l3_mix_50    | tokens  2736.1M | loss 2.7788 | lr 2.18e-04 | grad 0.21 | softmax full | 190,298 tok/s | peak 19.24 GiB
+step  16710/18310 | decay-l3_mix_50    | tokens  2737.8M | loss 2.7835 | lr 2.17e-04 | grad 0.21 | softmax full | 190,292 tok/s | peak 19.24 GiB
+step  16720/18310 | decay-l3_mix_50    | tokens  2739.4M | loss 2.8005 | lr 2.16e-04 | grad 0.21 | softmax full | 189,950 tok/s | peak 19.24 GiB
+step  16730/18310 | decay-l3_mix_50    | tokens  2741.0M | loss 2.7440 | lr 2.15e-04 | grad 0.21 | softmax full | 189,840 tok/s | peak 19.24 GiB
+step  16740/18310 | decay-l3_mix_50    | tokens  2742.7M | loss 2.7361 | lr 2.14e-04 | grad 0.21 | softmax full | 190,460 tok/s | peak 19.24 GiB
+step  16750/18310 | decay-l3_mix_50    | tokens  2744.3M | loss 2.7783 | lr 2.13e-04 | grad 0.22 | softmax full | 190,251 tok/s | peak 19.24 GiB
+  validation L2 loss: 3.0545 | ppl 21.21
+step  16760/18310 | decay-l3_mix_50    | tokens  2746.0M | loss 2.7756 | lr 2.12e-04 | grad 0.21 | softmax full | 167,200 tok/s | peak 19.24 GiB
+step  16770/18310 | decay-l3_mix_50    | tokens  2747.6M | loss 2.7685 | lr 2.11e-04 | grad 0.23 | softmax full | 190,045 tok/s | peak 19.24 GiB
+step  16780/18310 | decay-l3_mix_50    | tokens  2749.2M | loss 2.7754 | lr 2.10e-04 | grad 0.22 | softmax full | 189,722 tok/s | peak 19.24 GiB
+step  16790/18310 | decay-l3_mix_50    | tokens  2750.9M | loss 2.7500 | lr 2.09e-04 | grad 0.22 | softmax full | 189,851 tok/s | peak 19.24 GiB
+step  16800/18310 | decay-l3_mix_50    | tokens  2752.5M | loss 2.7683 | lr 2.08e-04 | grad 0.23 | softmax full | 189,441 tok/s | peak 19.24 GiB
+step  16810/18310 | decay-l3_mix_50    | tokens  2754.2M | loss 2.7768 | lr 2.07e-04 | grad 0.20 | softmax full | 189,445 tok/s | peak 19.24 GiB
+step  16820/18310 | decay-l3_mix_50    | tokens  2755.8M | loss 2.7630 | lr 2.07e-04 | grad 0.21 | softmax full | 189,922 tok/s | peak 19.24 GiB
+step  16830/18310 | decay-l3_mix_50    | tokens  2757.4M | loss 2.8016 | lr 2.06e-04 | grad 0.21 | softmax full | 189,825 tok/s | peak 19.24 GiB
+step  16840/18310 | decay-l3_mix_50    | tokens  2759.1M | loss 2.7855 | lr 2.05e-04 | grad 0.22 | softmax full | 189,926 tok/s | peak 19.24 GiB
+step  16850/18310 | decay-l3_mix_50    | tokens  2760.7M | loss 2.7804 | lr 2.04e-04 | grad 0.22 | softmax full | 190,269 tok/s | peak 19.24 GiB
+step  16860/18310 | decay-l3_mix_50    | tokens  2762.3M | loss 2.7911 | lr 2.03e-04 | grad 0.24 | softmax full | 190,378 tok/s | peak 19.24 GiB
+step  16870/18310 | decay-l3_mix_50    | tokens  2764.0M | loss 2.7363 | lr 2.02e-04 | grad 0.21 | softmax full | 190,310 tok/s | peak 19.24 GiB
+step  16880/18310 | decay-l3_mix_50    | tokens  2765.6M | loss 2.7688 | lr 2.01e-04 | grad 0.22 | softmax full | 190,376 tok/s | peak 19.24 GiB
+step  16890/18310 | decay-l3_mix_50    | tokens  2767.3M | loss 2.7961 | lr 2.00e-04 | grad 0.22 | softmax full | 190,185 tok/s | peak 19.24 GiB
+step  16900/18310 | decay-l3_mix_50    | tokens  2768.9M | loss 2.8170 | lr 1.99e-04 | grad 0.21 | softmax full | 190,096 tok/s | peak 19.24 GiB
+step  16910/18310 | decay-l3_mix_50    | tokens  2770.5M | loss 2.7745 | lr 1.98e-04 | grad 0.21 | softmax full | 189,755 tok/s | peak 19.24 GiB
+step  16920/18310 | decay-l3_mix_50    | tokens  2772.2M | loss 2.7686 | lr 1.97e-04 | grad 0.21 | softmax full | 189,874 tok/s | peak 19.24 GiB
+step  16930/18310 | decay-l3_mix_50    | tokens  2773.8M | loss 2.7845 | lr 1.96e-04 | grad 0.21 | softmax full | 190,077 tok/s | peak 19.24 GiB
+step  16940/18310 | decay-l3_mix_50    | tokens  2775.4M | loss 2.7597 | lr 1.95e-04 | grad 0.22 | softmax full | 189,953 tok/s | peak 19.24 GiB
+step  16950/18310 | decay-l3_mix_50    | tokens  2777.1M | loss 2.7685 | lr 1.94e-04 | grad 0.21 | softmax full | 189,698 tok/s | peak 19.24 GiB
+step  16960/18310 | decay-l3_mix_50    | tokens  2778.7M | loss 2.7628 | lr 1.93e-04 | grad 0.21 | softmax full | 189,824 tok/s | peak 19.24 GiB
+step  16970/18310 | decay-l3_mix_50    | tokens  2780.4M | loss 2.7153 | lr 1.92e-04 | grad 0.22 | softmax full | 190,346 tok/s | peak 19.24 GiB
+step  16980/18310 | decay-l3_mix_50    | tokens  2782.0M | loss 2.7726 | lr 1.91e-04 | grad 0.21 | softmax full | 190,099 tok/s | peak 19.24 GiB
+step  16990/18310 | decay-l3_mix_50    | tokens  2783.6M | loss 2.7493 | lr 1.90e-04 | grad 0.20 | softmax full | 190,571 tok/s | peak 19.24 GiB
+step  17000/18310 | decay-l3_mix_50    | tokens  2785.3M | loss 2.7458 | lr 1.89e-04 | grad 0.21 | softmax full | 190,465 tok/s | peak 19.24 GiB
+  validation L2 loss: 3.0460 | ppl 21.03
+step  17010/18310 | decay-l3_mix_50    | tokens  2786.9M | loss 2.7553 | lr 1.88e-04 | grad 0.22 | softmax full | 119,239 tok/s | peak 19.24 GiB
+step  17020/18310 | decay-l3_mix_50    | tokens  2788.6M | loss 2.7640 | lr 1.87e-04 | grad 0.22 | softmax full | 190,818 tok/s | peak 19.24 GiB
+step  17030/18310 | decay-l3_mix_50    | tokens  2790.2M | loss 2.7303 | lr 1.86e-04 | grad 0.22 | softmax full | 190,937 tok/s | peak 19.24 GiB
+step  17040/18310 | decay-l3_mix_50    | tokens  2791.8M | loss 2.7427 | lr 1.85e-04 | grad 0.21 | softmax full | 191,088 tok/s | peak 19.24 GiB
+step  17050/18310 | decay-l3_mix_50    | tokens  2793.5M | loss 2.7533 | lr 1.84e-04 | grad 0.21 | softmax full | 191,024 tok/s | peak 19.24 GiB
+step  17060/18310 | decay-l3_mix_50    | tokens  2795.1M | loss 2.7812 | lr 1.83e-04 | grad 0.22 | softmax full | 190,880 tok/s | peak 19.24 GiB
+step  17070/18310 | decay-l3_mix_50    | tokens  2796.7M | loss 2.7625 | lr 1.82e-04 | grad 0.21 | softmax full | 190,607 tok/s | peak 19.24 GiB
+step  17080/18310 | decay-l3_mix_50    | tokens  2798.4M | loss 2.7483 | lr 1.81e-04 | grad 0.22 | softmax full | 190,634 tok/s | peak 19.24 GiB
+step  17090/18310 | decay-l3_mix_50    | tokens  2800.0M | loss 2.7520 | lr 1.80e-04 | grad 0.21 | softmax full | 190,377 tok/s | peak 19.24 GiB
+step  17100/18310 | decay-l3_mix_50    | tokens  2801.7M | loss 2.7692 | lr 1.79e-04 | grad 0.21 | softmax full | 190,624 tok/s | peak 19.24 GiB
+step  17110/18310 | decay-l3_mix_50    | tokens  2803.3M | loss 2.7487 | lr 1.78e-04 | grad 0.23 | softmax full | 190,640 tok/s | peak 19.24 GiB
+step  17120/18310 | decay-l3_mix_50    | tokens  2804.9M | loss 2.7611 | lr 1.77e-04 | grad 0.21 | softmax full | 190,429 tok/s | peak 19.24 GiB
+step  17130/18310 | decay-l3_mix_50    | tokens  2806.6M | loss 2.6793 | lr 1.76e-04 | grad 0.21 | softmax full | 189,924 tok/s | peak 19.24 GiB
+step  17140/18310 | decay-l3_mix_50    | tokens  2808.2M | loss 2.7489 | lr 1.75e-04 | grad 0.21 | softmax full | 190,059 tok/s | peak 19.24 GiB
+step  17150/18310 | decay-l3_mix_50    | tokens  2809.9M | loss 2.7395 | lr 1.74e-04 | grad 0.21 | softmax full | 189,619 tok/s | peak 19.24 GiB
+step  17160/18310 | decay-l3_mix_50    | tokens  2811.5M | loss 2.7554 | lr 1.73e-04 | grad 0.22 | softmax full | 189,438 tok/s | peak 19.24 GiB
+step  17170/18310 | decay-l3_mix_50    | tokens  2813.1M | loss 2.7493 | lr 1.72e-04 | grad 0.20 | softmax full | 189,686 tok/s | peak 19.24 GiB
+step  17180/18310 | decay-l3_mix_50    | tokens  2814.8M | loss 2.7470 | lr 1.71e-04 | grad 0.21 | softmax full | 189,311 tok/s | peak 19.24 GiB
+step  17190/18310 | decay-l3_mix_50    | tokens  2816.4M | loss 2.7553 | lr 1.70e-04 | grad 0.21 | softmax full | 189,519 tok/s | peak 19.24 GiB
+step  17200/18310 | decay-l3_mix_50    | tokens  2818.0M | loss 2.7637 | lr 1.69e-04 | grad 0.22 | softmax full | 188,789 tok/s | peak 19.24 GiB
+step  17210/18310 | decay-l3_mix_50    | tokens  2819.7M | loss 2.7540 | lr 1.68e-04 | grad 0.20 | softmax full | 189,341 tok/s | peak 19.24 GiB
+step  17220/18310 | decay-l3_mix_50    | tokens  2821.3M | loss 2.7655 | lr 1.67e-04 | grad 0.23 | softmax full | 188,782 tok/s | peak 19.24 GiB
+step  17230/18310 | decay-l3_mix_50    | tokens  2823.0M | loss 2.7533 | lr 1.66e-04 | grad 0.22 | softmax full | 189,632 tok/s | peak 19.24 GiB
+step  17240/18310 | decay-l3_mix_50    | tokens  2824.6M | loss 2.7417 | lr 1.65e-04 | grad 0.21 | softmax full | 188,719 tok/s | peak 19.24 GiB
+step  17250/18310 | decay-l3_mix_50    | tokens  2826.2M | loss 2.7142 | lr 1.64e-04 | grad 0.22 | softmax full | 189,594 tok/s | peak 19.24 GiB
+  validation L2 loss: 3.0407 | ppl 20.92
+step  17260/18310 | decay-l3_mix_50    | tokens  2827.9M | loss 2.7858 | lr 1.63e-04 | grad 0.22 | softmax full | 166,486 tok/s | peak 19.24 GiB
+step  17270/18310 | decay-l3_mix_50    | tokens  2829.5M | loss 2.7328 | lr 1.62e-04 | grad 0.22 | softmax full | 189,744 tok/s | peak 19.24 GiB
+step  17280/18310 | decay-l3_mix_50    | tokens  2831.2M | loss 2.7282 | lr 1.61e-04 | grad 0.22 | softmax full | 189,435 tok/s | peak 19.24 GiB
+step  17290/18310 | decay-l3_mix_50    | tokens  2832.8M | loss 2.7728 | lr 1.60e-04 | grad 0.20 | softmax full | 189,833 tok/s | peak 19.24 GiB
+step  17300/18310 | decay-l3_mix_50    | tokens  2834.4M | loss 2.7606 | lr 1.59e-04 | grad 0.22 | softmax full | 189,568 tok/s | peak 19.24 GiB
+step  17310/18310 | decay-l3_mix_50    | tokens  2836.1M | loss 2.7339 | lr 1.58e-04 | grad 0.21 | softmax full | 189,695 tok/s | peak 19.24 GiB
+step  17320/18310 | decay-l3_mix_50    | tokens  2837.7M | loss 2.7778 | lr 1.57e-04 | grad 0.22 | softmax full | 189,566 tok/s | peak 19.24 GiB
+step  17330/18310 | decay-l3_mix_50    | tokens  2839.3M | loss 2.7738 | lr 1.56e-04 | grad 0.21 | softmax full | 189,907 tok/s | peak 19.24 GiB
+step  17340/18310 | decay-l3_mix_50    | tokens  2841.0M | loss 2.7288 | lr 1.55e-04 | grad 0.20 | softmax full | 189,538 tok/s | peak 19.24 GiB
+step  17350/18310 | decay-l3_mix_50    | tokens  2842.6M | loss 2.7228 | lr 1.54e-04 | grad 0.26 | softmax full | 189,844 tok/s | peak 19.24 GiB
+step  17360/18310 | decay-l3_mix_50    | tokens  2844.3M | loss 2.7454 | lr 1.53e-04 | grad 0.21 | softmax full | 189,762 tok/s | peak 19.24 GiB
+step  17370/18310 | decay-l3_mix_50    | tokens  2845.9M | loss 2.7214 | lr 1.52e-04 | grad 0.22 | softmax full | 189,704 tok/s | peak 19.24 GiB
+step  17380/18310 | decay-l3_mix_50    | tokens  2847.5M | loss 2.7538 | lr 1.51e-04 | grad 0.23 | softmax full | 190,053 tok/s | peak 19.24 GiB
+step  17390/18310 | decay-l3_mix_50    | tokens  2849.2M | loss 2.7561 | lr 1.50e-04 | grad 0.23 | softmax full | 189,979 tok/s | peak 19.24 GiB
+step  17400/18310 | decay-l3_mix_50    | tokens  2850.8M | loss 2.7243 | lr 1.49e-04 | grad 0.22 | softmax full | 190,263 tok/s | peak 19.24 GiB
+step  17410/18310 | decay-l3_mix_50    | tokens  2852.5M | loss 2.7116 | lr 1.48e-04 | grad 0.22 | softmax full | 190,234 tok/s | peak 19.24 GiB
+step  17420/18310 | decay-l3_mix_50    | tokens  2854.1M | loss 2.7126 | lr 1.48e-04 | grad 0.30 | softmax full | 190,368 tok/s | peak 19.24 GiB
+step  17430/18310 | decay-l3_mix_50    | tokens  2855.7M | loss 2.7558 | lr 1.47e-04 | grad 0.22 | softmax full | 190,294 tok/s | peak 19.24 GiB
+step  17440/18310 | decay-l3_mix_50    | tokens  2857.4M | loss 2.7233 | lr 1.46e-04 | grad 0.20 | softmax full | 189,904 tok/s | peak 19.24 GiB
+step  17450/18310 | decay-l3_mix_50    | tokens  2859.0M | loss 2.7416 | lr 1.45e-04 | grad 0.21 | softmax full | 190,088 tok/s | peak 19.24 GiB
+step  17460/18310 | decay-l3_mix_50    | tokens  2860.6M | loss 2.7810 | lr 1.44e-04 | grad 0.21 | softmax full | 190,110 tok/s | peak 19.24 GiB
+step  17470/18310 | decay-l3_mix_50    | tokens  2862.3M | loss 2.7696 | lr 1.43e-04 | grad 0.21 | softmax full | 190,055 tok/s | peak 19.24 GiB
+step  17480/18310 | decay-l3_mix_50    | tokens  2863.9M | loss 2.7296 | lr 1.42e-04 | grad 0.24 | softmax full | 189,851 tok/s | peak 19.24 GiB
+step  17490/18310 | decay-l3_mix_50    | tokens  2865.6M | loss 2.7422 | lr 1.41e-04 | grad 0.21 | softmax full | 189,903 tok/s | peak 19.24 GiB
+step  17500/18310 | decay-l3_mix_50    | tokens  2867.2M | loss 2.7285 | lr 1.40e-04 | grad 0.21 | softmax full | 189,756 tok/s | peak 19.24 GiB
+  validation L2 loss: 3.0347 | ppl 20.79
+step  17510/18310 | decay-l3_mix_50    | tokens  2868.8M | loss 2.7445 | lr 1.39e-04 | grad 0.22 | softmax full | 166,878 tok/s | peak 19.24 GiB
+step  17520/18310 | decay-l3_mix_50    | tokens  2870.5M | loss 2.7268 | lr 1.38e-04 | grad 0.22 | softmax full | 189,733 tok/s | peak 19.24 GiB
+step  17530/18310 | decay-l3_mix_50    | tokens  2872.1M | loss 2.7630 | lr 1.37e-04 | grad 0.21 | softmax full | 189,854 tok/s | peak 19.24 GiB
+step  17540/18310 | decay-l3_mix_50    | tokens  2873.8M | loss 2.7561 | lr 1.36e-04 | grad 0.22 | softmax full | 189,730 tok/s | peak 19.24 GiB
+step  17550/18310 | decay-l3_mix_50    | tokens  2875.4M | loss 2.7502 | lr 1.35e-04 | grad 0.21 | softmax full | 189,924 tok/s | peak 19.24 GiB
+step  17560/18310 | decay-l3_mix_50    | tokens  2877.0M | loss 2.7637 | lr 1.34e-04 | grad 0.21 | softmax full | 189,745 tok/s | peak 19.24 GiB
+step  17570/18310 | decay-l3_mix_50    | tokens  2878.7M | loss 2.7379 | lr 1.33e-04 | grad 0.21 | softmax full | 189,698 tok/s | peak 19.24 GiB
+step  17580/18310 | decay-l3_mix_50    | tokens  2880.3M | loss 2.7623 | lr 1.32e-04 | grad 0.22 | softmax full | 189,737 tok/s | peak 19.24 GiB
+step  17590/18310 | decay-l3_mix_50    | tokens  2881.9M | loss 2.7579 | lr 1.31e-04 | grad 0.22 | softmax full | 189,730 tok/s | peak 19.24 GiB
+step  17600/18310 | decay-l3_mix_50    | tokens  2883.6M | loss 2.7371 | lr 1.30e-04 | grad 0.21 | softmax full | 189,778 tok/s | peak 19.24 GiB
+step  17610/18310 | decay-l3_mix_50    | tokens  2885.2M | loss 2.7281 | lr 1.29e-04 | grad 0.22 | softmax full | 189,741 tok/s | peak 19.24 GiB
+step  17620/18310 | decay-l3_mix_50    | tokens  2886.9M | loss 2.7717 | lr 1.28e-04 | grad 0.21 | softmax full | 189,482 tok/s | peak 19.24 GiB
+step  17630/18310 | decay-l3_mix_50    | tokens  2888.5M | loss 2.7569 | lr 1.27e-04 | grad 0.22 | softmax full | 188,816 tok/s | peak 19.24 GiB
+step  17640/18310 | decay-l3_mix_50    | tokens  2890.1M | loss 2.7215 | lr 1.26e-04 | grad 0.22 | softmax full | 189,198 tok/s | peak 19.24 GiB
+step  17650/18310 | decay-l3_mix_50    | tokens  2891.8M | loss 2.7276 | lr 1.25e-04 | grad 0.22 | softmax full | 189,712 tok/s | peak 19.24 GiB
+step  17660/18310 | decay-l3_mix_50    | tokens  2893.4M | loss 2.8176 | lr 1.24e-04 | grad 0.21 | softmax full | 189,431 tok/s | peak 19.24 GiB
+step  17670/18310 | decay-l3_mix_50    | tokens  2895.1M | loss 2.7453 | lr 1.23e-04 | grad 0.21 | softmax full | 189,482 tok/s | peak 19.24 GiB
+step  17680/18310 | decay-l3_mix_50    | tokens  2896.7M | loss 2.7550 | lr 1.22e-04 | grad 0.21 | softmax full | 189,644 tok/s | peak 19.24 GiB
+step  17690/18310 | decay-l3_mix_50    | tokens  2898.3M | loss 2.7499 | lr 1.21e-04 | grad 0.22 | softmax full | 189,906 tok/s | peak 19.24 GiB
+step  17700/18310 | decay-l3_mix_50    | tokens  2900.0M | loss 2.7035 | lr 1.20e-04 | grad 0.23 | softmax full | 190,148 tok/s | peak 19.24 GiB
+step  17710/18310 | decay-l3_mix_50    | tokens  2901.6M | loss 2.7799 | lr 1.19e-04 | grad 0.24 | softmax full | 190,105 tok/s | peak 19.24 GiB
+step  17720/18310 | decay-l3_mix_50    | tokens  2903.2M | loss 2.7297 | lr 1.18e-04 | grad 0.21 | softmax full | 190,073 tok/s | peak 19.24 GiB
+step  17730/18310 | decay-l3_mix_50    | tokens  2904.9M | loss 2.7399 | lr 1.17e-04 | grad 0.31 | softmax full | 190,114 tok/s | peak 19.24 GiB
+step  17740/18310 | decay-l3_mix_50    | tokens  2906.5M | loss 2.7373 | lr 1.16e-04 | grad 0.21 | softmax full | 190,181 tok/s | peak 19.24 GiB
+step  17750/18310 | decay-l3_mix_50    | tokens  2908.2M | loss 2.7452 | lr 1.15e-04 | grad 0.22 | softmax full | 188,896 tok/s | peak 19.24 GiB
+  validation L2 loss: 3.0283 | ppl 20.66
+step  17760/18310 | decay-l3_mix_50    | tokens  2909.8M | loss 2.7564 | lr 1.14e-04 | grad 0.20 | softmax full | 167,358 tok/s | peak 19.24 GiB
+step  17770/18310 | decay-l3_mix_50    | tokens  2911.4M | loss 2.7538 | lr 1.13e-04 | grad 0.20 | softmax full | 190,185 tok/s | peak 19.24 GiB
+step  17780/18310 | decay-l3_mix_50    | tokens  2913.1M | loss 2.7371 | lr 1.12e-04 | grad 0.21 | softmax full | 190,491 tok/s | peak 19.24 GiB
+step  17790/18310 | decay-l3_mix_50    | tokens  2914.7M | loss 2.7555 | lr 1.11e-04 | grad 0.21 | softmax full | 190,152 tok/s | peak 19.24 GiB
+step  17800/18310 | decay-l3_mix_50    | tokens  2916.4M | loss 2.7405 | lr 1.10e-04 | grad 0.22 | softmax full | 190,109 tok/s | peak 19.24 GiB
+step  17810/18310 | decay-l3_mix_50    | tokens  2918.0M | loss 2.7412 | lr 1.09e-04 | grad 0.20 | softmax full | 190,086 tok/s | peak 19.24 GiB
+step  17820/18310 | decay-l3_mix_50    | tokens  2919.6M | loss 2.7162 | lr 1.08e-04 | grad 0.21 | softmax full | 190,088 tok/s | peak 19.24 GiB
+step  17830/18310 | decay-l3_mix_50    | tokens  2921.3M | loss 2.7467 | lr 1.07e-04 | grad 0.22 | softmax full | 176,323 tok/s | peak 19.24 GiB
+step  17840/18310 | decay-l3_mix_50    | tokens  2922.9M | loss 2.7261 | lr 1.06e-04 | grad 0.21 | softmax full | 190,454 tok/s | peak 19.24 GiB
+step  17850/18310 | decay-l3_mix_50    | tokens  2924.5M | loss 2.7393 | lr 1.05e-04 | grad 0.22 | softmax full | 190,367 tok/s | peak 19.24 GiB
+step  17860/18310 | decay-l3_mix_50    | tokens  2926.2M | loss 2.7485 | lr 1.04e-04 | grad 0.21 | softmax full | 190,200 tok/s | peak 19.24 GiB
+step  17870/18310 | decay-l3_mix_50    | tokens  2927.8M | loss 2.7604 | lr 1.03e-04 | grad 0.21 | softmax full | 190,167 tok/s | peak 19.24 GiB
+step  17880/18310 | decay-l3_mix_50    | tokens  2929.5M | loss 2.7472 | lr 1.02e-04 | grad 0.21 | softmax full | 190,006 tok/s | peak 19.24 GiB
+step  17890/18310 | decay-l3_mix_50    | tokens  2931.1M | loss 2.7114 | lr 1.01e-04 | grad 0.21 | softmax full | 189,665 tok/s | peak 19.24 GiB
+step  17900/18310 | decay-l3_mix_50    | tokens  2932.7M | loss 2.7183 | lr 1.00e-04 | grad 0.21 | softmax full | 189,246 tok/s | peak 19.24 GiB
+step  17910/18310 | decay-l3_mix_50    | tokens  2934.4M | loss 2.7073 | lr 9.93e-05 | grad 0.21 | softmax full | 189,480 tok/s | peak 19.24 GiB
+step  17920/18310 | decay-l3_mix_50    | tokens  2936.0M | loss 2.7578 | lr 9.83e-05 | grad 0.22 | softmax full | 189,560 tok/s | peak 19.24 GiB
+step  17930/18310 | decay-l3_mix_50    | tokens  2937.7M | loss 2.7440 | lr 9.74e-05 | grad 0.21 | softmax full | 189,512 tok/s | peak 19.24 GiB
+step  17940/18310 | decay-l3_mix_50    | tokens  2939.3M | loss 2.7525 | lr 9.64e-05 | grad 0.21 | softmax full | 189,592 tok/s | peak 19.24 GiB
+step  17950/18310 | decay-l3_mix_50    | tokens  2940.9M | loss 2.7303 | lr 9.54e-05 | grad 0.21 | softmax full | 189,351 tok/s | peak 19.24 GiB
+step  17960/18310 | decay-l3_mix_50    | tokens  2942.6M | loss 2.7432 | lr 9.44e-05 | grad 0.21 | softmax full | 188,307 tok/s | peak 19.24 GiB
+step  17970/18310 | decay-l3_mix_50    | tokens  2944.2M | loss 2.7168 | lr 9.34e-05 | grad 0.21 | softmax full | 188,520 tok/s | peak 19.24 GiB
+step  17980/18310 | decay-l3_mix_50    | tokens  2945.8M | loss 2.7290 | lr 9.24e-05 | grad 0.21 | softmax full | 189,110 tok/s | peak 19.24 GiB
+step  17990/18310 | decay-l3_mix_50    | tokens  2947.5M | loss 2.7481 | lr 9.15e-05 | grad 0.22 | softmax full | 189,194 tok/s | peak 19.24 GiB
+step  18000/18310 | decay-l3_mix_50    | tokens  2949.1M | loss 2.7275 | lr 9.05e-05 | grad 0.21 | softmax full | 189,328 tok/s | peak 19.24 GiB
+  validation L2 loss: 3.0213 | ppl 20.52
+step  18010/18310 | decay-l3_mix_50    | tokens  2950.8M | loss 2.7225 | lr 8.95e-05 | grad 0.21 | softmax full | 119,963 tok/s | peak 19.24 GiB
+step  18020/18310 | decay-l3_mix_50    | tokens  2952.4M | loss 2.7507 | lr 8.85e-05 | grad 0.21 | softmax full | 189,934 tok/s | peak 19.24 GiB
+step  18030/18310 | decay-l3_mix_50    | tokens  2954.0M | loss 2.6999 | lr 8.75e-05 | grad 0.22 | softmax full | 190,210 tok/s | peak 19.24 GiB
+step  18040/18310 | decay-l3_mix_50    | tokens  2955.7M | loss 2.7272 | lr 8.65e-05 | grad 0.21 | softmax full | 190,332 tok/s | peak 19.24 GiB
+step  18050/18310 | decay-l3_mix_50    | tokens  2957.3M | loss 2.7258 | lr 8.56e-05 | grad 0.23 | softmax full | 190,189 tok/s | peak 19.24 GiB
+step  18060/18310 | decay-l3_mix_50    | tokens  2959.0M | loss 2.7097 | lr 8.46e-05 | grad 0.22 | softmax full | 190,417 tok/s | peak 19.24 GiB
+step  18070/18310 | decay-l3_mix_50    | tokens  2960.6M | loss 2.7368 | lr 8.36e-05 | grad 0.21 | softmax full | 190,463 tok/s | peak 19.24 GiB
+step  18080/18310 | decay-l3_mix_50    | tokens  2962.2M | loss 2.7245 | lr 8.26e-05 | grad 0.21 | softmax full | 190,076 tok/s | peak 19.24 GiB
+step  18090/18310 | decay-l3_mix_50    | tokens  2963.9M | loss 2.7101 | lr 8.16e-05 | grad 0.21 | softmax full | 190,417 tok/s | peak 19.24 GiB
+step  18100/18310 | decay-l3_mix_50    | tokens  2965.5M | loss 2.7277 | lr 8.06e-05 | grad 0.22 | softmax full | 190,504 tok/s | peak 19.24 GiB
+step  18110/18310 | decay-l3_mix_50    | tokens  2967.1M | loss 2.7108 | lr 7.97e-05 | grad 0.21 | softmax full | 190,383 tok/s | peak 19.24 GiB
+step  18120/18310 | decay-l3_mix_50    | tokens  2968.8M | loss 2.7396 | lr 7.87e-05 | grad 0.20 | softmax full | 189,974 tok/s | peak 19.24 GiB
+step  18130/18310 | decay-l3_mix_50    | tokens  2970.4M | loss 2.7726 | lr 7.77e-05 | grad 0.21 | softmax full | 189,830 tok/s | peak 19.24 GiB
+step  18140/18310 | decay-l3_mix_50    | tokens  2972.1M | loss 2.6964 | lr 7.67e-05 | grad 0.21 | softmax full | 189,788 tok/s | peak 19.24 GiB
+step  18150/18310 | decay-l3_mix_50    | tokens  2973.7M | loss 2.7202 | lr 7.57e-05 | grad 0.24 | softmax full | 190,051 tok/s | peak 19.24 GiB
+step  18160/18310 | decay-l3_mix_50    | tokens  2975.3M | loss 2.8100 | lr 7.47e-05 | grad 0.20 | softmax full | 190,050 tok/s | peak 19.24 GiB
+step  18170/18310 | decay-l3_mix_50    | tokens  2977.0M | loss 2.7361 | lr 7.38e-05 | grad 0.21 | softmax full | 189,904 tok/s | peak 19.24 GiB
+step  18180/18310 | decay-l3_mix_50    | tokens  2978.6M | loss 2.7517 | lr 7.28e-05 | grad 0.20 | softmax full | 189,771 tok/s | peak 19.24 GiB
+step  18190/18310 | decay-l3_mix_50    | tokens  2980.2M | loss 2.7268 | lr 7.18e-05 | grad 0.23 | softmax full | 189,923 tok/s | peak 19.24 GiB
+step  18200/18310 | decay-l3_mix_50    | tokens  2981.9M | loss 2.7317 | lr 7.08e-05 | grad 0.21 | softmax full | 189,918 tok/s | peak 19.24 GiB
+step  18210/18310 | decay-l3_mix_50    | tokens  2983.5M | loss 2.7321 | lr 6.98e-05 | grad 0.21 | softmax full | 189,797 tok/s | peak 19.24 GiB
+step  18220/18310 | decay-l3_mix_50    | tokens  2985.2M | loss 2.7216 | lr 6.88e-05 | grad 0.22 | softmax full | 189,967 tok/s | peak 19.24 GiB
+step  18230/18310 | decay-l3_mix_50    | tokens  2986.8M | loss 2.7151 | lr 6.79e-05 | grad 0.22 | softmax full | 189,882 tok/s | peak 19.24 GiB
+step  18240/18310 | decay-l3_mix_50    | tokens  2988.4M | loss 2.7867 | lr 6.69e-05 | grad 0.23 | softmax full | 189,531 tok/s | peak 19.24 GiB
+step  18250/18310 | decay-l3_mix_50    | tokens  2990.1M | loss 2.7310 | lr 6.59e-05 | grad 0.21 | softmax full | 190,203 tok/s | peak 19.24 GiB
+  validation L2 loss: 3.0152 | ppl 20.39
+step  18260/18310 | decay-l3_mix_50    | tokens  2991.7M | loss 2.7083 | lr 6.49e-05 | grad 0.23 | softmax full | 167,352 tok/s | peak 19.24 GiB
+step  18270/18310 | decay-l3_mix_50    | tokens  2993.4M | loss 2.7398 | lr 6.39e-05 | grad 0.21 | softmax full | 190,451 tok/s | peak 19.24 GiB
+step  18280/18310 | decay-l3_mix_50    | tokens  2995.0M | loss 2.7318 | lr 6.29e-05 | grad 0.21 | softmax full | 190,315 tok/s | peak 19.24 GiB
+step  18290/18310 | decay-l3_mix_50    | tokens  2996.6M | loss 2.7245 | lr 6.20e-05 | grad 0.21 | softmax full | 190,478 tok/s | peak 19.24 GiB
+step  18300/18310 | decay-l3_mix_50    | tokens  2998.3M | loss 2.7233 | lr 6.10e-05 | grad 0.20 | softmax full | 189,953 tok/s | peak 19.24 GiB
+step  18310/18310 | decay-l3_mix_50    | tokens  2999.9M | loss 2.7154 | lr 6.00e-05 | grad 0.21 | softmax full | 190,419 tok/s | peak 19.24 GiB
+  validation L2 loss: 3.0134 | ppl 20.36
+saved /workspace/runs/CD-T2-s1337/final_l3_mix.pt

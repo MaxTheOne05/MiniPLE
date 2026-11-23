@@ -1,0 +1,50 @@
+[
+  {
+    "prompt_index": 0,
+    "output": {
+      "prompt": "The primary advantage of learning rate warmup in large language models is",
+      "continuations": [
+        " its cost-effectiveness in terms of training time and the ability to adjust the rate of learning based on individual needs. For instance, a language model trained on large language models that can adapt to the learning rate would have time to train the model in a large language model with a slow rate of learning. While the cost of such a model might not be the most important factor in deciding which language model to train, it may still be worth considering if that model is more suitable for large language models."
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.29545892599981016,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 433.2243460469434,
+      "tokens_per_second_per_sequence": 433.2243460469434
+    }
+  },
+  {
+    "prompt_index": 1,
+    "output": {
+      "prompt": "Question: Why does water expand when it freezes? Answer:",
+      "continuations": [
+        " Water expands when it freezes because it loses its volume, which forces it through a higher area of space and causes it to expand.\n\nQuestion: Is it true that water expands when it freezes due to its density? Answer: Yes, it is true that water expands when it freezes because it loses its volume and expands.\n\nQuestion: What type of material is used to compress water when it freezes? Answer: When water freezes, the volume of water drops significantly, forcing it to expand.\n\nQuestion: Which of the following best describes the relationship between density and expansion in water?  \nA) Water expands when it is at a greater density  \n"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.29462670300017635,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 434.44806155239564,
+      "tokens_per_second_per_sequence": 434.44806155239564
+    }
+  },
+  {
+    "prompt_index": 2,
+    "output": {
+      "prompt": "def binary_search(arr, target):\n",
+      "continuations": [
+        "argument = Argument\nargument = [(0, 4)]\n- [(1, 0)]\n- [(1, 0)]\n- [(1, 0)]\n- [(1, 0)]\n- [(1, 0)]\n- [(1, 0)]\n- [(1, 0)]\n- [(1, 0)]\n- [(1, 0)]\n- [(1, 0)]\n- [(1, 0)]\n- [(1, 0)]\n- [("
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.3239498000002641,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 395.12294806138374,
+      "tokens_per_second_per_sequence": 395.12294806138374
+    }
+  }
+]

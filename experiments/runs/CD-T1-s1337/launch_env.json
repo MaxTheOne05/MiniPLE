@@ -1,0 +1,20 @@
+{
+  "run_id": "CD-T1-s1337",
+  "git_ref": "run/CD-T1-s1337",
+  "commit_sha": "11094bdd6f28f7afb9a1fc94c3ec7b70fd16d9c3",
+  "resume_checkpoint": "/workspace/runs/CD-C0-s1337/stage1_end.pt",
+  "resume_sha256": "3c7f04632ae8d3e1f6f9c78db83ec989560a4ba2257d4d5dbddd152aca2e01d8",
+  "gpu_type_requested": "A100-40GB",
+  "env": {
+    "PYTHON": "/usr/local/bin/python3",
+    "GPU_ID": "0",
+    "DATA_DIR": "/workspace/data/ultrafineweb_3b",
+    "OUT_DIR": "/workspace/runs/CD-T1-s1337",
+    "LR": "6e-4",
+    "MUON_LR": "8e-4",
+    "WEIGHT_DECAY": "0.1",
+    "DECAY_SHAPE": "1-sqrt",
+    "DECAY_FLOOR": "0.0",
+    "SEED": "1337"
+  }
+}
