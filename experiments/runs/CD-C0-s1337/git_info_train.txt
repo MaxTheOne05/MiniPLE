@@ -1,0 +1,4 @@
+requested_ref=v1.0.2
+resolved_sha=ab78ea34b49edc000e8dc05128857ce6b036c721
+utc=2026-11-22T13:50:31.329422+00:00
+v1.0.2
