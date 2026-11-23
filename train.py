@@ -172,6 +172,18 @@ def parse_args():
         default=10_000_000,
         help="Warm up linearly for this many predicted tokens before holding the peak LR stable",
     )
+    p.add_argument(
+        "--decay-shape",
+        choices=("linear", "1-sqrt"),  # keep in sync with DECAY_SHAPES
+        default="linear",
+        help="Shape of the WSD cooldown multiplier: linear (reference) or 1-sqrt (Hagele et al. 2024)",
+    )
+    p.add_argument(
+        "--decay-floor",
+        type=float,
+        default=0.0,
+        help="Final cooldown LR as a fraction of the peak, in [0, 1); 0 is the reference",
+    )
     p.add_argument("--weight-decay", type=float, default=0.1)
     p.add_argument("--beta1", type=float, default=0.9)
     p.add_argument("--beta2", type=float, default=0.95)
@@ -268,14 +280,27 @@ def make_optimizer(model: nn.Module, args, device: torch.device):
     return opt
 
 
+DECAY_SHAPES = ("linear", "1-sqrt")
+
+
 def wsd_lr(
     step: int,
     total_steps: int,
     stage1_steps: int,
     base_lr: float,
     warmup_steps: int,
+    decay_shape: str = "linear",
+    decay_floor: float = 0.0,
 ) -> float:
-    """Warmup -> Stable -> linear Decay to zero."""
+    """Warmup -> Stable -> Decay to ``decay_floor * base_lr``.
+
+    The defaults (linear, floor 0) are the v1.0.2 reference schedule and use its
+    exact arithmetic. Warmup and stable phases do not depend on the decay options.
+    """
+    if decay_shape not in DECAY_SHAPES:
+        raise ValueError(f"Unknown decay shape {decay_shape!r}; expected one of {DECAY_SHAPES}")
+    if not 0.0 <= decay_floor < 1.0:
+        raise ValueError(f"decay_floor must be in [0, 1), got {decay_floor}")
     warmup_steps = max(1, int(warmup_steps))
 
     if step < warmup_steps:
@@ -286,11 +311,37 @@ def wsd_lr(
 
     decay_steps = max(1, total_steps - stage1_steps)
     decay_index = step - stage1_steps
-    # First decay step is close to base_lr; final step reaches zero.
+    # First decay step is close to base_lr; final step reaches the floor.
     if decay_steps == 1:
-        return 0.0
+        return base_lr * decay_floor
     frac = min(1.0, decay_index / (decay_steps - 1))
-    return base_lr * (1.0 - frac)
+    if decay_shape == "linear" and decay_floor == 0.0:
+        return base_lr * (1.0 - frac)  # v1.0.2 reference, unchanged arithmetic
+    shape = 1.0 - frac if decay_shape == "linear" else 1.0 - math.sqrt(frac)
+    return base_lr * (decay_floor + (1.0 - decay_floor) * shape)
+
+
+def check_decay_branch(ckpt_schedule: dict[str, Any], schedule: dict[str, Any],
+                       start_step: int, stage1_steps: int) -> bool:
+    """Allow a new cooldown only when branching at or before the cooldown start.
+
+    Returns True when the resumed run uses a different cooldown than the checkpoint.
+    Checkpoints written before these options existed used linear decay to zero.
+    Changing the cooldown after it has begun would silently splice two schedules,
+    so it is rejected.
+    """
+    previous = (ckpt_schedule.get("decay_shape", "linear"),
+                float(ckpt_schedule.get("decay_floor", 0.0)))
+    current = (schedule["decay_shape"], float(schedule["decay_floor"]))
+    if previous == current:
+        return False
+    if start_step > stage1_steps:
+        raise ValueError(
+            f"Resume cooldown mismatch: checkpoint={previous}, current={current} at step "
+            f"{start_step} after the cooldown began at step {stage1_steps}. A different "
+            "cooldown is allowed only when branching from stage1_end.pt."
+        )
+    return True
 
 
 def save_checkpoint(
@@ -612,6 +663,8 @@ def main():
     for name, count in required_tokens.items():
         if int(prepared_files.get(name, 0)) < count + 1:
             raise ValueError(f"{name} needs {count + 1:,} tokens including the final next-token label; re-prepare data")
+    if not 0.0 <= args.decay_floor < 1.0:
+        raise ValueError("--decay-floor must be in [0, 1)")
     warmup_steps = max(1, math.ceil(args.warmup_tokens / tokens_per_step))
     warmup_scheduled_tokens = warmup_steps * tokens_per_step
     if warmup_steps >= stage1_steps:
@@ -638,6 +691,8 @@ def main():
         "warmup_steps": warmup_steps,
         "warmup_scheduled_tokens": warmup_scheduled_tokens,
         "lr": args.lr,
+        "decay_shape": args.decay_shape,
+        "decay_floor": args.decay_floor,
         "sampled_softmax": args.sampled_softmax,
         "full_softmax_at_decay": args.full_softmax_at_decay,
         "data_mix_patterns": {
@@ -664,6 +719,7 @@ def main():
         f"warmup:  {warmup_steps:,} steps ({warmup_scheduled_tokens:,} predicted tokens; "
         f"requested {args.warmup_tokens:,}) -> peak LR {args.lr:.2e}"
     )
+    print(f"cooldown: {args.decay_shape} to {args.decay_floor:g} x peak LR")
     print(f"uniform-prediction NLL baseline: log(V)={math.log(vocab_size):.4f}")
     if sampled_builder is not None:
         transitions = schedule_transitions(
@@ -735,6 +791,13 @@ def main():
                     "Keep --lr unchanged when resuming/branching."
                 )
         start_step = int(ckpt["step"]) + 1
+        if check_decay_branch(ckpt_schedule or {}, schedule, start_step, stage1_steps):
+            print(
+                f"cooldown branch: checkpoint used "
+                f"{(ckpt_schedule or {}).get('decay_shape', 'linear')}/"
+                f"{float((ckpt_schedule or {}).get('decay_floor', 0.0))}; this run uses "
+                f"{args.decay_shape}/{args.decay_floor} from step {start_step}"
+            )
         restore_loader_states(
             ckpt.get("loader_states", {}),
             stage1_loader,
@@ -798,6 +861,8 @@ def main():
             stage1_steps,
             1.0,
             warmup_steps,
+            args.decay_shape,
+            args.decay_floor,
         )
         lr = args.lr * lr_factor
         for group in optimizer.param_groups:
