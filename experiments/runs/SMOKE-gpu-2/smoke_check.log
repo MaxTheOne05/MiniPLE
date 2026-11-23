@@ -1,0 +1,115 @@
+name, uuid, memory.total [MiB], driver_version
+NVIDIA A100-SXM4-40GB, GPU-117e3e4f-13c7-01e2-dfbd-a08fcc558ab0, 40960 MiB, 620.70.06
+PASS: 19 Python files, shell syntax, 3B defaults, fresh/resume guards, mandatory references, CPU preflight before GPU access, error propagation.
+No model was trained; no GPU, network, or third-party Python package was used.
+PASS: baselines/validation/manifest.json (3 files)
+test_corrupt_existing_file_is_preserved_and_rejected (test_download_checkpoints.CheckpointDownloadTests.test_corrupt_existing_file_is_preserved_and_rejected) ... ok
+test_file_created_during_download_is_not_overwritten (test_download_checkpoints.CheckpointDownloadTests.test_file_created_during_download_is_not_overwritten) ... Downloading 3b checkpoint (0.00 GB)
+ok
+test_invalid_or_failed_download_leaves_no_checkpoint (test_download_checkpoints.CheckpointDownloadTests.test_invalid_or_failed_download_leaves_no_checkpoint) ... Downloading 3b checkpoint (0.00 GB)
+Downloading 3b checkpoint (0.00 GB)
+Downloading 3b checkpoint (0.00 GB)
+Downloading 3b checkpoint (0.00 GB)
+ok
+test_release_url_rejects_invalid_repository_and_encodes_tag (test_download_checkpoints.CheckpointDownloadTests.test_release_url_rejects_invalid_repository_and_encodes_tag) ... ok
+test_verified_download_and_existing_file_skip_network (test_download_checkpoints.CheckpointDownloadTests.test_verified_download_and_existing_file_skip_network) ... Downloading 3b checkpoint (0.00 GB)
+Downloaded and verified: /tmp/tmpteg7dq0f/baselines/3b/final_l3_mix.pt
+Already verified: /tmp/tmpteg7dq0f/baselines/3b/final_l3_mix.pt
+ok
+test_frozen_tokenizer_and_validation_are_checked (test_evaluate_loss.ValidationContractTests.test_frozen_tokenizer_and_validation_are_checked) ... ok
+test_full_vocabulary_loss_is_independent_of_microbatch_and_restores_state (test_evaluate_loss.ValidationContractTests.test_full_vocabulary_loss_is_independent_of_microbatch_and_restores_state) ... ok
+test_branching_at_cooldown_start_is_allowed (test_lr_schedule.DecayBranchGuardTests.test_branching_at_cooldown_start_is_allowed) ... ok
+test_changing_cooldown_after_it_began_is_rejected (test_lr_schedule.DecayBranchGuardTests.test_changing_cooldown_after_it_began_is_rejected) ... ok
+test_same_cooldown_is_a_plain_resume_anywhere (test_lr_schedule.DecayBranchGuardTests.test_same_cooldown_is_a_plain_resume_anywhere) ... ok
+test_v102_checkpoint_without_keys_counts_as_linear_to_zero (test_lr_schedule.DecayBranchGuardTests.test_v102_checkpoint_without_keys_counts_as_linear_to_zero) ... ok
+test_defaults_are_the_reference_recipe (test_lr_schedule.LauncherTests.test_defaults_are_the_reference_recipe) ... ok
+test_overrides_are_forwarded (test_lr_schedule.LauncherTests.test_overrides_are_forwarded) ... ok
+test_cooldown_closed_forms_endpoints_and_monotonicity (test_lr_schedule.ScheduleTests.test_cooldown_closed_forms_endpoints_and_monotonicity) ... ok
+test_default_is_bitwise_identical_to_v102_at_every_step (test_lr_schedule.ScheduleTests.test_default_is_bitwise_identical_to_v102_at_every_step) ... ok
+test_invalid_options_are_rejected (test_lr_schedule.ScheduleTests.test_invalid_options_are_rejected) ... ok
+test_mean_cooldown_lr_matches_the_documented_averages (test_lr_schedule.ScheduleTests.test_mean_cooldown_lr_matches_the_documented_averages) ... ok
+test_warmup_and_stable_do_not_depend_on_cooldown_options (test_lr_schedule.ScheduleTests.test_warmup_and_stable_do_not_depend_on_cooldown_options) ... ok
+test_branch_name_is_rejected_before_any_work (test_modal_runner.ModalRunnerOfflineTests.test_branch_name_is_rejected_before_any_work) ... ok
+test_branches_reach_train_py_with_the_right_schedule (test_modal_runner.ModalRunnerOfflineTests.test_branches_reach_train_py_with_the_right_schedule) ... Cloning into '/tmp/tmpd9dgzc87/repo'...
+done.
+From /tmp/tmpd9dgzc87/src
+ * branch            11094bdd6f28f7afb9a1fc94c3ec7b70fd16d9c3 -> FETCH_HEAD
+HEAD is now at 11094bd Merge PR #3: C0 evidence, Modal runner with safety guards, offline tests
+Prepared data and frozen validation/tokenizer verified: /tmp/tmpd9dgzc87/workspace/data/ultrafineweb_3b
+Cloning into '/tmp/tmpd9dgzc87/repo'...
+done.
+From /tmp/tmpd9dgzc87/src
+ * branch            11094bdd6f28f7afb9a1fc94c3ec7b70fd16d9c3 -> FETCH_HEAD
+HEAD is now at 11094bd Merge PR #3: C0 evidence, Modal runner with safety guards, offline tests
+Prepared data and frozen validation/tokenizer verified: /tmp/tmpd9dgzc87/workspace/data/ultrafineweb_3b
+Cloning into '/tmp/tmpd9dgzc87/repo'...
+done.
+From /tmp/tmpd9dgzc87/src
+ * branch            11094bdd6f28f7afb9a1fc94c3ec7b70fd16d9c3 -> FETCH_HEAD
+HEAD is now at 11094bd Merge PR #3: C0 evidence, Modal runner with safety guards, offline tests
+Prepared data and frozen validation/tokenizer verified: /tmp/tmpd9dgzc87/workspace/data/ultrafineweb_3b
+ok
+test_harvest_rejects_a_branch_name (test_modal_runner.ModalRunnerOfflineTests.test_harvest_rejects_a_branch_name) ... ok
+test_resume_requires_and_checks_the_checkpoint_hash (test_modal_runner.ModalRunnerOfflineTests.test_resume_requires_and_checks_the_checkpoint_hash) ... ok
+test_reusing_a_run_directory_is_rejected (test_modal_runner.ModalRunnerOfflineTests.test_reusing_a_run_directory_is_rejected) ... Cloning into '/tmp/tmpvw0h94dk/repo'...
+done.
+From /tmp/tmpvw0h94dk/src
+ * branch            11094bdd6f28f7afb9a1fc94c3ec7b70fd16d9c3 -> FETCH_HEAD
+HEAD is now at 11094bd Merge PR #3: C0 evidence, Modal runner with safety guards, offline tests
+Prepared data and frozen validation/tokenizer verified: /tmp/tmpvw0h94dk/workspace/data/ultrafineweb_3b
+ok
+test_smoke_check_command_is_valid_bash_and_keeps_failures (test_modal_runner.ModalRunnerOfflineTests.test_smoke_check_command_is_valid_bash_and_keeps_failures) ... /pkg/modal/_functions.py:2188: UserWarning: The smoke_check_gpu function is executing locally and will not have access to the mounted Volume or NetworkFileSystem data
+  warnings.warn(
+ok
+test_corrupt_reference_or_tokenizer_is_rejected_before_hub_access (test_prepare_data.PreparationTests.test_corrupt_reference_or_tokenizer_is_rejected_before_hub_access) ... ok
+test_final_sha_guard_remains_after_incremental_match (test_prepare_data.PreparationTests.test_final_sha_guard_remains_after_incremental_match) ... ok
+test_first_mismatch_stops_within_first_batch_before_training_bytes (test_prepare_data.PreparationTests.test_first_mismatch_stops_within_first_batch_before_training_bytes) ... ok
+test_incompatible_datasets_is_rejected_before_hub_access (test_prepare_data.PreparationTests.test_incompatible_datasets_is_rejected_before_hub_access) ... ok
+test_l2_and_l3_read_only_projected_text_with_bounded_buffering (test_prepare_data.PreparationTests.test_l2_and_l3_read_only_projected_text_with_bounded_buffering) ... ok
+test_matching_reference_drops_document_tail_before_training (test_prepare_data.PreparationTests.test_matching_reference_drops_document_tail_before_training) ... resume checkpoint verified: /tmp/tmpd9dgzc87/workspace/runs/CD-C0-s1337/stage1_end.pt sha256=b0363da95f6f7f76978d9bcf1530fc9220aeac428d646104dd1423f70a08f5e4
+resume checkpoint verified: /tmp/tmpd9dgzc87/workspace/runs/CD-C0-s1337/stage1_end.pt sha256=b0363da95f6f7f76978d9bcf1530fc9220aeac428d646104dd1423f70a08f5e4
+resume checkpoint verified: /tmp/tmpd9dgzc87/workspace/runs/CD-C0-s1337/stage1_end.pt sha256=b0363da95f6f7f76978d9bcf1530fc9220aeac428d646104dd1423f70a08f5e4
+resume checkpoint verified: /tmp/tmpvw0h94dk/workspace/runs/CD-C0-s1337/stage1_end.pt sha256=b0363da95f6f7f76978d9bcf1530fc9220aeac428d646104dd1423f70a08f5e4
+SMOKE CHECK PASS on A100-40GB (11094bdd6f28f7afb9a1fc94c3ec7b70fd16d9c3); log: /tmp/tmpeci69mwi/workspace/artifacts/smoke_check/20261123T123201Z/smoke_check.log
+
+PASS: frozen validation SHA256 53bd2ef52e4c723076e10644a8799e7283ee81f7b1beed196edc44581e88d6db
+
+PASS: frozen validation SHA256 53bd2ef52e4c723076e10644a8799e7283ee81f7b1beed196edc44581e88d6db
+ok
+test_progressive_ready_records_follow_verified_document_boundaries (test_prepare_data.PreparationTests.test_progressive_ready_records_follow_verified_document_boundaries) ... ok
+test_shuffle_explicitly_uses_ten_input_shards (test_prepare_data.PreparationTests.test_shuffle_explicitly_uses_ten_input_shards) ... ok
+test_standalone_defaults_use_both_bundled_references (test_prepare_data.PreparationTests.test_standalone_defaults_use_both_bundled_references) ... ok
+test_validation_only_resolves_no_l3_and_creates_no_training_metadata (test_prepare_data.PreparationTests.test_validation_only_resolves_no_l3_and_creates_no_training_metadata) ... ok
+test_changed_tokenizer_is_rejected_even_when_metadata_matches (test_prepared_validation.PreparedValidationTests.test_changed_tokenizer_is_rejected_even_when_metadata_matches) ... ok
+test_metadata_tokenizer_hash_check_is_retained (test_prepared_validation.PreparedValidationTests.test_metadata_tokenizer_hash_check_is_retained) ... ok
+test_normal_training_rejects_bad_validation_before_cuda_access (test_prepared_validation.PreparedValidationTests.test_normal_training_rejects_bad_validation_before_cuda_access) ... ok
+test_progressive_validation_waits_then_checks_complete_bytes (test_prepared_validation.PreparedValidationTests.test_progressive_validation_waits_then_checks_complete_bytes) ... ok
+test_same_length_changed_validation_cannot_supply_its_own_hash (test_prepared_validation.PreparedValidationTests.test_same_length_changed_validation_cannot_supply_its_own_hash) ... ok
+test_valid_data_keeps_existing_metadata_and_resume_fingerprint (test_prepared_validation.PreparedValidationTests.test_valid_data_keeps_existing_metadata_and_resume_fingerprint) ... ok
+test_validation_cannot_be_omitted_or_shortened_in_metadata (test_prepared_validation.PreparedValidationTests.test_validation_cannot_be_omitted_or_shortened_in_metadata) ... ok
+test_validation_only_exits_before_device_or_output_initialization (test_prepared_validation.PreparedValidationTests.test_validation_only_exits_before_device_or_output_initialization) ... ok
+test_validation_only_flag_is_explicit (test_prepared_validation.PreparedValidationTests.test_validation_only_flag_is_explicit) ... ok
+test_default_cli_needs_only_validation_and_selection_is_explicit (test_verify_artifacts.ArtifactVerificationTests.test_default_cli_needs_only_validation_and_selection_is_explicit) ... ok
+test_paths_and_record_checks_apply_even_to_unselected_entries (test_verify_artifacts.ArtifactVerificationTests.test_paths_and_record_checks_apply_even_to_unselected_entries) ... ok
+test_unselected_file_can_be_missing_but_selected_hash_must_match (test_verify_artifacts.ArtifactVerificationTests.test_unselected_file_can_be_missing_but_selected_hash_must_match) ... ok
+
+----------------------------------------------------------------------
+Ran 46 tests in 22.812s
+
+OK
+Prepared data and frozen validation/tokenizer verified: /tmp/tmpcudsf5ml
+PASS: A control run (/opt/MiniPLE/train.py) — exit 0
+PASS: stage1_end.pt saved at the last stable update — step index 7
+PASS: B linear re-branch accepted — exit 0
+PASS: B final validation CE equals A — |ΔCE| = 0.000e+00 (tol 0.01)
+INFO: max |Δweight| A vs B = 0.000e+00
+PASS: B logged LRs equal A in the cooldown
+PASS: C 1-sqrt branch accepted by all resume checks — exit 0
+PASS: C branch is announced in the log
+PASS: C start record stores decay_shape
+PASS: C logs exactly the cooldown updates — steps [9, 10, 11, 12]
+PASS: C logged LR follows 1-sqrt from the first cooldown update — 6.000e-04, 2.536e-04, 1.101e-04, 0.000e+00
+PASS: C result differs from A — CE_A=10.465781, CE_C=10.468014
+PASS: D changing the cooldown mid-cooldown is rejected
+PASS: E existing resume checks still reject a different peak LR —     raise ValueError(f"Muon checkpoint mismatch for {key}")
+RESULT: PASS
