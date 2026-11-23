@@ -20,7 +20,7 @@ With the stable phase of the reference WSD schedule held fixed, does the **shape
 
 ## Primary metric and exact success criterion (fixed before any result)
 
-- **Metric:** mean full-vocabulary next-token CE (nats) on the first 128×2048 targets of `baselines/validation/val_l2.bin`, via `scripts/evaluate_loss.py`, all final checkpoints re-scored on the **same machine, precision, backend and batch size**: `--batch-size 20` (the trainer's micro-batch and the historical reference), or `--batch-size 4` for **every** arm if 20 does not fit. This re-scored value is the primary number. The CE logged by `train.py` at update 18,310 is reported as a secondary column and never mixed with it.
+- **Metric:** mean full-vocabulary next-token CE (nats) on the first 128×2048 targets of `baselines/validation/val_l2.bin`, via `scripts/evaluate_loss.py`, all final checkpoints re-scored on the **same GPU type (NVIDIA A100-SXM4-40GB on Modal), BF16, FlashAttention + Liger, `--batch-size 20`** (the trainer's micro-batch and the historical reference). `--batch-size 4` is reported as a check only. This re-scored value is the primary number. The CE logged by `train.py` at update 18,310 is reported as a secondary column and never mixed with it.
 - **Noise estimate:** ε = |CE(C0) − CE(C1)|, the gap between the original control and a linear-to-zero re-branch from the same checkpoint (same schedule, same data, only GPU non-determinism and resume path differ).
 - **Threshold:** δ = max(**0.005 nats**, 3·ε).
 - **H1 supported** if CE(T1) ≤ min(CE(C0), CE(C1)) − δ. **H1 rejected** if CE(T1) ≥ max(CE(C0), CE(C1)) + δ. Otherwise **inconclusive** (reported as such, never rounded).
@@ -39,13 +39,13 @@ All arms share **one** trunk: the unchanged reference run (C0), launched from ta
 | T2 | shared | linear → 0.1·peak | ablation (H2) |
 | T3 *(optional, decided after C0–T2)* | shared | 0.1 + 0.9·(1−√t) | completes the 2×2 factorial |
 
-Held fixed: prepared data bytes and order (same `data/ultrafineweb_3b`, SHA256 recorded), tokenizer, context 2048, mixture schedule (75/12.5/12.5 → 50/25/25), batch geometry 20×2048×4 on an RTX 3090, peak LRs (AdamW 6e-4, Muon 8e-4), warmup (62 updates), cooldown start (update 12,817) and length (5,493 updates), sampled-softmax schedule, BF16/FlashAttention/Liger/compile, seed 1337. Only the cooldown LR multiplier function changes.
+Held fixed: prepared data bytes and order (same `data/ultrafineweb_3b`, SHA256 recorded), tokenizer, context 2048, mixture schedule (75/12.5/12.5 → 50/25/25), batch geometry 20×2048×4 on one NVIDIA A100-SXM4-40GB (Modal), peak LRs (AdamW 6e-4, Muon 8e-4), warmup (62 updates), cooldown start (update 12,817) and length (5,493 updates), sampled-softmax schedule, BF16/FlashAttention/Liger/compile, seed 1337. Only the cooldown LR multiplier function changes.
 
 Every arm consumes exactly 2,099,937,280 (trunk) + 899,973,120 (cooldown) = **2,999,910,400** tokens. The trunk is reported once in compute cost but counted fully for each arm's token budget.
 
 ## Parameters
 
-Unchanged architecture: 146,496,016 total = trainable = deployed = active per token; no auxiliary parameters. Verified from the training log of each run. Expected peak VRAM: as the reference on a 3090 (measured and logged per run).
+Unchanged architecture: 146,496,016 total = trainable = deployed = active per token; no auxiliary parameters. Verified from the training log of each run. Peak VRAM measured on the A100 for C0: 19.25 GiB (logged per run).
 
 ## Starting condition
 
@@ -55,7 +55,7 @@ Random initialization, seed 1337. No supplied checkpoint is loaded. Branches loa
 
 Reconstructed with the pinned `prepare_data.py` defaults (Ultra-FineWeb L2 rev `02c8564…`, Ultra-FineWeb-L3 rev `bc3b1ba…`), validated with `train.py --validate-data-only`. No repeated exposure beyond the reference recipe.
 
-Prepared **once**, on a CPU-only pod writing to a persistent network volume, with the relative `--tokenizer-json baselines/validation/tokenizer.json` (as the launcher does), and **never regenerated**: the resume fingerprint hashes the whole `metadata.json`, which also stores the tokenizer path and the installed package versions, so a regenerated corpus with identical tokens can still fail the resume check. SHA256 of `metadata.json` and of every `.bin`, plus `pip freeze`, are recorded in the ledger. All runs (C0 and branches) mount the same `data/ultrafineweb_3b/`.
+Prepared **once** (22/11), on a CPU-only Modal container writing to the persistent Modal Volume `miniple-workspace`, with the relative `--tokenizer-json baselines/validation/tokenizer.json` (as the launcher does), and **never regenerated**: the resume fingerprint hashes the whole `metadata.json`, which also stores the tokenizer path and the installed package versions, so a regenerated corpus with identical tokens can still fail the resume check. SHA256 of `metadata.json` and of every `.bin`, plus `pip freeze`, are recorded in the ledger. All runs (C0 and branches) mount the same `data/ultrafineweb_3b/` (`data_fingerprint` `2d5d8beb…`, `metadata.json` SHA256 `72b2c7cd…`).
 
 ## Budget, evaluation grid, schedule
 
@@ -63,17 +63,19 @@ Exact budget 2,999,910,400 tokens (18,310 updates × 163,840). Validation every 
 
 ## Compute
 
-RTX 3090 rented on Runpod (Secure Cloud, so that a network volume can be attached), plus a CPU-only pod for data preparation on the same volume. Historical timing: ≈7.3 h trunk + ≈3.6 h cooldown. Estimate (to be re-measured): C0 ≈ 11 h; each branch ≈ 3.7 h (+ resume compile). **Committed: primary study C0 + C1 + T1 + T2 ≈ 22 GPU-h.** Conditional extensions (see secondary study): T3 ≈ 3.7 h, seed-1338 trunk + branch ≈ 15 h, LR study ≈ 22 h. Benchmarks ≈ 10 min per checkpoint on the historical setup. Prices to be checked on Secure Cloud before renting; see `experiments/PLAN.md`.
+**Hardware departure from `docs/PROTOCOL.md` (one RTX 3090), approved by the instructor on 23/11/2026:** every training and evaluation run uses one NVIDIA A100-SXM4-40GB on Modal, with data and checkpoints on the Modal Volume `miniple-workspace`; data preparation used a CPU-only Modal container. Track A compares arms at an exact token budget, so the hardware only has to be identical across arms, which it is; GPU UUID, driver and software versions are logged for every run. The historical 3090 run remains a reference only (different training slices *and* different GPU).
+
+Measured for C0: 4.29 h wall-clock (2.89 h trunk + 1.39 h cooldown, including compilation, validation and checkpoints). Estimates: each branch ≈ 1.4 h + resume compile. **Committed: primary study C0 + C1 + T1 + T2 ≈ 8.5 GPU-h.** Conditional extensions (see secondary study): T3 ≈ 1.4 h, seed-1338 trunk + branch ≈ 5.7 h, LR study ≈ 8.6 h. Costs are recorded per run in `experiments/LEDGER.md`.
 
 ## Correctness checks (before any paid run)
 
 1. **Schedule unit test:** the new `--decay-shape linear` must reproduce `wsd_lr` of v1.0.2 exactly at every step 0…18,309 for the reference geometry; 1−√ and linear-to-10% match their closed forms, start at the peak at the first cooldown step and end at 0 / 0.1·peak at the last step; warmup and stable phases are identical across shapes.
-2. **Resume-branch test (short, on the 3060, mini-corpus):** a short run with linear cooldown vs the same run resumed from its `stage1_end.pt` must give the same final CE within BF16 tolerance; a resumed branch with another shape must be accepted by the resume checks *without disabling any check*, and its logged LR must follow the new shape from the first cooldown step.
+2. **Resume-branch test (`scripts/check_cooldown_branch.py`, real model, tiny budget):** done on CPU fp32 (21/11, |ΔCE| = 0) and on the A100 with `--gpu` (22/11; log to be committed). A short run with linear cooldown vs the same run resumed from its `stage1_end.pt` must give the same final CE within BF16 tolerance; a resumed branch with another shape must be accepted by the resume checks *without disabling any check*, and its logged LR must follow the new shape from the first cooldown step.
 3. The cooldown shape is stored in the checkpoint `schedule` and in `metrics.jsonl` so each result is self-describing.
 
 ## Pilot
 
-Mini-corpus (stage1 140M, decay 60M, mix start 100M tokens: same 70/30/50% proportions as the full run and valid mixture cycles) on the RTX 3060 with a disclosed different micro-batch geometry. Used only for the correctness checks above and for throughput/memory; **its CE values are never compared with the 3090 runs.**
+Mini-corpus (stage1 140M, decay 60M, mix start 100M tokens: same 70/30/50% proportions as the full run and valid mixture cycles) on the RTX 3060 with a disclosed different micro-batch geometry, only if the LR study is chosen. **Its CE values are never compared with the A100 runs.**
 
 ## Stopping conditions
 
@@ -83,7 +85,7 @@ Mini-corpus (stage1 140M, decay 60M, mix start 100M tokens: same 70/30/50% propo
 
 ## Final evaluation
 
-Final CE of every arm re-scored with `scripts/evaluate_loss.py` on one machine with one batch size (see primary metric); full four-task suite without `--limit` (HellaSwag acc_norm, PIQA acc, ARC-E acc, ARC-C acc_norm). Benchmarks are secondary: with stderr ≈0.5–1.3 points in the historical run, differences below that are reported as not resolved. Historical 3.0081611946225166 reported as reference only (different training slices). No hidden test set has been announced; all claims are development-set claims.
+Final CE of every arm re-scored with `scripts/evaluate_loss.py` on one machine with one batch size (see primary metric); full four-task suite without `--limit` (HellaSwag acc_norm, PIQA acc, ARC-E acc, ARC-C acc_norm). Benchmarks are secondary: with stderr ≈0.5–1.3 points in the historical run, differences below that are reported as not resolved. Historical 3.0081611946225166 reported as reference only (different training slices and GPU; C0 measured 3.0092465). No hidden test set has been announced; all claims are development-set claims.
 
 ## Secondary study (exploratory, conditional, reported separately from the primary claim)
 
@@ -114,13 +116,14 @@ LR study design (if chosen):
 
 - The true effect may be smaller than run-to-run noise → inconclusive (a valid, reportable outcome).
 - ε measures only GPU non-determinism around one trunk, not seed variability of the trunk; a second trunk (seed 1338) is the planned extension if budget allows.
-- Rented 3090s differ across hosts; all arms log GPU UUID, driver and software versions, and all final checkpoints are re-scored on one machine.
+- Different A100 instances can differ slightly in numerics; all arms use the same GPU type and software image, log GPU UUID and versions, and all final checkpoints are re-scored with the same evaluator settings. ε (from C1) includes this variability.
 - Repeated decisions on the public 128-sequence validation set can overfit; we make one pre-registered comparison.
 
 ## Plan changes
 
 | Date | Change | Reason |
 |---|---|---|
+| 23/11/2026 | Hardware: one A100-SXM4-40GB on Modal for all runs instead of an RTX 3090 (approved by the instructor on 23/11); compute estimates updated with the measured C0 time; primary CE fixed at `--batch-size 20` on the A100. | C0 was run on Modal (22/11). Change made before any branch (C1, T1, T2) was launched. |
 | 22/11/2026 | Primary CE = single-machine re-score with one batch size; data prepared once on a persistent volume and never regenerated; secondary study made conditional; T3 decided after C0–T2; scope and H2-power risks added. | Internal review. All changes made before any training run. |
 
 ## Experiment ledger
