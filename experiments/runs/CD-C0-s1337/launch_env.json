@@ -1,0 +1,18 @@
+{
+  "run_id": "CD-C0-s1337",
+  "git_ref": "v1.0.2",
+  "commit_sha": "ab78ea34b49edc000e8dc05128857ce6b036c721",
+  "resume_checkpoint": "",
+  "env": {
+    "PYTHON": "/usr/local/bin/python3",
+    "GPU_ID": "0",
+    "DATA_DIR": "/workspace/data/ultrafineweb_3b",
+    "OUT_DIR": "/workspace/runs/CD-C0-s1337",
+    "LR": "6e-4",
+    "MUON_LR": "8e-4",
+    "WEIGHT_DECAY": "0.1",
+    "DECAY_SHAPE": "linear",
+    "DECAY_FLOOR": "0.0",
+    "SEED": "1337"
+  }
+}
