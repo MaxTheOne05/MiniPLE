@@ -1,6 +1,6 @@
 # Stato del progetto MiniPLE – traccia A
 
-Aggiornato: domenica 22/11/2026
+Aggiornato: lunedì 23/11/2026
 
 ## Fatto
 
@@ -16,7 +16,7 @@ Aggiornato: domenica 22/11/2026
     - un branch 1−√ viene accettato da tutti i controlli e l'LR registrato segue 1−√ dal primo update del cooldown;
     - cambiare il cooldown a metà viene rifiutato (controllo nuovo);
     - un LR di picco diverso viene ancora rifiutato (dal controllo sullo stato dell'ottimizzatore Muon).
-    - Manca la stessa prova sulla 3060 (`--gpu`: bf16, FlashAttention, Liger), dove A e B possono differire di poco.
+    - Su GPU (`--gpu`: bf16, FlashAttention, Liger) il collega l'ha eseguita sull'A100 il 22/11 riportando |ΔCE| = 0, ma il log non è stato salvato: va ripetuta con log prima dei branch.
   - Tempi dal log storico: ~7,3 h fino a `stage1_end.pt` + ~3,6 h di cooldown (il cooldown è più lento per step: softmax completa).
   - Errore standard dei benchmark storici: 0,5–1,3 punti. Differenze più piccole non sono risolvibili.
 - Citazioni verificate (abstract): Hägele et al. 2024 (1−√ meglio di lineare), Bergsma et al. 2025 (decadimento lineare a 0), Bjorck et al. 2025 (LR ottimale cala con l'orizzonte), Wang & Aitchison 2025 (weight decay come media mobile esponenziale).
@@ -38,47 +38,50 @@ Aggiornato: domenica 22/11/2026
 
 ### Decisioni dopo la revisione interna (22/11, dettagli in `experiments/AUDIT_RESPONSE.md`)
 - **Estensioni condizionali:** impegnati solo C0 + C1 + T1 + T2 (~22 GPU-h). T3, seed 1338 o studio LR si decidono giovedì 26, dopo i risultati.
-- **Dati:** preparati una volta sola su un pod Runpod solo CPU che scrive su un network volume (Secure Cloud), con `--tokenizer-json` relativo; mai rigenerati.
+- **Dati:** preparati una volta sola su CPU, su un volume persistente, con `--tokenizer-json` relativo; mai rigenerati. (Poi realizzato su Modal invece che su Runpod, vedi 23/11.)
 - **Metrica primaria:** nuovo calcolo della CE di tutti i finali con `evaluate_loss.py` su un'unica macchina e un unico batch size (20, oppure 4 per tutti); la CE di `metrics.jsonl` è secondaria.
 - **PR #2:** aggiunta la variabile `SEED` in `train.sh` (predefinito 1337).
 - **Soglia:** δ = max(0,005 nats; 3·ε), con ε = |CE(C0) − CE(C1)|.
 
+### Decisioni e risultati del 22–23/11
+- **Infrastruttura:** Modal invece di Runpod; una **A100-SXM4-40GB** per tutte le run al posto della RTX 3090, **approvata dal prof il 23/11**. Proposta aggiornata di conseguenza.
+- **Dati** preparati una sola volta su CPU (Modal) nel volume `miniple-workspace`: `data_fingerprint` `2d5d8beb…`, SHA256 di `metadata.json` `72b2c7cd…`, validation e tokenizer congelati verificati.
+- **C0 completata e verificata** (dettagli in `experiments/runs/CD-C0-s1337/`, dopo il merge della PR con le prove):
+  - codice v1.0.2 invariato (tag `run/CD-C0-s1337` = `ab78ea3`), 18.310 update, 2.999.910.400 token, nessuna ripresa da checkpoint;
+  - **CE finale 3,0092465** (batch 20; uguale al valore del trainer; batch 4: +0,00002); storico 3,0081612, con dati e GPU diversi;
+  - benchmark completi: HellaSwag acc_norm 33,14%, PIQA acc 63,87%, ARC-E acc 54,00%, ARC-C acc_norm 25,43%;
+  - 4,29 h su A100, picco di memoria 19,25 GiB;
+  - `stage1_end.pt` SHA256 `3c7f0463…`, sul volume Modal e su Drive (`Big_Files_MiniPLE`, con README e hash).
+- **Script Modal:** da correggere prima dei branch: blocco su cartelle già usate, verifica dell'hash di `stage1_end.pt`, salvataggio del log del test su GPU, lancio sempre da un tag.
+
 ### Repo `MaxTheOne05/MiniPLE`
-- `main` = v1.0.2 del prof (`ab78ea3`), invariata, con la storia completa.
-- [PR #1](https://github.com/MaxTheOne05/MiniPLE/pull/1) `setup/structure` (solo documenti): bozza `templates/PROPOSAL.md`, `experiments/LEDGER.md`, `experiments/README.md`, `experiments/PLAN.md`, `analysis/README.md`, questo file.
-- Clone locale in `C:\Users\massi\Desktop\FDS\Exam\Project\MiniPLE`, collegato a Claude (lettura, scrittura, cancellazione).
-- [PR #2](https://github.com/MaxTheOne05/MiniPLE/pull/2) `feat/decay-shape`: forma e punto finale del cooldown in `train.py`, variabili d'ambiente in `train.sh`, 11 test nuovi (40/40 OK) e il controllo end-to-end dei branch. I predefiniti riproducono la v1.0.2 bit per bit.
-- **Nessuna run GPU, nessuna spesa.**
+- `main`: v1.0.2 del prof; vi vengono unite la PR #1 (documenti) e la PR #2 (codice del cooldown, 40 test).
+- Branch `first_run` (collega): prove di C0 e script Modal, da portare in una PR pulita da `main`.
+- Tag: `v1.0*`, `run/CD-C0-s1337`, `first-run-CD-C0-s1337`; da creare `proposal-v1` prima dei branch.
+- Clone locale in `C:\Users\massi\Desktop\FDS\Exam\Project\MiniPLE`, collegato a Claude.
 
 ## Le run in breve
 
-| Run | Cosa | Ruolo |
-|---|---|---|
-| C0 | Modello del prof invariato, da zero, sui nostri dati, 2.999.910.400 token (~11 h su 3090) | Controllo + tronco comune (`stage1_end.pt` a 2,1B token) |
-| C1 | Branch da `stage1_end.pt`, cooldown lineare → 0 | Misura del rumore ε |
-| T1 | Branch, cooldown 1−√ → 0 | Ipotesi H1 (forma) |
-| T2 | Branch, cooldown lineare → 10% | Ablation H2 (punto finale) |
-| T3 | Branch, 1−√ → 10% (opzionale) | Completa il disegno 2×2 |
+| Run | Cosa | Ruolo | Stato |
+|---|---|---|---|
+| C0 | Modello del prof invariato, da zero, sui nostri dati, 2.999.910.400 token | Controllo + tronco comune (`stage1_end.pt` a 2,1B token) | ✅ CE 3,0092465 |
+| C1 | Branch da `stage1_end.pt`, cooldown lineare → 0 | Misura del rumore ε | Da lanciare |
+| T1 | Branch, cooldown 1−√ → 0 | Ipotesi H1 (forma) | Da lanciare |
+| T2 | Branch, cooldown lineare → 10% | Ablation H2 (punto finale) | Da lanciare |
+| T3 | Branch, 0,1 + 0,9·(1−√t) | Completa il disegno 2×2 | Condizionale (gio 26) |
 
 ## Prossimi passi
 
 | # | Cosa | Chi | Quando |
 |---|---|---|---|
-| 1 | ✅ Push dei tag v1.0* (21/11) | Massimo | Fatto |
-| 2 | Revisione e merge della PR #1 | Gruppo | Oggi/domani |
-| 3 | ✅ PR #2 `feat/decay-shape` scritta e testata su CPU → revisione e merge | Gruppo | Oggi |
-| 4 | 3060: WSL2 + Python 3.12, `bash scripts/install.sh`, `check_starter`, `verify_artifacts`, unit test | Gruppo (comandi preparati da Claude) | Oggi |
-| 5 | Mini-corpus: `prepare_data.py --out-dir data/mini_200m --stage1-tokens 140000000 --decay-tokens 60000000 --mix-start-tokens 100000000` | Gruppo (CPU) | Oggi |
-| 6 | Runpod: limite di spesa, chiave SSH, network volume ≥ 50 GB in un datacenter Secure Cloud con RTX 3090 | Massimo | Domenica |
-| 7a | Pod **solo CPU** sul volume: `install.sh`, `prepare_data.py --out-dir data/ultrafineweb_3b --tokenizer-json baselines/validation/tokenizer.json`, `--validate-data-only`, SHA256 + `pip freeze` nel registro | Massimo | Domenica |
-| 7b | ⚠ **C0**: pod 3090 sullo stesso volume, lancio da v1.0.2 in `tmux` (~11 h) | Serve l'approvazione di Massimo | Domenica sera |
-| 8 | 3060: misura di velocità e memoria; `python scripts/check_cooldown_branch.py --gpu` | Gruppo + Claude | Domenica |
-| 9 | Proposta finale, poi tag `proposal-v1` **prima** di qualunque risultato dei branch | Massimo + Claude | Domenica |
-| 10 | Presentazione | Gruppo | Lunedì 23 |
-| 11 | ⚠ Branch C1, T1, T2, ~3,7 h ciascuno; benchmark e nuovo calcolo della CE su un'unica macchina | Approvazione | Mar 24 – Mer 25 |
-| 12 | Decisione sulle estensioni (T3 → seed 1338 → studio LR, al massimo una) | Gruppo | Gio 26 |
-| 13 | Analisi, grafici, report, checkpoint e hash | Gruppo + Claude | Lun 30 – Mer 2/12 |
+| 1 | Merge PR #1 e PR #2 in `main`; tag `proposal-v1` | Claude (merge), Massimo (tag) | Lun 23 |
+| 2 | PR con le prove di C0, lo script Modal corretto e la riga di C0 nel registro | Claude, revisione del collega | Lun 23 |
+| 3 | Ore e costi di preparazione dati, test su GPU e C0 dalla dashboard di Modal | Collega Modal | Lun 23 |
+| 4 | Test su GPU con log salvato (dal tag su `main`) | Collega Modal | Prima dei branch |
+| 5 | ⚠ Branch C1, T1, T2 sull'A100, ciascuno da un tag `run/<ID>` | Approvazione di Massimo | Lun 23 – Mar 24 |
+| 6 | CE ricalcolata (batch 20) e benchmark di tutti i finali; regola δ | Gruppo + Claude | Mer 25 |
+| 7 | Decisione sulle estensioni (T3 → seed 1338 → studio LR, al massimo una) | Gruppo | Gio 26 |
+| 8 | Analisi, grafici, report, checkpoint e hash | Gruppo + Claude | Lun 30 – Mer 2/12 |
 
 ## Domande aperte
 - La proposta va scritta in inglese o in italiano?
-- Chi segue l'infrastruttura (affitto e lancio delle run)?
