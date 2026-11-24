@@ -1,8 +1,20 @@
 # Stato del progetto MiniPLE – traccia A
 
-Aggiornato: lunedì 23/11/2026
+Aggiornato: martedì 24/11/2026 — **Experiment 1 chiuso** (*preliminary*, seed `1337`)
 
 ## Fatto
+
+### Chiusura Experiment 1 (`CD-C0/C1/T1/T2-s1337`, 24/11)
+- **Report consolidato:** [`docs/experiments/EXP01_CURVE_SHAPE_REPORT.md`](../docs/experiments/EXP01_CURVE_SHAPE_REPORT.md) (evidenze in `experiments/runs/` e costi in `experiments/LEDGER.md`).
+- **Preflight GPU verificato (`SMOKE-gpu-2`, 23/11):** eseguito su `main` (`11094bd`, `NVIDIA A100-SXM4-40GB`, `GPU-117e3e4f-13c7-01e2-dfbd-a08fcc558ab0`, `0.031 GPU-h`, `$0.0675`): `check_starter.py` PASS, `verify_artifacts.py --checkpoints none` PASS, `46/46` unit test OK, `check_cooldown_branch.py --gpu` PASS (`|ΔCE| = 0.000e+00`, `max |Δweight| = 0.000e+00`), log in `experiments/runs/SMOKE-gpu-2/smoke_check.log`.
+- **Risultati finali (`evaluate_loss.py --batch-size 20`, protocollo congelato `128×2048`):**
+  - `CD-C0-s1337` (`linear -> 0.0` da step `0`): **CE `3.0092464610934258`** (`PPL 20.272118`, `4.43 GPU-h`, `$9.68`, peak `19.25 GiB`).
+  - `CD-C1-s1337` (`linear -> 0.0` da `stage1_end.pt`): **CE `3.0093361139297485`** (`+0.000090` nats vs `C0`, `1.56 GPU-h`, `$3.40`, peak `19.24 GiB`). Fissa il rumore BF16 di resume **`ε = 0.0000896528` nats** (`3ε = 0.000269`) e conferma la soglia **`δ = max(0.005, 3ε) = 0.005` nats**.
+  - `CD-T1-s1337` (`1-sqrt -> 0.0` da `stage1_end.pt`): **CE `3.0078456923365593`** (**`-0.001401` nats** vs `C0`, `~15.62× ε`, `1.58 GPU-h`, `$3.45`, peak `19.24 GiB`). Accelera i primi `1,000` step (`-0.083744` vs `-0.054030` di `C0`), rallenta nella coda (`-0.011368` vs `-0.022021`), chiude leggermente meglio di `C0` e dello storico 3B (`3.008161`) ma **sotto `δ = 0.005`**: esito reale rispetto a `ε`, **inconcludente rispetto a `δ`**.
+  - `CD-T2-s1337` (`linear -> 0.1` da `stage1_end.pt`): **CE `3.0134017392992973`** (**`+0.004155` nats** vs `C0`, `~46.35× ε`, `1.56 GPU-h`, `$3.41`, peak `19.24 GiB`). Peggiora significativamente la CE finale, confermando **H2** (decadere fino a `0.0` è essenziale).
+  - Benchmark zero-shot 4-task (`evaluation.json`, senza `--limit`): tutte le differenze tra `C0`, `C1`, `T1` e `T2` restano entro `1` errore standard.
+- **Estensioni non eseguite (Experiment 1 chiuso):** `CD-T3-s1337` (`1-sqrt -> 0.1`) e repliche multi-seed (`1338`, `1339`) non eseguite per assenza di segnale > `δ` su `T1` e per preservare il budget residuo; il risultato resta qualificato come *preliminary*.
+- **Budget & Riuso:** totale Experiment 1 in `experiments/LEDGER.md` = `9.19 GPU-h` (`$20.0494`) + `14.91 CPU-h` (`$1.1780`) + storage (`$0.0994`) = `$21.3292` metered (`$0.00` net billed dopo crediti Modal). Il corpus congelato (`metadata.json` SHA256 `72b2c7cd...`, `data_fingerprint` `2d5d8beb...`) e `CD-C0-s1337` (`3.0092464610934258`) restano riutilizzabili a costo `$0` per Experiment 2 (`docs/ROADMAP_NEXT_STEPS.md`).
 
 ### Analisi (verificata sul codice v1.0.2 e sui log storici)
 - Letti `AGENTS.md`, `docs/PROTOCOL.md`, `docs/TRACKS.md` (A), `docs/BASELINE.md`, `docs/DELIVERABLES.md`, `docs/SETUP.md`, `train.py`, `muon.py`, `scripts/train.sh`.
@@ -64,24 +76,16 @@ Aggiornato: lunedì 23/11/2026
 
 | Run | Cosa | Ruolo | Stato |
 |---|---|---|---|
-| C0 | Modello del prof invariato, da zero, sui nostri dati, 2.999.910.400 token | Controllo + tronco comune (`stage1_end.pt` a 2,1B token) | ✅ CE 3,0092465 |
-| C1 | Branch da `stage1_end.pt`, cooldown lineare → 0 | Misura del rumore ε | Da lanciare |
-| T1 | Branch, cooldown 1−√ → 0 | Ipotesi H1 (forma) | Da lanciare |
-| T2 | Branch, cooldown lineare → 10% | Ablation H2 (punto finale) | Da lanciare |
-| T3 | Branch, 0,1 + 0,9·(1−√t) | Completa il disegno 2×2 | Condizionale (gio 26) |
+| C0 (`CD-C0-s1337`) | Modello v1.0.2 invariato, da zero, 2.999.910.400 token | Controllo + tronco comune (`stage1_end.pt` a 2,1B token) | ✅ CE `3.0092464610934258` |
+| C1 (`CD-C1-s1337`) | Branch da `stage1_end.pt`, cooldown `linear → 0.0` | Misura del rumore `ε = 0.000090` | ✅ CE `3.0093361139297485` (`+0.000090`) |
+| T1 (`CD-T1-s1337`) | Branch da `stage1_end.pt`, cooldown `1-sqrt → 0.0` | Ipotesi H1 (forma) | ✅ CE `3.0078456923365593` (`-0.001401`, < `δ=0.005`) |
+| T2 (`CD-T2-s1337`) | Branch da `stage1_end.pt`, cooldown `linear → 0.1` | Ablation H2 (punto finale) | ✅ CE `3.0134017392992973` (`+0.004155`, H2 confermata) |
+| T3 (`CD-T3-s1337`) | Branch, `0.1 + 0.9·(1-√t)` | Estensione condizionale 2×2 | ⏭ Non eseguita (`EXP01` chiuso) |
 
-## Prossimi passi
+## Prossimi passi (post-chiusura Experiment 1, 24/11)
 
-| # | Cosa | Chi | Quando |
+| # | Cosa | Riferimento | Stato |
 |---|---|---|---|
-| 1 | Merge PR #1 e PR #2 in `main`; tag `proposal-v1` | Claude (merge), Massimo (tag) | Lun 23 |
-| 2 | PR con le prove di C0, lo script Modal corretto e la riga di C0 nel registro | Claude, revisione del collega | Lun 23 |
-| 3 | Ore e costi di preparazione dati, test su GPU e C0 dalla dashboard di Modal | Collega Modal | Lun 23 |
-| 4 | Test su GPU con log salvato (dal tag su `main`) | Collega Modal | Prima dei branch |
-| 5 | ⚠ Branch C1, T1, T2 sull'A100, ciascuno da un tag `run/<ID>` | Approvazione di Massimo | Lun 23 – Mar 24 |
-| 6 | CE ricalcolata (batch 20) e benchmark di tutti i finali; regola δ | Gruppo + Claude | Mer 25 |
-| 7 | Decisione sulle estensioni (T3 → seed 1338 → studio LR, al massimo una) | Gruppo | Gio 26 |
-| 8 | Analisi, grafici, report, checkpoint e hash | Gruppo + Claude | Lun 30 – Mer 2/12 |
-
-## Domande aperte
-- La proposta va scritta in inglese o in italiano?
+| 1 | Consolidamento `main`, report `EXP01_CURVE_SHAPE_REPORT.md` e `CONTRIBUTING.md` | [`docs/experiments/EXP01_CURVE_SHAPE_REPORT.md`](../docs/experiments/EXP01_CURVE_SHAPE_REPORT.md), [`CONTRIBUTING.md`](../CONTRIBUTING.md) | In chiusura (24/11) |
+| 2 | Scelta linea Experiment 2 (`Opzione 1`, `Opzione 2A`, `Opzione 2B`) su branch `exp/*` dedicato | [`docs/ROADMAP_NEXT_STEPS.md`](../docs/ROADMAP_NEXT_STEPS.md) | Da decidere / approvare |
+| 3 | Compilazione `templates/REPORT.md` / `templates/result.json` finali per la consegna | [`docs/DELIVERABLES.md`](../docs/DELIVERABLES.md) | Entro Mer 2/12 |

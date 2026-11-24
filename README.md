@@ -100,3 +100,10 @@ runs/                     Your experiments; create a fresh directory for each ru
 ```
 
 The default size band is **131,846,415–161,145,617 total parameters** (±10%). Every stored expert and learned lookup entry counts. See the protocol for tied weights, auxiliary heads, and adaptation tracks. Dates, team size, and the available GPU-hour budget are supplied by the instructor; no deadline or allocation is implied by these files.
+
+## Experiment Progress, Reports & Repository Workflow
+
+- **Experiment 1 Report (Closed 2026-11-24):** [Experiment 1 — WSD Cooldown Curve Shape & Decay Floor](docs/experiments/EXP01_CURVE_SHAPE_REPORT.md) (`CD-C0/C1/T1/T2-s1337` on Modal `NVIDIA A100-SXM4-40GB`).
+- **Next-Step Technical Roadmap:** [Experiment 2 Modular Research Roadmap](docs/ROADMAP_NEXT_STEPS.md) (isolated `exp/*` proposals: Option 1, Option 2A, Option 2B).
+- **Repository & Artifact Policy:** [Contributing & Repository Architecture](CONTRIBUTING.md) (`main` stability rules, `exp/*` branches, `run/<Run ID>` tags, and off-Git heavy file storage).
+- **Experiment Ledger:** [Experiment Ledger](experiments/LEDGER.md) (complete run log, GPU-hours, billed costs, data/checkpoint hashes, and decisions).
