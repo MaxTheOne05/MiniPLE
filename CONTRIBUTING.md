@@ -42,7 +42,7 @@ git tag -a run/<Run ID> -m "Run <Run ID>: <short description>"
 git push origin run/<Run ID>
 ```
 
-Conventions (aligned with `experiments/LEDGER.md` and `experiments/README.md`):
+Conventions (aligned with `experiments/LEDGER.md` and `experiments/MODAL_WORKFLOW.md`):
 - `<Run ID>` follows `<study>-<arm>-s<seed>` (e.g., `CD-C0-s1337`, `CD-T1-s1337`).
 - Never move, overwrite, or force-push an existing `run/<Run ID>` tag. If code or config changes, allocate a new `Run ID` and a new tag.
 - Every attempted run (including failed pilots, aborted runs, and guard rejections) must be recorded as a row in `experiments/LEDGER.md`.
