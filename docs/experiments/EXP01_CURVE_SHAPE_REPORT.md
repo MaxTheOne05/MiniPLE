@@ -3,7 +3,7 @@
 **Data chiusura:** 2026-11-24  
 **Traccia:** Track A — Quality at equal tokens (`2,999,910,400` token)  
 **Stato:** Chiuso (*preliminary*, singolo seed `1337` su `NVIDIA A100-SXM4-40GB`)  
-**Registro & Evidenze:** [`experiments/LEDGER.md`](../../experiments/LEDGER.md), [`experiments/runs/`](../../experiments/runs/), [`experiments/STATUS.md`](../../experiments/STATUS.md)
+**Registro & Evidenze:** [`experiments/LEDGER.md`](../../experiments/LEDGER.md), [`experiments/runs/`](../../experiments/runs/), [`experiments/MODAL_WORKFLOW.md`](../../experiments/MODAL_WORKFLOW.md)
 
 ---
 
