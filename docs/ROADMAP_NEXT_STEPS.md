@@ -151,6 +151,46 @@ Prima di progettare le tre opzioni, l'audit diretto del codice su `main` corregg
   - **`B5 (40×2)`**: **NO** (OOM su 24 GB). È una leva esclusiva A100-40GB.
   - **`A2-Width` (`ple_dim=32, d_ff=4096`) a `20×4`**: **SÌ** — stima `~20.5–21.5 GiB` (`[DATO MANCANTE - Da misurare]`), dentro i `24 GB` della RTX 3090 grazie al risparmio di memoria di `ple_dim=32` e al margine attuale di `4.75 GiB` (`24 - 19.25`). Questo permette sia il **Livello 1** (`evaluate_loss.py` + 50 step profiling a `20×4`) sia un eventuale Livello 2 completo su 3090 senza `grad_checkpointing`.
 
+#### 1.7 Guida Operativa Completa: Step 1 (`A2`) + Step 2 (`Opzione A / B5`) + Ablation `2×2` con `1-sqrt`
+
+Per eseguire l'esperimento in modo modulare e scientificamente inattaccabile sul branch `exp/ple-rebalance-b5`, il piano si articola in **2 step tecnici** e **3 gate di verifica**.
+
+##### A. Architettura in 2 Step (separazione netta tra modello e 40 GB)
+1. **Step 1 — Ridisegno Backbone (`A2`, a batching `20×4` invariato):**
+   - Espone solo i parametri architetturali (`--ple-dim 32 --d-ff 4096` per `A2-Width` = `150.11M`; `--ple-dim 64 --d-ff 3584` per `A2-Headroom` = `158.29M`).
+   - Mantiene `logical_pack_factor=1` (`20×4`): VRAM stimata `~20.5–21.5 GiB`, 100% eseguibile e confrontabile anche su **RTX 3090 (24 GB)**.
+2. **Step 2 — Sfruttamento dei 40 GB A100 (`Opzione A / B5`, `--logical-pack-factor 2`):**
+   - Mantiene identico l'ordine dei dati di `C0` (`DecayMixtureLoader` estrae sempre micro-batch logici da `20` sequenze), ma li impacca a coppie in un tensore fisico `[40, 2048]` (`grad_accum=2`), portando la VRAM stimata a `~35–38 GiB` e compensando i `+33%` di FLOPs MLP di `d_ff=4096`.
+   - Con *B5-strict*, `_linear_ce` (`pr360`) viene calcolato sulle due metà da `20` sequenze per preservare la semantica esatta del campionamento negativo di `C0`.
+
+##### B. Matrice di Ablation Completa & Perfetta (con `1-sqrt` di Experiment 1)
+Combinando Experiment 1 (`C0`, `T1`) con il nuovo studio si ottiene un'ablation completa su **4 assi ortogonali** entro `~$24–25` (sotto il tetto `$30`):
+
+| # | Run ID | Architettura | Batching | Cooldown | Costo stimato | Cosa isola causalmente |
+|---|---|---|---|---|---:|---|
+| `0a` | `CD-C0-s1337` | Baseline (`146.50M`) | `20×4` | `linear → 0.0` | **`$0`** *(fatta)* | Controllo base (`CE = 3.0092465`) |
+| `0b` | `CD-T1-s1337` | Baseline (`146.50M`) | `20×4` | `1-sqrt → 0.0` | **`$0`** *(fatta)* | Effetto puro `1-sqrt` su baseline (`-0.001401`) |
+| `1` | `PLE-A2W-s1337` | **`A2-Width`** (`150.11M`) | `40×2` *(o `20×4`)* | `linear → 0.0` | `~$10.0–10.5` | **Effetto puro `A2` (`PLE→MLP`)** vs `C0` + salva `stage1_end.pt` |
+| `2` | `PLE-A2H-s1337` | **`A2-Headroom`** (`158.29M`) | `40×2` *(o `20×4`)* | `linear → 0.0` | `~$10.2–10.8` | **Ablation parametri:** isola `ple_dim=32` da puro `+d_ff` |
+| `3` | `PLE-A2W-1sqrt-s1337` | **`A2-Width`** (`150.11M`) | `40×2` *(o `20×4`)* | **`1-sqrt → 0.0`** | **`~$3.5`** *(branch)* | **Disegno `2×2` completo (`A2 × 1-sqrt`)** da `PLE-A2W/stage1_end.pt` |
+
+*(Lettura del `2×2` perfetto: `C0` vs `T1` misura `1-sqrt` su baseline; `C0` vs `PLE-A2W` misura `A2` con `linear`; `PLE-A2W` vs `PLE-A2W-1sqrt` misura `1-sqrt` su `A2`; `C0` vs `PLE-A2W-1sqrt` misura il guadagno cumulato; `PLE-A2W` vs `PLE-A2H` esclude l'effetto spurio dei `+3.61M` parametri.)*
+
+##### C. Sequenza dei Test Obbligatori (prima e durante l'esecuzione)
+1. **Gate 1 — Unit Test CPU (`$0`, bloccanti prima di qualsiasi GPU):**
+   - *Test Parametri:* verifica che `A2-Width` (`150,108,112`) e `A2-Headroom` (`158,292,496`) siano in banda `131,846,415 – 161,145,617`.
+   - *Test Ordine Dati `B5`:* `DecayMixtureLoader` con `pack=2` deve produrre gli stessi identici byte/sorgenti di `pack=1`, superando il controllo cicli `8`/`4` (`train.py:629-633`).
+   - *Test Equivalenza Numerica `B5`:* su modello tiny CPU FP32, `pack=2` (*B5-strict*) vs `pack=1` (`20×4`) deve restituire loss e gradienti accumulati equivalenti (`rtol=1e-5`).
+   - *Test Resume & Evaluators:* salvataggio/caricamento checkpoint con `ple_dim=32, d_ff=4096` + compatibilità `evaluate_loss.py` e `evaluate.py`.
+   - *Contract Check:* `python3 scripts/check_starter.py`, `python3 scripts/verify_artifacts.py --checkpoints none`, `python -m unittest discover -s tests -v`.
+2. **Gate 2 — Smoke Test GPU su A100-40GB (`SMOKE-ple-b5`, 50 step, `~$0.15`):**
+   - Misura **Peak VRAM** reale e **`tok/s`** di `A2-Width` e `A2-Headroom` con `pack=2 (40×2)` vs `pack=1 (20×4)`.
+   - **Regola di sicurezza:** se Peak VRAM `40×2` supera **`38.5 GiB`**, si esegue fallback immediato a `20×4` (`pack=1`).
+3. **Gate 3 — Esecuzione & Verifica Cross-Hardware RTX 3090:**
+   - Migrazione corpus a `$0` sul volume Modal (`metadata.json` SHA256 `72b2c7cd...`).
+   - Lancio da tag `run/<Run ID>` puliti di `PLE-A2W-s1337` → `PLE-A2H-s1337` → `PLE-A2W-1sqrt-s1337`, con `harvest_and_evaluate_gpu` per ciascuna run.
+   - **Livello 1 su RTX 3090 (~15 min):** `evaluate_loss.py --batch-size 20` sui checkpoint finali (`C0`, `T1`, `A2W`, `A2H`, `A2W-1sqrt`) + 50 step profiling a `20×4` per confermare `< 24 GiB` e coerenza numerica SM80 vs SM86.
+
 ---
 
 ### Opzione 2A — `A3 (Soft-MTP / Hard-MTP)` + `B1 (Full-Softmax Liger dall'inizio)`
