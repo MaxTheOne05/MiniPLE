@@ -2,20 +2,20 @@
 
 > **Stato del documento**: Piano tecnico-scientifico di Fase 2 (24/11/2026) redatto su `main` dopo il merge di `origin/results/branches`.
 > **Politica epistemica**: Tutti i numeri di codice, parametri, hash e metriche passate sono verificati direttamente sui file del repository. Nessuna esecuzione GPU futura è stata ancora lanciata: ogni stima di costo/VRAM/tempo o esito futuro non misurato è etichettata esplicitamente come **`[DATO MANCANTE - Da misurare]`** (distinguendo nettamente tra **fatti verificati**, **ipotesi progettuali** e **dati da misurare**).
-> **Politica di implementazione**: Questo documento definisce il design sperimentale; **nessun file di codice (`.py`, `.sh`) è stato modificato su `main`**. Ogni implementazione dovrà avvenire esclusivamente su un branch `exp/*` dedicato, secondo [CONTRIBUTING.md](file:///home/matt/Uni/MiniPLE/CONTRIBUTING.md).
+> **Politica di implementazione**: Questo documento definisce il design sperimentale; **nessun file di codice (`.py`, `.sh`) è stato modificato su `main`**. Ogni implementazione dovrà avvenire esclusivamente su un branch `exp/*` dedicato, secondo [CONTRIBUTING.md](../CONTRIBUTING.md).
 
 ---
 
 ## 1. Contesto Tecnico Verificato & Vincoli di Partenza
 
 ### 1.1 Regole fisse di Traccia A (`docs/PROTOCOL.md` & `docs/TRACKS.md`)
-- **Obiettivo primario**: Ridurre la *full-vocabulary next-token cross-entropy* (CE, in nats) sul protocollo congelato `128 × 2048 = 262.144` target in [val_l2.bin](file:///home/matt/Uni/MiniPLE/baselines/validation/val_l2.bin) (SHA256 `cd9b0e5cbf20e45922905d249a1dfe397d66abe886aa622d2632eaeb604e81a8`) con il tokenizer congelato [tokenizer.json](file:///home/matt/Uni/MiniPLE/baselines/validation/tokenizer.json) (SHA256 `78025606dd6a505cd74f4b187866bf5540ee83239131aa2f1ddefdfd2e104272`).
+- **Obiettivo primario**: Ridurre la *full-vocabulary next-token cross-entropy* (CE, in nats) sul protocollo congelato `128 × 2048 = 262.144` target in [val_l2.bin](../baselines/validation/val_l2.bin) (SHA256 `cd9b0e5cbf20e45922905d249a1dfe397d66abe886aa622d2632eaeb604e81a8`) con il tokenizer congelato [tokenizer.json](../baselines/validation/tokenizer.json) (SHA256 `78025606dd6a505cd74f4b187866bf5540ee83239131aa2f1ddefdfd2e104272`).
 - **Budget esatto di token**: **`2.999.910.400`** token predetti (`18.310` optimizer update × `163.840` token/update), partendo da pesi inizializzati casualmente.
-- **Banda parametri consentita (±10%)**: **`131.846.415 – 161.145.617`** parametri unici inclusi (riferimento: `146.496.016`). Contano tutti i parametri presenti durante il training (inclusi eventuali expert MoE, lookup table, teste ausiliarie MTP); i pesi legati (`token_embedding` / `lm_head`) contano una sola volta ([docs/PROTOCOL.md](file:///home/matt/Uni/MiniPLE/docs/PROTOCOL.md#L7-L9)).
+- **Banda parametri consentita (±10%)**: **`131.846.415 – 161.145.617`** parametri unici inclusi (riferimento: `146.496.016`). Contano tutti i parametri presenti durante il training (inclusi eventuali expert MoE, lookup table, teste ausiliarie MTP); i pesi legati (`token_embedding` / `lm_head`) contano una sola volta ([docs/PROTOCOL.md](PROTOCOL.md#L7-L9)).
 - **Riferimento storico 3B (`baselines/3b`)**: `CE = 3.0081611946225166` (su `RTX 3090`, con slice di training diverse dal corpus ricostruito).
 
 ### 1.2 Inventario esatto dei parametri della baseline (`model.py`)
-Dalla definizione di `MiniPLEConfig` ([model.py](file:///home/matt/Uni/MiniPLE/model.py#L27-L66)) e `MiniPLE` ([model.py](file:///home/matt/Uni/MiniPLE/model.py#L277-L323)) con i parametri di default (`vocab_size=32.768`, `n_layers=18`, `d_model=640`, `d_ff=3.072`, `n_heads=8`, `n_kv_heads=2`, `head_dim=64`, `ple_dim=64`, `attention_pattern="GGLLLGLLLGLLLGLLLG"`):
+Dalla definizione di `MiniPLEConfig` ([model.py](../model.py#L27-L66)) e `MiniPLE` ([model.py](../model.py#L277-L323)) con i parametri di default (`vocab_size=32.768`, `n_layers=18`, `d_model=640`, `d_ff=3.072`, `n_heads=8`, `n_kv_heads=2`, `head_dim=64`, `ple_dim=64`, `attention_pattern="GGLLLGLLLGLLLGLLLG"`):
 
 | Componente (`model.py`) | Formula / Dimensioni | Parametri esatti | % sul totale | Gruppo ottimizzatore (`muon.py`) |
 |---|---|---:|---:|---|
@@ -28,11 +28,11 @@ Dalla definizione di `MiniPLEConfig` ([model.py](file:///home/matt/Uni/MiniPLE/m
 | `final_norm` | `640` | `640` | `<0.01%` | AdamW |
 | **Totale** | — | **`146.496.016`** | **100.00%** | **Muon `87.736.320` / AdamW `58.759.696`** |
 
-- **Verifica incrociata**: La suddivisione Muon/AdamW (`87.736.320` / `58.759.696`) coincide al singolo parametro con l'output registrato in [CD-C0-s1337/train.log](file:///home/matt/Uni/MiniPLE/experiments/runs/CD-C0-s1337/train.log#L7-L8).
+- **Verifica incrociata**: La suddivisione Muon/AdamW (`87.736.320` / `58.759.696`) coincide al singolo parametro con l'output registrato in [CD-C0-s1337/train.log](../experiments/runs/CD-C0-s1337/train.log#L7-L8).
 - **Margine residuo in banda ±10%**: `+14.649.601` parametri fino al tetto massimo di `161.145.617`.
 
 ### 1.3 Controllo di riferimento verificato (`CD-C0-s1337` e studio cooldown)
-I risultati verificati sul corpus congelato su `NVIDIA A100-SXM4-40GB` (Modal, [LEDGER.md](file:///home/matt/Uni/MiniPLE/experiments/LEDGER.md), [validation_bs20.json](file:///home/matt/Uni/MiniPLE/experiments/runs/CD-C0-s1337/validation_bs20.json)) sono:
+I risultati verificati sul corpus congelato su `NVIDIA A100-SXM4-40GB` (Modal, [LEDGER.md](../experiments/LEDGER.md), [validation_bs20.json](../experiments/runs/CD-C0-s1337/validation_bs20.json)) sono:
 
 | Run ID | Configurazione | GPU-h | Costo USD | CE finale (`bs=20`) | $\Delta$ vs `C0` | Peak VRAM (`train.log`) |
 |---|---|---:|---:|---:|---:|---:|
@@ -43,11 +43,11 @@ I risultati verificati sul corpus congelato su `NVIDIA A100-SXM4-40GB` (Modal, [
 
 - **Rumore di riproducibilità e soglia**: $\varepsilon = |\text{CE}(C0) - \text{CE}(C1)| = 0.00008965$ nats; soglia pre-registrata $\delta = \max(0.005,\; 3\varepsilon) = 0.0050$ nats.
 - **Throughput osservato su A100-40GB (`CD-C0-s1337/train.log`)**: `~209.000–215.000 tok/s` durante Stage 1 con `pr360`, `~189.000–190.000 tok/s` durante il cooldown full-softmax (e ~`166–167k tok/s` nei blocchi da 10 step che includono validazione o checkpoint).
-- **Benchmark zero-shot `CD-C0-s1337`** ([evaluation.json](file:///home/matt/Uni/MiniPLE/experiments/runs/CD-C0-s1337/evaluation.json)): HellaSwag `acc_norm = 33.14% ± 0.47%`, PIQA `acc = 63.87% ± 1.12%`, ARC-Easy `acc = 54.00% ± 1.02%`, ARC-Challenge `acc_norm = 25.43% ± 1.27%`.
+- **Benchmark zero-shot `CD-C0-s1337`** ([evaluation.json](../experiments/runs/CD-C0-s1337/evaluation.json)): HellaSwag `acc_norm = 33.14% ± 0.47%`, PIQA `acc = 63.87% ± 1.12%`, ARC-Easy `acc = 54.00% ± 1.02%`, ARC-Challenge `acc_norm = 25.43% ± 1.27%`.
 
 ### 1.4 Regola ferrea di preservazione del dataset
 - Il corpus ricostruito in `data/ultrafineweb_3b/` è congelato con:
-  - **`metadata.json` SHA256**: `72b2c7cd7bffdf2010194fbcd37c95e100f7d08161a4437647b57fbf3d88c12a` ([data_hashes.txt](file:///home/matt/Uni/MiniPLE/experiments/runs/CD-C0-s1337/data_hashes.txt#L1))
+  - **`metadata.json` SHA256**: `72b2c7cd7bffdf2010194fbcd37c95e100f7d08161a4437647b57fbf3d88c12a` ([data_hashes.txt](../experiments/runs/CD-C0-s1337/data_hashes.txt#L1))
   - **`data_fingerprint`**: `2d5d8bebb022b2b7b1d29259c5c4b852140409f234f2c67b5bb5ac70982d57b3`
 - **Divieto assoluto di rigenerazione**: non rilanciare `prepare_data_cpu`. In caso di migrazione verso un nuovo volume Modal (`miniple-workspace`), trasferire `data/ultrafineweb_3b/` e `hashes/` dal volume esistente tramite `modal volume get` e `modal volume put`, verificando lo SHA256 esatto di `metadata.json` (`72b2c7cd...`) e di tutti i `.bin`. Solo così `CD-C0-s1337` (`3.0092464610934258`) resta valido come controllo diretto.
 
@@ -58,21 +58,21 @@ I risultati verificati sul corpus congelato su `NVIDIA A100-SXM4-40GB` (Modal, [
 Prima di progettare le tre opzioni, l'audit diretto del codice su `main` corregge quattro ipotesi preliminari errate:
 
 1. **`compile_ns` di Muon è già attivo di default**:
-   In [train.py](file:///home/matt/Uni/MiniPLE/train.py#L275), `make_optimizer` istanzia già `MuonAdamW(..., compile_ns=args.compile and device.type == "cuda")`, e [scripts/train.sh](file:///home/matt/Uni/MiniPLE/scripts/train.sh#L77) passa sempre `--compile`. In [muon.py](file:///home/matt/Uni/MiniPLE/muon.py#L106-L108), `update_bucket` è dunque **già compilato** (`torch.compile(update_bucket, fullgraph=True, dynamic=False)`). Non esiste alcun guadagno residuo da "attivare `compile_ns`".
+   In [train.py](../train.py#L275), `make_optimizer` istanzia già `MuonAdamW(..., compile_ns=args.compile and device.type == "cuda")`, e [scripts/train.sh](../scripts/train.sh#L77) passa sempre `--compile`. In [muon.py](../muon.py#L106-L108), `update_bucket` è dunque **già compilato** (`torch.compile(update_bucket, fullgraph=True, dynamic=False)`). Non esiste alcun guadagno residuo da "attivare `compile_ns`".
 2. **`torch.compile` end-to-end del modello è già attivo di default**:
-   In [train.py](file:///home/matt/Uni/MiniPLE/train.py#L381-L382) e [train.py](file:///home/matt/Uni/MiniPLE/train.py#L823-L825), `compile_training_model` esegue già `torch.compile(raw_model, mode=args.compile_mode, dynamic=False)` con `mode="max-autotune-no-cudagraphs"` ([scripts/train.sh](file:///home/matt/Uni/MiniPLE/scripts/train.sh#L77)). Solo `_liger_linear_ce` ([model.py](file:///home/matt/Uni/MiniPLE/model.py#L483-L487)) usa `@torch.compiler.disable` perché Liger esegue già un kernel CUDA fuso.
+   In [train.py](../train.py#L381-L382) e [train.py](../train.py#L823-L825), `compile_training_model` esegue già `torch.compile(raw_model, mode=args.compile_mode, dynamic=False)` con `mode="max-autotune-no-cudagraphs"` ([scripts/train.sh](../scripts/train.sh#L77)). Solo `_liger_linear_ce` ([model.py](../model.py#L483-L487)) usa `@torch.compiler.disable` perché Liger esegue già un kernel CUDA fuso.
 3. **Dimensionamento reale della VRAM su A100-40GB (`40×2` vs `80×1`)**:
-   A `micro_batch=20`, il picco misurato è **`19.17 GiB`** in Stage 1 e **`19.25 GiB`** in cooldown full-softmax ([CD-C0-s1337/train.log](file:///home/matt/Uni/MiniPLE/experiments/runs/CD-C0-s1337/train.log#L314)). Poiché i pesi, i gradienti e gli stati di Muon+AdamW occupano ~`2–3 GiB` fissi mentre le attivazioni dei 18 layer scalano linearmente con `micro_batch`:
+   A `micro_batch=20`, il picco misurato è **`19.17 GiB`** in Stage 1 e **`19.25 GiB`** in cooldown full-softmax ([CD-C0-s1337/train.log](../experiments/runs/CD-C0-s1337/train.log#L314)). Poiché i pesi, i gradienti e gli stati di Muon+AdamW occupano ~`2–3 GiB` fissi mentre le attivazioni dei 18 layer scalano linearmente con `micro_batch`:
    - **`40×2` (`micro_batch=40, grad_accum=2`)**: occupa stimati **`~34–37 GiB`** (`[DATO MANCANTE - Da misurare]` su A100-40GB, e leggermente di più con `A2` `d_ff=4096`), restando dentro i `40 GiB` della A100-SXM4-40GB.
    - **`80×1` (`micro_batch=80, grad_accum=1`)**: richiederebbe **`> 65 GiB`** di attivazioni + stati → **OOM garantito su A100-40GB**. Pertanto `80×1` è escluso a priori; la configurazione massima ammissibile su A100-40GB è `40×2` (a `20` sequenze logiche impaccate per coppia).
 4. **`DecayMixtureLoader` e vincoli aritmetici dei cicli (`train.py:106-127` & `629-633`)**:
-   - In [train.py](file:///home/matt/Uni/MiniPLE/train.py#L124-L127), `DecayMixtureLoader.next_batch()` estrae **una sola sorgente** (`l2`, `qa`, oppure `style`) per ogni microbatch fisico secondo `stable_pattern` (lunghezza 8) e `cooldown_pattern` (lunghezza 4).
-   - Inoltre, [train.py](file:///home/matt/Uni/MiniPLE/train.py#L629-L633) impone che `stable_mix_steps * grad_accum % 8 == 0` e `decay_steps * grad_accum % 4 == 0`. Con `stage1_steps=12.817`, `mix_start_steps=9.155` (`stable_mix_steps=3.662`) e `decay_steps=5.493`: con `grad_accum=2` ingenuo si avrebbe `3.662 × 2 = 7.324 ≡ 4 (mod 8)` e `5.493 × 2 = 10.986 ≡ 2 (mod 4)`, che **fallisce esplicitamente il controllo dei cicli**!
+   - In [train.py](../train.py#L124-L127), `DecayMixtureLoader.next_batch()` estrae **una sola sorgente** (`l2`, `qa`, oppure `style`) per ogni microbatch fisico secondo `stable_pattern` (lunghezza 8) e `cooldown_pattern` (lunghezza 4).
+   - Inoltre, [train.py](../train.py#L629-L633) impone che `stable_mix_steps * grad_accum % 8 == 0` e `decay_steps * grad_accum % 4 == 0`. Con `stage1_steps=12.817`, `mix_start_steps=9.155` (`stable_mix_steps=3.662`) e `decay_steps=5.493`: con `grad_accum=2` ingenuo si avrebbe `3.662 × 2 = 7.324 ≡ 4 (mod 8)` e `5.493 × 2 = 10.986 ≡ 2 (mod 4)`, che **fallisce esplicitamente il controllo dei cicli**!
    - **Soluzione obbligata per B5**: implementare un **Logical-Batch-Preserving Packing (`40×2`)** mantenendo la geometria logica `20×4` a livello di `MemmapTokenLoader`/`DecayMixtureLoader`: ciascuno dei 2 passi fisici di accumulazione estrae **2 microbatch logici consecutivi da 20 sequenze** (`next_batch()` chiamato 2 volte) e li concatena lungo la dimensione batch in un tensore fisico `[40, 2048]` (e con `pr360` attivo, costruisce `sampled_candidates` preservando i due sub-batch da 20 o documentando l'equivalenza/scarto sul campionamento negativo — v. Opzione 1 §3.3). In questo modo:
      1. I cicli `8` e `4` e i contatori `source_microbatches` restano **identici al token** a `C0`.
-     2. Ogni optimizer step vede esattamente la stessa sequenza di esempi `L2`/`QA`/`Style` di `C0`, evitando qualsiasi deriva in Traccia D ([docs/PROTOCOL.md](file:///home/matt/Uni/MiniPLE/docs/PROTOCOL.md#L23), [docs/CODE_GUIDE.md](file:///home/matt/Uni/MiniPLE/docs/CODE_GUIDE.md#L33)).
+     2. Ogni optimizer step vede esattamente la stessa sequenza di esempi `L2`/`QA`/`Style` di `C0`, evitando qualsiasi deriva in Traccia D ([docs/PROTOCOL.md](PROTOCOL.md#L23), [docs/CODE_GUIDE.md](CODE_GUIDE.md#L33)).
 
-> **Nota tecnica su `scripts/check_starter.py`**: [check_starter.py](file:///home/matt/Uni/MiniPLE/scripts/check_starter.py#L17-L30) estrae `parse_args()` da `train.py` tramite AST in isolamento (non usare costanti di modulo dentro `parse_args()`) e verifica che `scripts/train.sh` senza override invochi `train.py` con i default `20×4`, `--sampled-softmax pr360` e `--full-softmax-at-decay` ([check_starter.py](file:///home/matt/Uni/MiniPLE/scripts/check_starter.py#L95-L103)). Ogni modifica a `train.py` e `scripts/train.sh` sui futuri branch `exp/*` dovrà mantenere intatti questi default quando non sovrascritti da variabili d'ambiente.
+> **Nota tecnica su `scripts/check_starter.py`**: [check_starter.py](../scripts/check_starter.py#L17-L30) estrae `parse_args()` da `train.py` tramite AST in isolamento (non usare costanti di modulo dentro `parse_args()`) e verifica che `scripts/train.sh` senza override invochi `train.py` con i default `20×4`, `--sampled-softmax pr360` e `--full-softmax-at-decay` ([check_starter.py](../scripts/check_starter.py#L95-L103)). Ogni modifica a `train.py` e `scripts/train.sh` sui futuri branch `exp/*` dovrà mantenere intatti questi default quando non sovrascritti da variabili d'ambiente.
 
 ---
 
@@ -83,7 +83,7 @@ Prima di progettare le tre opzioni, l'audit diretto del codice su `main` corregg
 ### Opzione 1 — `A2 (PLE → Backbone)` + `B5 (Logical-Batch-Preserving 40×2)` + `A2-Headroom`
 
 #### 1.1 Branch dedicato proposto
-- **Nome branch**: `exp/ple-rebalance-b5` (creato da `main` pulito e verificato, come definito in [CONTRIBUTING.md](file:///home/matt/Uni/MiniPLE/CONTRIBUTING.md#L25)).
+- **Nome branch**: `exp/ple-rebalance-b5` (creato da `main` pulito e verificato, come definito in [CONTRIBUTING.md](../CONTRIBUTING.md#L25)).
 - **Tag immutabili previsti per le run**: `run/PLE-A2W-s1337`, `run/PLE-A2H-s1337`, ed eventuale `run/PLE-A2D-s1337` o `run/PLE-A2W-s1338` / `run/PLE-A2W-1sqrt-s1337`.
 
 #### 1.2 Ipotesi tecnica e meccanismo sottostante
@@ -196,12 +196,12 @@ Combinando Experiment 1 (`C0`, `T1`) con il nuovo studio si ottiene un'ablation 
 ### Opzione 2A — `A3 (Soft-MTP / Hard-MTP)` + `B1 (Full-Softmax Liger dall'inizio)`
 
 #### 2A.1 Branch dedicato proposto
-- **Nome branch**: `exp/soft-mtp-fullce` (creato da `main` pulito e verificato, [CONTRIBUTING.md](file:///home/matt/Uni/MiniPLE/CONTRIBUTING.md#L26)).
+- **Nome branch**: `exp/soft-mtp-fullce` (creato da `main` pulito e verificato, [CONTRIBUTING.md](../CONTRIBUTING.md#L26)).
 - **Tag immutabili previsti per le run**: `run/MTP-B1-s1337` (controllo intermedio `B1-only`), `run/MTP-SOFT-s1337` (`B1 + Soft-MTP`), ed eventuale `run/MTP-HARD-s1337` (`B1 + Hard-MTP` ablation).
 
 #### 2A.2 Ipotesi tecnica e meccanismo sottostante
 - **Perché l'interleaving `A3 + B1` è tecnicamente sinergico e necessario**:
-  - Come avvertito esplicitamente in [docs/READING.md §3](file:///home/matt/Uni/MiniPLE/docs/READING.md#L49), l'integrazione di Soft-MTP con `sampled_softmax` (`pr360`) **non è stabilita dal paper** (richiederebbe supporto condiviso dei candidati tra target `t+1` e `t+2`, correzione del bias su distribuzioni congiunte e identità KL su sotto-vocabolario).
+  - Come avvertito esplicitamente in [docs/READING.md §3](READING.md#L49), l'integrazione di Soft-MTP con `sampled_softmax` (`pr360`) **non è stabilita dal paper** (richiederebbe supporto condiviso dei candidati tra target `t+1` e `t+2`, correzione del bias su distribuzioni congiunte e identità KL su sotto-vocabolario).
   - Inoltre, in `C0` i primi `12.817` step (`70%` del budget, `2.1B` token) usano `pr360` (`P=10.240 → 14.336`). Eliminare `pr360` (`B1`: `--sampled-softmax off`) e usare `LigerFusedLinearCrossEntropyLoss` su tutto il vocabolario fin dallo step 0:
     1. Rimuove il bias/varianza del campionamento negativo per il 70% del training;
     2. Fornisce i log-prob / gradienti esatti sull'intero vocabolario `V=32.768` richiesti da **Soft-MTP** (*straight-through gradient routing*, [arXiv:2610.38331v1](https://arxiv.org/abs/2610.38331v1)) senza distorsioni di campionamento.
@@ -216,16 +216,16 @@ Combinando Experiment 1 (`C0`, `T1`) con il nuovo studio si ottiene un'ablation 
    - **Architettura della singola testa MTP (`mtp_heads=1`) con `lm_head` condivisa (`token_embedding.weight`)**:
      - Design DeepSeek-V3 / Soft-MTP compatibile con MiniPLE: `2 × RMSNorm(d_model)` + `Linear(2 * d_model, d_model, bias=False)` (`821.120` param) + 1 blocco Transformer leggero `GQAAttention + ReLU2MLP` (`4.752.776` param) = **`+5.573.896` parametri**, totale **`152.069.912` parametri** (`+3.80%` vs `C0`, dentro il tetto `161.145.617`).
      - *(Alternativa ultra-leggera se serve più margine VRAM: proiezione + blocco MLP o `Linear(d_model, d_model) + RMSNorm` = `+410.240` param → `146.906.256` param, ma con minore capacità di condizionamento su `emb(y[t])`.)*
-   - **Nota per `muon.py`**: `MuonAdamW` ([muon.py](file:///home/matt/Uni/MiniPLE/muon.py#L64-L85)) assegnerà automaticamente tutte le nuove matrici `Linear` 2D della testa MTP a **Muon** (con scaling `0.2 * sqrt(max(shape))`) e le `RMSNorm` ad **AdamW** senza modificare `muon.py`, tranne verificare `mtp_proj` se ha forma `[d_model, 2*d_model]` (`max=1280`, compatibile con `qkv_proj` split `[p.shape[0]]`).
-   - **Allineamento causale, mascheramento di coda e separazione delle loss ([docs/CODE_GUIDE.md](file:///home/matt/Uni/MiniPLE/docs/CODE_GUIDE.md#L35))**:
+   - **Nota per `muon.py`**: `MuonAdamW` ([muon.py](../muon.py#L64-L85)) assegnerà automaticamente tutte le nuove matrici `Linear` 2D della testa MTP a **Muon** (con scaling `0.2 * sqrt(max(shape))`) e le `RMSNorm` ad **AdamW** senza modificare `muon.py`, tranne verificare `mtp_proj` se ha forma `[d_model, 2*d_model]` (`max=1280`, compatibile con `qkv_proj` split `[p.shape[0]]`).
+   - **Allineamento causale, mascheramento di coda e separazione delle loss ([docs/CODE_GUIDE.md](CODE_GUIDE.md#L35))**:
      - Per un chunk `[x_0, ..., x_{T-1}]` e target `[y_0, ..., y_{T-1}]` (`y_t = x_{t+1}`): la testa `k=1` predice `y[t+1]` usando la rappresentazione causale fino a `x[t]` combinata con l'embedding di `y[t]` (shifted di 1 posizione, **solo** durante il training e **mai** visibile al ramo `k=0` next-token!).
      - L'ultima posizione `t = T - 1` (o qualsiasi posizione senza target `t+1` valido, dato che `next_batch` legge `B*T + 1` token) deve essere **mascherata** nella loss MTP (`ignore_index=-100`, con attenzione che la riduzione divida per il numero effettivo di posizioni valide, non per `B*T`).
      - **Percorso di validazione pulito**: `model(x, y)` in modalità `eval()` (o con flag `return_aux=False`) deve calcolare ed esporre **esclusivamente** la ordinary next-token full-vocabulary CE sulla testa `k=0`, così che `scripts/evaluate_loss.py` e `scripts/evaluate.py` restino esenti da qualsiasi contaminazione ausiliaria.
-     - **Contabilizzazione token ([docs/PROTOCOL.md](file:///home/matt/Uni/MiniPLE/docs/PROTOCOL.md#L21))**: I token di input consumati restano esattamente `2.999.910.400` (`18.310 × 163.840`). I target ausiliari supervisionati (`18.310 × grad_accum × B × (T-1)`) e la `loss_mtp` devono essere loggati in campi separati di `metrics.jsonl` (`loss_ntp`, `loss_mtp`, `aux_targets`).
+     - **Contabilizzazione token ([docs/PROTOCOL.md](PROTOCOL.md#L21))**: I token di input consumati restano esattamente `2.999.910.400` (`18.310 × 163.840`). I target ausiliari supervisionati (`18.310 × grad_accum × B × (T-1)`) e la `loss_mtp` devono essere loggati in campi separati di `metrics.jsonl` (`loss_ntp`, `loss_mtp`, `aux_targets`).
 2. **`train.py`, `scripts/train.sh`, `scripts/modal_miniple.py`**:
    - Esporre `--mtp-heads`, `--mtp-mode`, `--mtp-weight` in `train.py` (default `0`, `"off"`, `0.0`) e variabile d'ambiente `SAMPLED_SOFTMAX` in `scripts/train.sh` (default `pr360` per preservare `check_starter.py`; impostabile a `off` da `modal_miniple.py`).
    - Impostare `sampled_builder = None` quando `--sampled-softmax off` (già supportato nativamente in `train.py:612` e `train.py:724-736`!).
-3. **Suite di unit test obbligatoria (PRIMA di qualsiasi run GPU, [docs/READING.md §3](file:///home/matt/Uni/MiniPLE/docs/READING.md#L42-L49))**:
+3. **Suite di unit test obbligatoria (PRIMA di qualsiasi run GPU, [docs/READING.md §3](READING.md#L42-L49))**:
    - **Test 1 (No-leakage / Causalità)**: alterare i token futuri `x[:, t+1:]` e verificare che i logits next-token `k=0` fino alla posizione `t` restino **identici bit-a-bit** (a meno della tolleranza floating-point zero su SDPA/CPU).
    - **Test 2 (Allineamento & Tail Masking)**: verificare che la posizione `T-1` non contribuisca al gradiente della testa MTP (`ignore_index=-100`) e che la riduzione con lunghezze valide diverse mantenga esattamente il peso relativo `mtp_weight`.
    - **Test 3 (Identità di gradiente Soft-MTP vs KL esplicito)**: su modello tiny (`vocab=64, B=2, T=8`), confrontare il gradiente prodotto dallo *straight-through routing* Soft-MTP (usando la stessa formula scalata di [JaydenTeoh/Soft-MTP](https://github.com/JaydenTeoh/Soft-MTP)) contro un calcolo analitico esplicito della KL / target soft (`torch.allclose` con tolleranza giustificata).
@@ -269,7 +269,7 @@ Combinando Experiment 1 (`C0`, `T1`) con il nuovo studio si ottiene un'ablation 
 ### Opzione 2B — `A2 (PLE → Backbone)` + `B1 (Full-Softmax Liger dall'inizio)` — Disegno Fattoriale `2×2`
 
 #### 2B.1 Branch dedicato proposto
-- **Nome branch**: `exp/ple-rebalance-fullce` (creato da `main` pulito e verificato, [CONTRIBUTING.md](file:///home/matt/Uni/MiniPLE/CONTRIBUTING.md#L27)).
+- **Nome branch**: `exp/ple-rebalance-fullce` (creato da `main` pulito e verificato, [CONTRIBUTING.md](../CONTRIBUTING.md#L27)).
 - **Tag immutabili previsti per le run**: `run/F2X2-B1-s1337`, `run/F2X2-A2-s1337`, `run/F2X2-A2B1-s1337` (con `CD-C0-s1337` già completata come cella `(0,0)`).
 
 #### 2B.2 Ipotesi tecnica e meccanismo sottostante
@@ -343,4 +343,4 @@ Combinando Experiment 1 (`C0`, `T1`) con il nuovo studio si ottiene un'ablation 
 ### Raccomandazione operativa per la scelta del primo branch `exp/*`
 1. Se la priorità è **massima pulizia scientifica, minimo rischio di bug e 100% trasferibilità su RTX 3090** entro il budget disponibile, partire da **Opzione 2B (`exp/ple-rebalance-fullce`)** (oppure eseguire prima `F2X2-A2` e `F2X2-A2B1`, valutando `F2X2-B1` vs `A2-Headroom` al terzo slot).
 2. Se la priorità è **dimostrare specificamente che il guadagno deriva dal dimezzamento di `ple_embedding` (`64 → 32`) e non dai `+3.61M` parametri extra**, insieme allo sfruttamento della VRAM da 40 GB della A100, partire da **Opzione 1 (`exp/ple-rebalance-b5`)** validando `40×2` sullo smoke test da 50 step prima di `Run 1`.
-3. Se la priorità è **un contributo algoritmico sull'obiettivo di training** (*Soft-MTP*, [docs/READING.md §3](file:///home/matt/Uni/MiniPLE/docs/READING.md#L36-L51)), attivare **Opzione 2A (`exp/soft-mtp-fullce`)** solo dopo aver superato tutti e 4 gli unit test CPU su causalità, tail-masking e identità del gradiente KL.
+3. Se la priorità è **un contributo algoritmico sull'obiettivo di training** (*Soft-MTP*, [docs/READING.md §3](READING.md#L36-L51)), attivare **Opzione 2A (`exp/soft-mtp-fullce`)** solo dopo aver superato tutti e 4 gli unit test CPU su causalità, tail-masking e identità del gradiente KL.

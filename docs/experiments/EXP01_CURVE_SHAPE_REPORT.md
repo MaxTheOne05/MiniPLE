@@ -2,7 +2,8 @@
 
 **Data chiusura:** 2026-11-24  
 **Traccia:** Track A — Quality at equal tokens (`2,999,910,400` token)  
-**Stato:** Chiuso (*preliminary*, singolo seed `1337` su `NVIDIA A100-SXM4-40GB`)  
+**Stato:** Chiuso (*preliminary*, singolo seed `1337` su `NVIDIA A100-SXM4-40GB`; **H1 e H2 entrambe inconcludenti** rispetto a `δ = 0.005`)  
+**Proposta Pre-Registrata:** [`experiments/PROPOSAL_EXP1.md`](../../experiments/PROPOSAL_EXP1.md) (tag Git `proposal-v1`, identico a `proposal-v1:templates/PROPOSAL.md`)  
 **Registro & Evidenze:** [`experiments/LEDGER.md`](../../experiments/LEDGER.md), [`experiments/runs/`](../../experiments/runs/), [`experiments/MODAL_WORKFLOW.md`](../../experiments/MODAL_WORKFLOW.md)
 
 ---
@@ -40,8 +41,10 @@
   - `CD-C1-s1337`: `--decay-shape linear --decay-floor 0.0` (misura del rumore GPU `ε`)
   - `CD-T1-s1337`: `--decay-shape 1-sqrt --decay-floor 0.0` (ipotesi H1: forma del cooldown)
   - `CD-T2-s1337`: `--decay-shape linear --decay-floor 0.1` (ablation H2: importanza del floor a `0.0`)
-- **Regola decisionale pre-registrata:** metrica primaria fissata su `scripts/evaluate_loss.py --batch-size 20` (`validation_bs20.json`) e soglia di significatività:
+- **Regola decisionale pre-registrata (tag `proposal-v1`, [`experiments/PROPOSAL_EXP1.md`](../../experiments/PROPOSAL_EXP1.md)):** metrica primaria fissata su `scripts/evaluate_loss.py --batch-size 20` (`validation_bs20.json`) e soglia di significatività:
   $$\delta = \max(0.005,\; 3\varepsilon), \qquad \varepsilon = |\text{CE}(C_0) - \text{CE}(C_1)|$$
+  - **H1 (`T1`, forma `1-sqrt`):** confermata solo con `CE(T1) ≤ min(C0, C1) − δ = 3.004246`; misurato `3.007846` → **inconcludente**.
+  - **H2 (`T2`, floor `0.1`):** confermata solo con `CE(T2) ≥ max(C0, C1) + δ = 3.014336`; misurato `3.013402` → **inconcludente**.
 
 ---
 
@@ -90,7 +93,7 @@ Tutti i 4 bracci completati sono stati valutati con `zero_shot = true`, `limit =
 | **ARC-Challenge** (`1,172`) | **`acc_norm ± stderr`** | `26.88% ± 1.30%` (`0.268771 ± 0.012955`) | `25.43% ± 1.27%` (`0.254266 ± 0.012725`) | `25.51% ± 1.27%` (`0.255119 ± 0.012739`) | `25.51% ± 1.27%` (`0.255119 ± 0.012739`) | `25.51% ± 1.27%` (`0.255119 ± 0.012739`) | `[DATO MANCANTE]` |
 
 ### 2.3 `[DATO MANCANTE]` & Limiti di Osservazione
-1. **`CD-T3-s1337` (`1-sqrt -> 0.1`):** `[DATO MANCANTE]` — run non eseguita; l'estensione condizionale è stata scartata dopo aver osservato che `T1` (`1-sqrt -> 0.0`) ottiene un guadagno inferiore alla soglia `δ = 0.005` (`-0.001401` nats) e `T2` (`linear -> 0.1`) degrada nettamente la CE (`+0.004155` nats).
+1. **`CD-T3-s1337` (`1-sqrt -> 0.1`):** `[DATO MANCANTE]` — run non eseguita; l'estensione condizionale è stata scartata dopo aver osservato che entrambi gli effetti rispetto a `C0` restano sotto la soglia `δ = 0.005` (`T1`: `-0.001401` nats; `T2`: `+0.004155` nats).
 2. **`PREP-data-a1`:** causa esatta del fallimento del primo container CPU-only (app `ap-grAsdvg9m8DTkQUq24He62`, `≈7.0 CPU-h`, `≈$0.55`) `[DATO MANCANTE]` nei file del repository (non salvata localmente; recuperabile solo dai log dell'app Modal).
 3. **`SMOKE-gpu-1`:** file di log grezzo `[DATO MANCANTE]` (non salvato per l'app `ap-xAVh9EpCLVs13rEBnJlPpU`, `0.022 GPU-h`, `$0.0480`); preflight ripetuto con salvataggio completo in [`experiments/runs/SMOKE-gpu-2/smoke_check.log`](../../experiments/runs/SMOKE-gpu-2/smoke_check.log).
 4. **Repliche multi-seed (`seed 1338`, `seed 1339`):** `[DATO MANCANTE]` — non eseguite sia per l'assenza di un effetto > `δ` su `T1`, sia per preservare il budget GPU residuo per le linee di ricerca di Experiment 2; il risultato è pertanto qualificato come *preliminary* ai sensi di [`docs/PROTOCOL.md`](../PROTOCOL.md).
@@ -99,16 +102,17 @@ Tutti i 4 bracci completati sono stati valutati con `zero_shot = true`, `limit =
 
 ## 3. Takeaway Tecnici
 
-1. **Rumore di riproducibilità BF16 su GPU (`ε`) e determinismo su Modal:**
-   - Il confronto diretto tra il controllo continuo `CD-C0-s1337` (`3.0092464610934258`) e il re-branch lineare da `stage1_end.pt` `CD-C1-s1337` (`3.0093361139297485`) fissa **`ε = 0.0000896528` nats** (`~9.0×10⁻⁵` nats), `55.8×` più piccolo di `δ = 0.005` nats (`3ε = 0.000269` nats).
-   - Anche la discrepanza fra `--batch-size 20` e `--batch-size 4` (`validation_bs20.json` vs `validation_bs4.json`) resta compresa tra `2.4×10⁻⁷` (`C1`) e `2.39×10⁻⁵` nats (`T2`), validando l'elevato determinismo esecutivo della pipeline Modal A100.
-2. **Dinamica di `1-sqrt` (`T1`) — guadagno iniziale reale ma resa marginale in coda:**
+1. **Rumore di non-determinismo BF16 sullo stesso tronco (`ε`) — NON variabilità tra seed:**
+   - Il confronto diretto tra il controllo continuo `CD-C0-s1337` (`3.0092464610934258`) e il re-branch lineare da `stage1_end.pt` `CD-C1-s1337` (`3.0093361139297485`) fissa **`ε = 0.0000896528` nats** (`~0.0000897` nats), `55.8×` più piccolo di `δ = 0.005` nats (`3ε = 0.000269` nats).
+   - **Precisazione metodologica:** `ε` misura **esclusivamente il non-determinismo GPU BF16 sugli stessi pesi di tronco (`stage1_end.pt`)**, **NON** la variabilità tra seed indipendenti da zero (tuttora non misurata in Experiment 1, che usa un solo seed `1337`).
+   - Anche la discrepanza fra `--batch-size 20` e `--batch-size 4` (`validation_bs20.json` vs `validation_bs4.json`) resta compresa tra `2.4×10⁻⁷` (`C1`) e `2.39×10⁻⁵` nats (`T2`), confermando la coerenza di valutazione su Modal A100.
+2. **Dinamica di `1-sqrt` (`T1`) — effetto descrittivo nella direzione attesa, inconcludente rispetto a `δ`:**
    - Nei primi `1,000` step di cooldown (`12,750 → 13,750`), `T1` accelera la discesa della CE del **`55.0%`** rispetto al lineare (`-0.083744` nats contro `-0.054030` di `C0` e `-0.053856` di `C1`).
    - Nella coda (`17,250 → 18,310`), però, avendo già abbattuto l'LR molto prima, `T1` rallenta a **`-0.011368` nats** (quasi la metà di `C0`, `-0.022021`, e `C1`, `-0.022028`; negli ultimi `560` step `17,750 → 18,310` scende di soli `-0.004623` nats contro `-0.009738` di `C0`).
-   - La CE finale (`3.0078456923365593`) batte `C0` di **`-0.001401` nats** (`~15.62×` `ε`, segnale numerico reale al di sopra del rumore BF16) e supera anche il riferimento storico 3B (`-0.000316` nats), ma rimane al di sotto della soglia decisionale pre-registrata `δ = 0.005` nats: esito **inconcludente rispetto a `δ`** per Track A.
-3. **Decadere l'LR a `0.0` è cruciale (`T2`):**
-   - Mantenere un floor `0.1 × peak_LR` (`T2`, `linear -> 0.1`) non offre vantaggi all'avvio (`Δ_early = -0.051966` vs `-0.054030` di `C0`), accumula un ritardo di `+0.009466` nats allo step `17,250` (`3.040734` vs `3.031268`), e pur recuperando parzialmente nella coda (`-0.027332` nats su `17,250 → 18,310`) chiude a `3.0134017392992973`: **`+0.004155` nats** (`46.35×` `ε`) peggio di `C0` (e `+0.005241` nats peggio dello storico 3B).
-   - Questo conferma l'ipotesi H2: gli ultimi `~560` step sotto `0.10× peak_LR` sono indispensabili per la convergenza finale, motivando la chiusura di Experiment 1 senza spendere budget su `T3`. Sui 4 benchmark zero-shot tutte le differenze tra `C0`, `C1`, `T1` e `T2` restano entro `1` errore standard.
+   - La CE finale (`3.0078456923365593`) mostra un effetto descrittivo di **`-0.001401` nats** rispetto a `C0` (nella direzione attesa da Hägele et al. 2024 e al di sopra del rumore numerico sullo stesso tronco `ε = 0.0000897`), ma resta al di sotto della soglia decisionale pre-registrata `δ = 0.005` nats (`3.007846 > 3.004246`). Sotto la regola pre-registrata, **H1 è inconcludente** e il risultato è **preliminare** (singolo seed `1337`, senza misura della variabilità cross-seed).
+3. **Effetto descrittivo del floor a `0.1` (`T2`) — inconcludente rispetto a `δ`:**
+   - Mantenere un floor `0.1 × peak_LR` (`T2`, `linear -> 0.1`) non offre vantaggi all'avvio (`Δ_early = -0.051966` vs `-0.054030` di `C0`), accumula un ritardo di `+0.009466` nats allo step `17,250` (`3.040734` vs `3.031268`), e pur recuperando parzialmente nella coda (`-0.027332` nats su `17,250 → 18,310`) chiude a `3.0134017392992973`: **`+0.004155` nats** (`+0.0042` arrotondato) rispetto a `C0` (`+0.004066` rispetto a `C1`).
+   - Sotto la regola pre-registrata (`CE(T2) ≥ max(C0, C1) + δ = 3.014336`), **anche H2 è inconcludente** (`3.013402 < 3.014336`): l'incremento di `+0.0042` nats è un **effetto descrittivo nella direzione attesa** da Bergsma et al. 2025 su un **singolo seed** (risultato preliminare sotto `δ`), che ha comunque motivato la chiusura di Experiment 1 senza spendere budget su `T3`. Sui 4 benchmark zero-shot tutte le differenze tra `C0`, `C1`, `T1` e `T2` restano entro `1` errore standard.
 4. **Headroom VRAM su `A100-SXM4-40GB` & riuso a costo `$0` per Experiment 2:**
    - Il picco VRAM registrato nei `train.log` è **`19.25 GiB`** su `CD-C0-s1337` e **`19.24 GiB`** su `CD-C1/T1/T2-s1337` su `40.00 GiB` disponibili (`40,960 MiB`), lasciando **`~20.75 GiB`** di margine libero per esperimenti successivi su A100 (es. aumento del micro-batch fisico o attivazione della full-softmax Liger dallo step `0`).
    - Il corpus congelato `data/ultrafineweb_3b` (`metadata.json` SHA256 `72b2c7cd...`, `data_fingerprint` `2d5d8beb...`) e la run di controllo `CD-C0-s1337` (`CE = 3.0092464610934258`) restano interamente riutilizzabili a **`$0`** come riferimento comune per le proposte di Experiment 2 in [`docs/ROADMAP_NEXT_STEPS.md`](../ROADMAP_NEXT_STEPS.md).
