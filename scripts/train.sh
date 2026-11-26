@@ -17,6 +17,9 @@ weight_decay="${WEIGHT_DECAY:-0.1}"
 decay_shape="${DECAY_SHAPE:-linear}"
 decay_floor="${DECAY_FLOOR:-0.0}"
 seed="${SEED:-1337}"
+# Architecture overrides; defaults reproduce C0 (146,496,016 params) with an identical CLI.
+ple_dim="${PLE_DIM:-64}"
+d_ff="${D_FF:-3072}"
 export OMP_NUM_THREADS="${OMP_NUM_THREADS:-4}"
 export TORCHINDUCTOR_COMPILE_THREADS="${TORCHINDUCTOR_COMPILE_THREADS:-4}"
 export PYTHONUNBUFFERED=1
@@ -66,6 +69,13 @@ while [[ -n "$(nvidia-smi -i "$gpu_id" --query-compute-apps=pid --format=csv,noh
   sleep 60
 done
 printf '%s\n' training >"$out_dir/status"
+extra_args=()
+if [[ "$ple_dim" != "64" ]]; then
+  extra_args+=(--ple-dim "$ple_dim")
+fi
+if [[ "$d_ff" != "3072" ]]; then
+  extra_args+=(--d-ff "$d_ff")
+fi
 "$python_bin" -u train.py --data-dir "$data_dir" --out-dir "$out_dir" \
   --stage1-tokens "$stage1_tokens" --decay-tokens "$decay_tokens" \
   --mix-start-tokens "$mix_start_tokens" \
@@ -76,5 +86,5 @@ printf '%s\n' training >"$out_dir/status"
   --sampled-softmax pr360 --full-softmax-at-decay \
   --compile --compile-mode max-autotune-no-cudagraphs \
   --log-interval 10 --eval-interval 250 --eval-sequences 128 --save-interval 1000 --seed "$seed" \
-  "$@" 2>&1 | tee -a "$out_dir/train.log"
+  ${extra_args[@]+"${extra_args[@]}"} "$@" 2>&1 | tee -a "$out_dir/train.log"
 printf '%s\n' complete >"$out_dir/status"

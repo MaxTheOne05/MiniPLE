@@ -211,8 +211,33 @@ def prepare_data_cpu(git_ref: str = "v1.0.2") -> None:
         vol.commit()
 
 
+@app.function(image=prep_image, volumes={str(WORKSPACE): vol}, cpu=2.0, memory=4096, timeout=600)
+def analyze_token_freq_cpu(git_ref: str = "exp/ple-rebalance") -> None:
+    """CPU-only P2 token frequency analysis on the existing Modal volume (read-only on DATA_DIR)."""
+    vol.reload()
+    if not (DATA_DIR / "metadata.json").exists():
+        raise RuntimeError(f"Manca {DATA_DIR / 'metadata.json'}. Eseguire prima prepare_data_cpu!")
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    art_dir = WORKSPACE / "artifacts" / "token_freq" / stamp
+    art_dir.mkdir(parents=True, exist_ok=True)
+    try:
+        commit_sha = _checkout_repo(git_ref)
+        (art_dir / "git_ref.txt").write_text(f"{git_ref} -> {commit_sha}\n")
+        _run_shell(
+            f"python -u scripts/analyze_token_freq.py --data-dir {DATA_DIR} "
+            f"--out {art_dir}/token_freq_3b.json 2>&1 | tee {art_dir}/token_freq_3b.log"
+        )
+        print(f"TOKEN FREQ ANALYSIS COMPLETE ({commit_sha}); output: {art_dir}/token_freq_3b.json")
+    finally:
+        vol.commit()
+
+
 @app.function(image=gpu_image, volumes={str(WORKSPACE): vol}, gpu=GPU_TYPE, timeout=1800)
-def smoke_check_gpu(git_ref: str = "main") -> None:
+def smoke_check_gpu(
+    git_ref: str = "main",
+    ple_dim: int = 64,
+    d_ff: int = 3072,
+) -> None:
     """Fast GPU preflight (~1-2 min): verifies GPU, kernels, unit tests, and cooldown branch equivalence.
 
     Full output is saved to /workspace/artifacts/smoke_check/<UTC timestamp>/smoke_check.log.
@@ -229,7 +254,7 @@ def smoke_check_gpu(git_ref: str = "main") -> None:
             " && python -u scripts/check_starter.py"
             " && python -u scripts/verify_artifacts.py --checkpoints none"
             " && python -m unittest discover -s tests -v"
-            " && python -u scripts/check_cooldown_branch.py --gpu"
+            f" && python -u scripts/check_cooldown_branch.py --gpu --ple-dim {ple_dim} --d-ff {d_ff}"
             f" ) 2>&1 | tee {art_dir}/smoke_check.log"
         )
         print(f"SMOKE CHECK PASS on {GPU_TYPE} ({commit_sha}); log: {art_dir}/smoke_check.log")
@@ -248,6 +273,8 @@ def _execute_training(
     muon_lr: str = "8e-4",
     weight_decay: str = "0.1",
     resume_sha256: str = "",
+    ple_dim: str = "64",
+    d_ff: str = "3072",
 ) -> None:
     vol.reload()
     if not (DATA_DIR / "metadata.json").exists():
@@ -306,6 +333,8 @@ def _execute_training(
             "DECAY_SHAPE": decay_shape,
             "DECAY_FLOOR": decay_floor,
             "SEED": seed,
+            "PLE_DIM": str(ple_dim),
+            "D_FF": str(d_ff),
         }
         (art_dir / "launch_env.json").write_text(
             json.dumps({"run_id": run_id, "git_ref": git_ref, "commit_sha": commit_sha,
@@ -438,6 +467,8 @@ def run_training_gpu(
     muon_lr: str = "8e-4",
     weight_decay: str = "0.1",
     resume_sha256: str = "",
+    ple_dim: str = "64",
+    d_ff: str = "3072",
 ) -> None:
     _execute_training(
         run_id=run_id,
@@ -450,6 +481,8 @@ def run_training_gpu(
         muon_lr=muon_lr,
         weight_decay=weight_decay,
         resume_sha256=resume_sha256,
+        ple_dim=ple_dim,
+        d_ff=d_ff,
     )
 
 
@@ -482,6 +515,8 @@ def run_and_harvest_gpu(
     trunk_run_id: str = "CD-C0-s1337",
     eval_batch_size: int = 20,
     resume_sha256: str = "",
+    ple_dim: str = "64",
+    d_ff: str = "3072",
 ) -> None:
     """Runs training and immediately runs full post-run extraction in the same container."""
     _execute_training(
@@ -495,6 +530,8 @@ def run_and_harvest_gpu(
         muon_lr=muon_lr,
         weight_decay=weight_decay,
         resume_sha256=resume_sha256,
+        ple_dim=ple_dim,
+        d_ff=d_ff,
     )
     _execute_harvest(
         run_id=run_id,
