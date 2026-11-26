@@ -1,0 +1,63 @@
+{
+  "vocab_size": 32768,
+  "total_tokens": 3003000004,
+  "per_file_tokens": {
+    "stage1_l2.bin": 1500000001,
+    "decay_l2.bin": 901000001,
+    "decay_l3_qa.bin": 301000001,
+    "decay_l3_style.bin": 301000001
+  },
+  "gini": 0.8302347114217516,
+  "rarity_below_n": {
+    "1": {
+      "threshold": 1,
+      "vocab_rows_below": 69,
+      "vocab_fraction_below": 0.002105712890625
+    },
+    "5": {
+      "threshold": 5,
+      "vocab_rows_below": 79,
+      "vocab_fraction_below": 0.002410888671875
+    },
+    "10": {
+      "threshold": 10,
+      "vocab_rows_below": 88,
+      "vocab_fraction_below": 0.002685546875
+    },
+    "50": {
+      "threshold": 50,
+      "vocab_rows_below": 145,
+      "vocab_fraction_below": 0.004425048828125
+    },
+    "100": {
+      "threshold": 100,
+      "vocab_rows_below": 189,
+      "vocab_fraction_below": 0.005767822265625
+    },
+    "500": {
+      "threshold": 500,
+      "vocab_rows_below": 402,
+      "vocab_fraction_below": 0.01226806640625
+    },
+    "1000": {
+      "threshold": 1000,
+      "vocab_rows_below": 636,
+      "vocab_fraction_below": 0.0194091796875
+    }
+  },
+  "tail_mass": {
+    "bottom_10pct_vocab_token_share": 0.0025216949683360707,
+    "bottom_25pct_vocab_token_share": 0.012707778204851444,
+    "bottom_50pct_vocab_token_share": 0.04535001425860804,
+    "top_100_vocab_token_share": 0.40262999679969363,
+    "top_1000_vocab_token_share": 0.6301163344920195
+  },
+  "quantiles": {
+    "min": 0,
+    "p10": 4164.700000000001,
+    "median": 16435.5,
+    "p90": 113718.9,
+    "p99": 883661.8199999982,
+    "max": 115369986
+  }
+}

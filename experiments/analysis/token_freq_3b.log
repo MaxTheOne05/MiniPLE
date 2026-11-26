@@ -1,0 +1,21 @@
+vocab_size=32,768 total_tokens=3,003,000,004 gini=0.830235
+files:
+  stage1_l2.bin: 1,500,000,001 tokens
+  decay_l2.bin: 901,000,001 tokens
+  decay_l3_qa.bin: 301,000,001 tokens
+  decay_l3_style.bin: 301,000,001 tokens
+rarity (vocab rows with count < N):
+  <    1:     69 (  0.21%)
+  <    5:     79 (  0.24%)
+  <   10:     88 (  0.27%)
+  <   50:    145 (  0.44%)
+  <  100:    189 (  0.58%)
+  <  500:    402 (  1.23%)
+  < 1000:    636 (  1.94%)
+tail_mass:
+  bottom 10% vocab token share: 0.2522%
+  bottom 25% vocab token share: 1.2708%
+  bottom 50% vocab token share: 4.5350%
+  top 100 vocab token share:    40.26%
+  top 1000 vocab token share:   63.01%
+quantiles: min=0 p10=4164.7 median=16435.5 p90=113718.9 p99=883661.8 max=115,369,986
