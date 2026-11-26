@@ -109,7 +109,14 @@ def main() -> int:
     p.add_argument("--gpu", action="store_true", help="CUDA/bf16/flash/liger instead of CPU/fp32")
     p.add_argument("--tol", type=float, default=None,
                    help="max allowed |CE_A - CE_B| (default 0 on CPU, 1e-2 on GPU)")
+    p.add_argument("--ple-dim", type=int, default=64, help="PLE embedding dimension (default 64)")
+    p.add_argument("--d-ff", type=int, default=3072, help="FFN hidden dimension (default 3072)")
     args = p.parse_args()
+    arch_args: list[str] = []
+    if args.ple_dim != 64:
+        arch_args.extend(["--ple-dim", str(args.ple_dim)])
+    if args.d_ff != 3072:
+        arch_args.extend(["--d-ff", str(args.d_ff)])
     backend = (["--device", "cuda", "--dtype", "bf16", "--attn", "flash", "--loss-backend", "liger"]
                if args.gpu else
                ["--device", "cpu", "--dtype", "fp32", "--attn", "sdpa", "--loss-backend", "auto"])
@@ -134,7 +141,7 @@ def main() -> int:
             failures.append(label)
 
     a, b, c, d, e = (work / n for n in ("A_control", "B_linear", "C_1sqrt", "D_midcool", "E_lr"))
-    ra = train(args.control_train.resolve(), data, a, backend)
+    ra = train(args.control_train.resolve(), data, a, backend, *arch_args)
     check(ra.returncode == 0, f"A control run ({args.control_train})", f"exit {ra.returncode}")
     if ra.returncode:
         print((ra.stdout + ra.stderr)[-3000:])
@@ -144,7 +151,7 @@ def main() -> int:
     check(ckpt_step == STAGE1_STEPS - 1, "stage1_end.pt saved at the last stable update",
           f"step index {ckpt_step}")
 
-    rb = train(new_train, data, b, backend, "--resume", str(branch),
+    rb = train(new_train, data, b, backend, *arch_args, "--resume", str(branch),
                "--decay-shape", "linear", "--decay-floor", "0.0")
     check(rb.returncode == 0, "B linear re-branch accepted", f"exit {rb.returncode}")
     if rb.returncode == 0:
@@ -156,7 +163,7 @@ def main() -> int:
         lr_b = {r["step"]: r["lr"] for r in records(b, "train")}
         check(all(lr_a[s] == lr_b[s] for s in lr_b), "B logged LRs equal A in the cooldown")
 
-    rc = train(new_train, data, c, backend, "--resume", str(branch), "--decay-shape", "1-sqrt")
+    rc = train(new_train, data, c, backend, *arch_args, "--resume", str(branch), "--decay-shape", "1-sqrt")
     check(rc.returncode == 0, "C 1-sqrt branch accepted by all resume checks", f"exit {rc.returncode}")
     if rc.returncode == 0:
         check("cooldown branch:" in rc.stdout, "C branch is announced in the log")
@@ -173,11 +180,11 @@ def main() -> int:
         check(abs(final_val(c) - final_val(a)) > 0, "C result differs from A",
               f"CE_A={final_val(a):.6f}, CE_C={final_val(c):.6f}")
 
-    rd = train(new_train, data, d, backend, "--resume", str(a / "latest.pt"), "--decay-shape", "1-sqrt")
+    rd = train(new_train, data, d, backend, *arch_args, "--resume", str(a / "latest.pt"), "--decay-shape", "1-sqrt")
     check(rd.returncode != 0 and "cooldown mismatch" in rd.stdout + rd.stderr,
           "D changing the cooldown mid-cooldown is rejected")
 
-    re_ = train(new_train, data, e, backend, "--resume", str(branch), "--lr", "1.2e-3")
+    re_ = train(new_train, data, e, backend, *arch_args, "--resume", str(branch), "--lr", "1.2e-3")
     # The optimizer state check (initial_lr) fires before the schedule peak-LR check.
     log_e = re_.stdout + re_.stderr
     check(re_.returncode != 0 and ("peak-LR mismatch" in log_e

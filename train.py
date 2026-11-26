@@ -16,7 +16,13 @@ import numpy as np
 import torch
 import torch.nn as nn
 
-from model import MiniPLE, MiniPLEConfig
+from model import (
+    MiniPLE,
+    MiniPLEConfig,
+    TRACK_A_MAX_PARAMETERS,
+    TRACK_A_MIN_PARAMETERS,
+    check_track_a_parameter_band,
+)
 from muon import MuonAdamW
 from sampled_softmax import CandidateBuilder, pr360_candidate_count, schedule_transitions
 from data_progress import read_progress, wait_for_tokens
@@ -159,6 +165,8 @@ def parse_args():
     p.add_argument("--micro-batch", type=int, default=20)
     p.add_argument("--grad-accum", type=int, default=4)
     p.add_argument("--seq-len", type=int, default=2048)
+    p.add_argument("--d-ff", type=int, default=3072)
+    p.add_argument("--ple-dim", type=int, default=64)
 
     # Muon hidden matrices and auxiliary AdamW use independent peak rates.
     p.add_argument("--lr", type=float, default=6e-4)
@@ -526,7 +534,7 @@ def main():
         print(f"Prepared data and frozen validation/tokenizer verified: {args.data_dir}")
         return
     for name in ("micro_batch", "grad_accum", "seq_len", "eval_sequences",
-                 "log_interval", "ce_chunk_size"):
+                 "log_interval", "ce_chunk_size", "d_ff", "ple_dim"):
         if getattr(args, name) <= 0:
             raise ValueError(f"--{name.replace('_', '-')} must be positive")
     args.out_dir.mkdir(parents=True, exist_ok=True)
@@ -563,17 +571,30 @@ def main():
         cfg = MiniPLEConfig.from_checkpoint(ckpt["model_config"])
         if cfg.vocab_size != vocab_size or cfg.max_seq_len != args.seq_len:
             raise ValueError("Resume vocabulary/context mismatch; keep data and --seq-len unchanged")
+        for attr, flag in (("d_ff", "--d-ff"), ("ple_dim", "--ple-dim")):
+            if getattr(cfg, attr) != getattr(args, attr):
+                raise ValueError(
+                    f"Resume architecture mismatch for {flag}: "
+                    f"checkpoint={getattr(cfg, attr)!r}, current={getattr(args, attr)!r}"
+                )
     else:
-        cfg = MiniPLEConfig(vocab_size=vocab_size, max_seq_len=args.seq_len)
+        cfg = MiniPLEConfig(
+            vocab_size=vocab_size,
+            max_seq_len=args.seq_len,
+            d_ff=args.d_ff,
+            ple_dim=args.ple_dim,
+        )
     cfg.attn_backend = args.attn
     cfg.loss_backend = args.loss_backend
     cfg.gradient_checkpointing = args.grad_checkpointing
     cfg.ce_chunk_size = args.ce_chunk_size
     raw_model = MiniPLE(cfg).to(device)
+    n_params = raw_model.num_parameters()
+    check_track_a_parameter_band(n_params)
     print(f"device: {device}; autocast dtype: {dtype}")
     print(
-        f"trainable parameters: {raw_model.num_parameters():,} "
-        f"({raw_model.num_parameters()/1e6:.3f}M)"
+        f"trainable parameters: {n_params:,} ({n_params/1e6:.3f}M) | "
+        f"Track A +-10% band ({TRACK_A_MIN_PARAMETERS:,}-{TRACK_A_MAX_PARAMETERS:,}): IN BAND"
     )
     print(f"position encoding: local=RoPE; global={'NoPE' if cfg.global_nope else 'RoPE'}")
     print(f"attention layout: {cfg.attention_pattern}")
