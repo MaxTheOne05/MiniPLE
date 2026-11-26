@@ -10,6 +10,7 @@
 - **Repository & Artifact Policy:** [CONTRIBUTING.md](../CONTRIBUTING.md) (`main` stability rules, `exp/*` branches, `run/<Run ID>` tags, and off-Git heavy file storage).
 - **Modal Execution Workflow:** [MODAL_WORKFLOW.md](MODAL_WORKFLOW.md) (volume `miniple-workspace`, `$0` corpus migration, `scripts/modal_miniple.py` commands).
 - **Experiment Ledger:** [LEDGER.md](LEDGER.md) (complete run log, GPU-hours, metered/billed costs, data/checkpoint hashes, and decisions).
+- **P2 Raw Token Frequency Data (3B corpus):** [analysis/token_freq_3b.json](analysis/token_freq_3b.json) & [analysis/token_freq_3b.log](analysis/token_freq_3b.log) (CPU-only count across `3,003,000,004` tokens: `<100` = `0.58%`, `p10 = 4,165`, `median = 16,436`, `Gini = 0.830`, `bottom 50%` = `4.54%`).
 - **Historical Archive:** [archive/](archive/) (restored decision history from commit `ec30834`: `AUDIT.md`, `AUDIT_RESPONSE.md`, `STATUS.md`, `README.md`, `infra/`, `runs/CD-C0-s1337/ANALYSIS.md`).
 
 ## Layout
@@ -21,6 +22,7 @@ experiments/
   PROPOSAL_EXP1.md        # byte-identical copy of proposal-v1:templates/PROPOSAL.md
   PROPOSAL_EXP2.md        # draft proposal for Experiment 2 (pre-proposal-v2)
   MODAL_WORKFLOW.md       # Modal Cloud execution & volume migration workflow
+  analysis/               # raw pre-launch & post-hoc analysis artifacts (e.g. P2 token_freq_3b)
   archive/                # historical decision docs restored from ec30834
   runs/<Run ID>/          # harvested evidence per run (logs, json, hashes, plots)
 ```
