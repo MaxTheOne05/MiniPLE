@@ -14,11 +14,20 @@ so `git fetch --tags` first and never rely on uncommitted changes):
        --resume-checkpoint /workspace/runs/CD-C0-s1337/stage1_end.pt \
        --resume-sha256 3c7f04632ae8d3e1f6f9c78db83ec989560a4ba2257d4d5dbddd152aca2e01d8 \
        --decay-shape 1-sqrt --decay-floor 0.0
+  7. LR pilot on the reduced corpus (separate from ultrafineweb_3b; never compared with 3B runs):
+     modal run --detach scripts/modal_miniple.py::prepare_data_cpu --git-ref <tag> \
+       --data-subdir mini_200m --stage1-tokens 140000000 --decay-tokens 60000000 --mix-start-tokens 100000000
+     MINIPLE_GPU=A100-40GB modal run --detach scripts/modal_miniple.py::run_and_harvest_gpu \
+       --run-id PILOT-LR-k2-s1337 --git-ref run/PILOT-LR-k2-s1337 --trunk-run-id PILOT-LR-k2-s1337 \
+       --data-subdir mini_200m --stage1-tokens 140000000 --decay-tokens 60000000 \
+       --mix-start-tokens 100000000 --lr 1.2e-3 --muon-lr 1.6e-3 --skip-benchmarks
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import os
+import re
 import subprocess
 import threading
 from datetime import datetime, timezone
@@ -32,7 +41,13 @@ LOCAL_REPO = Path(__file__).resolve().parents[1]
 SRC_MOUNT = Path("/opt/MiniPLE_src")
 REPO_DIR = Path("/opt/MiniPLE")
 WORKSPACE = Path("/workspace")
-DATA_DIR = WORKSPACE / "data" / "ultrafineweb_3b"
+DEFAULT_DATA_SUBDIR = "ultrafineweb_3b"
+DATA_DIR = WORKSPACE / "data" / DEFAULT_DATA_SUBDIR
+# Reference-recipe token budgets (identical to the defaults of scripts/train.sh and prepare_data.py).
+DEFAULT_STAGE1_TOKENS = 2_100_000_000
+DEFAULT_DECAY_TOKENS = 900_000_000
+DEFAULT_MIX_START_TOKENS = 1_500_000_000
+DEFAULT_WARMUP_TOKENS = 10_000_000
 
 VAL_SHA256 = "cd9b0e5cbf20e45922905d249a1dfe397d66abe886aa622d2632eaeb604e81a8"
 TOK_SHA256 = "78025606dd6a505cd74f4b187866bf5540ee83239131aa2f1ddefdfd2e104272"
@@ -153,6 +168,38 @@ def _require_tag(ref: str) -> None:
         )
 
 
+def _check_subdir(data_subdir: str) -> None:
+    if not re.fullmatch(r"[A-Za-z0-9_]+", data_subdir):
+        raise RuntimeError(f"data_subdir {data_subdir!r} must be a plain name ([A-Za-z0-9_]+)")
+
+
+def _resolve_corpus(
+    data_subdir: str,
+    stage1_tokens: int,
+    decay_tokens: int,
+    mix_start_tokens: int,
+    warmup_tokens: int = DEFAULT_WARMUP_TOKENS,
+) -> tuple[Path, Path]:
+    """Return (data_dir, hashes_dir) for a corpus, enforcing that the 3B corpus keeps its budgets.
+
+    The reference corpus `ultrafineweb_3b` and its hashes live where they always did; any other
+    corpus (e.g. the LR pilot `mini_200m`) gets its own data and hashes directories, so the 3B
+    data and its `data_fingerprint` can never be touched by a pilot.
+    """
+    _check_subdir(data_subdir)
+    budget = (int(stage1_tokens), int(decay_tokens), int(mix_start_tokens), int(warmup_tokens))
+    default = (DEFAULT_STAGE1_TOKENS, DEFAULT_DECAY_TOKENS, DEFAULT_MIX_START_TOKENS, DEFAULT_WARMUP_TOKENS)
+    if data_subdir == DEFAULT_DATA_SUBDIR:
+        if budget != default:
+            raise RuntimeError(
+                f"BLOCCO PROTOCOLLO: il corpus {DEFAULT_DATA_SUBDIR} usa solo i budget di riferimento "
+                f"(stage1/decay/mix_start/warmup = {default}); richiesti {budget}. "
+                "Per una prova ridotta usare un altro --data-subdir."
+            )
+        return DATA_DIR, WORKSPACE / "hashes"
+    return WORKSPACE / "data" / data_subdir, WORKSPACE / "hashes" / data_subdir
+
+
 def _sha256(path: Path) -> str:
     return subprocess.check_output(["sha256sum", str(path)], text=True).split()[0]
 
@@ -175,32 +222,46 @@ def _capture_host_telemetry(art_dir: Path, ref: str, commit_sha: str, label: str
 
 
 @app.function(image=prep_image, volumes={str(WORKSPACE): vol}, cpu=8.0, memory=32768, timeout=14400)
-def prepare_data_cpu(git_ref: str = "v1.0.2") -> None:
-    """One-shot CPU data reconstruction. Refuses to overwrite existing metadata.json."""
+def prepare_data_cpu(
+    git_ref: str = "v1.0.2",
+    data_subdir: str = DEFAULT_DATA_SUBDIR,
+    stage1_tokens: int = DEFAULT_STAGE1_TOKENS,
+    decay_tokens: int = DEFAULT_DECAY_TOKENS,
+    mix_start_tokens: int = DEFAULT_MIX_START_TOKENS,
+) -> None:
+    """One-shot CPU data reconstruction. Refuses to overwrite existing metadata.json.
+
+    With the default data_subdir the command is exactly the one used on 22/11 (no budget flags);
+    another data_subdir builds a separate reduced corpus with its own hashes directory.
+    """
+    data_dir, hashes_dir = _resolve_corpus(data_subdir, stage1_tokens, decay_tokens, mix_start_tokens)
     vol.reload()
-    if (DATA_DIR / "metadata.json").exists():
+    if (data_dir / "metadata.json").exists():
         raise RuntimeError(
-            f"BLOCCO PROTOCOLLO: {DATA_DIR / 'metadata.json'} esiste già! "
+            f"BLOCCO PROTOCOLLO: {data_dir / 'metadata.json'} esiste già! "
             "Non rigenerare i dati per non alterare data_fingerprint."
         )
-    hashes_dir = WORKSPACE / "hashes"
+    budget_args = ""
+    if data_subdir != DEFAULT_DATA_SUBDIR:
+        budget_args = (f"--stage1-tokens {int(stage1_tokens)} --decay-tokens {int(decay_tokens)} "
+                       f"--mix-start-tokens {int(mix_start_tokens)} ")
     hashes_dir.mkdir(parents=True, exist_ok=True)
     try:
         commit_sha = _checkout_repo(git_ref)
         (hashes_dir / "prep_git_sha.txt").write_text(f"{git_ref} -> {commit_sha}\n")
         _run_shell(f"pip freeze > {hashes_dir}/prep_env.txt")
         _run_shell(
-            f"python -u prepare_data.py --out-dir {DATA_DIR} "
+            f"python -u prepare_data.py --out-dir {data_dir} {budget_args}"
             f"--tokenizer-json baselines/validation/tokenizer.json "
             f"--validation-reference baselines/validation/val_l2.bin "
             f"2>&1 | tee {hashes_dir}/prepare.log"
         )
         _run_shell(
-            f"python -u train.py --data-dir {DATA_DIR} --validate-data-only "
+            f"python -u train.py --data-dir {data_dir} --validate-data-only "
             f"2>&1 | tee -a {hashes_dir}/prepare.log"
         )
         _run_shell(
-            f"sha256sum {DATA_DIR}/metadata.json {DATA_DIR}/*.bin {DATA_DIR}/tokenizer.json "
+            f"sha256sum {data_dir}/metadata.json {data_dir}/*.bin {data_dir}/tokenizer.json "
             f"> {hashes_dir}/data_hashes.txt"
         )
         hashes_txt = (hashes_dir / "data_hashes.txt").read_text()
@@ -275,10 +336,19 @@ def _execute_training(
     resume_sha256: str = "",
     ple_dim: str = "64",
     d_ff: str = "3072",
+    data_subdir: str = DEFAULT_DATA_SUBDIR,
+    stage1_tokens: int = DEFAULT_STAGE1_TOKENS,
+    decay_tokens: int = DEFAULT_DECAY_TOKENS,
+    mix_start_tokens: int = DEFAULT_MIX_START_TOKENS,
+    warmup_tokens: int = DEFAULT_WARMUP_TOKENS,
 ) -> None:
+    data_dir, hashes_dir = _resolve_corpus(data_subdir, stage1_tokens, decay_tokens, mix_start_tokens,
+                                           warmup_tokens)
+    if resume_checkpoint and data_subdir != DEFAULT_DATA_SUBDIR:
+        raise RuntimeError("Le run sul corpus ridotto partono sempre da zero: --resume-checkpoint non ammesso.")
     vol.reload()
-    if not (DATA_DIR / "metadata.json").exists():
-        raise RuntimeError(f"Manca {DATA_DIR / 'metadata.json'}. Eseguire prima prepare_data_cpu!")
+    if not (data_dir / "metadata.json").exists():
+        raise RuntimeError(f"Manca {data_dir / 'metadata.json'}. Eseguire prima prepare_data_cpu!")
     _require_tag(git_ref)
 
     out_dir = WORKSPACE / "runs" / run_id
@@ -317,16 +387,20 @@ def _execute_training(
     try:
         commit_sha = _checkout_repo(git_ref)
         _capture_host_telemetry(art_dir, git_ref, commit_sha, "train")
-        _run_shell(f"cp -f {WORKSPACE}/hashes/data_hashes.txt {art_dir}/data_hashes.txt || true")
-        _run_shell(f"cp -f {WORKSPACE}/hashes/prep_env.txt {art_dir}/prep_env.txt || true")
-        _run_shell(f"cp -f {WORKSPACE}/hashes/prepare.log {art_dir}/prepare_cpu.log || true")
+        _run_shell(f"cp -f {hashes_dir}/data_hashes.txt {art_dir}/data_hashes.txt || true")
+        _run_shell(f"cp -f {hashes_dir}/prep_env.txt {art_dir}/prep_env.txt || true")
+        _run_shell(f"cp -f {hashes_dir}/prepare.log {art_dir}/prepare_cpu.log || true")
 
         python_bin = subprocess.check_output(["which", "python3"], text=True).strip()
         env = {
             "PYTHON": python_bin,
             "GPU_ID": "0",
-            "DATA_DIR": str(DATA_DIR),
+            "DATA_DIR": str(data_dir),
             "OUT_DIR": str(out_dir),
+            "STAGE1_TOKENS": str(int(stage1_tokens)),
+            "DECAY_TOKENS": str(int(decay_tokens)),
+            "MIX_START_TOKENS": str(int(mix_start_tokens)),
+            "WARMUP_TOKENS": str(int(warmup_tokens)),
             "LR": lr,
             "MUON_LR": muon_lr,
             "WEIGHT_DECAY": weight_decay,
@@ -338,6 +412,7 @@ def _execute_training(
         }
         (art_dir / "launch_env.json").write_text(
             json.dumps({"run_id": run_id, "git_ref": git_ref, "commit_sha": commit_sha,
+                        "data_subdir": data_subdir,
                         "resume_checkpoint": resume_checkpoint, "resume_sha256": resume_sha256,
                         "gpu_type_requested": GPU_TYPE, "env": env}, indent=2) + "\n"
         )
@@ -354,7 +429,11 @@ def _execute_harvest(
     git_ref: str = "v1.0.2",
     trunk_run_id: str = "CD-C0-s1337",
     eval_batch_size: int = 20,
+    data_subdir: str = DEFAULT_DATA_SUBDIR,
+    skip_benchmarks: bool = False,
 ) -> None:
+    _check_subdir(data_subdir)
+    data_dir = DATA_DIR if data_subdir == DEFAULT_DATA_SUBDIR else WORKSPACE / "data" / data_subdir
     vol.reload()
     out_dir = WORKSPACE / "runs" / run_id
     art_dir = WORKSPACE / "artifacts" / run_id
@@ -364,6 +443,10 @@ def _execute_harvest(
         raise FileNotFoundError(f"Checkpoint finale assente: {final_ckpt}")
 
     _require_tag(git_ref)
+    # Every corpus must carry the same frozen validation file, or its CE is not comparable.
+    val_sha = hashlib.sha256((data_dir / "val_l2.bin").read_bytes()).hexdigest()
+    if val_sha != VAL_SHA256:
+        raise RuntimeError(f"{data_dir / 'val_l2.bin'} non è la validazione congelata (sha256={val_sha})")
     try:
         commit_sha = _checkout_repo(git_ref)
         _capture_host_telemetry(art_dir, git_ref, commit_sha, "eval")
@@ -372,25 +455,26 @@ def _execute_harvest(
         # Valutazione CE congelata (bs primario + bs=4 di backup)
         _run_shell(
             f"python -u scripts/evaluate_loss.py --checkpoint {final_ckpt} "
-            f"--data-dir {DATA_DIR} --batch-size {eval_batch_size} "
+            f"--data-dir {data_dir} --batch-size {eval_batch_size} "
             f"--out {art_dir}/validation_bs{eval_batch_size}.json "
             f"2>&1 | tee {art_dir}/eval_loss_bs{eval_batch_size}.log"
         )
         if eval_batch_size != 4:
             _run_shell(
                 f"python -u scripts/evaluate_loss.py --checkpoint {final_ckpt} "
-                f"--data-dir {DATA_DIR} --batch-size 4 "
+                f"--data-dir {data_dir} --batch-size 4 "
                 f"--out {art_dir}/validation_bs4.json "
                 f"2>&1 | tee {art_dir}/eval_loss_bs4.log"
             )
 
-        # 4-task zero-shot completi (NO --limit!)
-        _run_shell(
-            f"python -u scripts/evaluate.py --checkpoint {final_ckpt} "
-            f"--data-dir {DATA_DIR} --batch-size 16 "
-            f"--out {art_dir}/evaluation.json "
-            f"2>&1 | tee {art_dir}/eval_benchmarks.log"
-        )
+        # 4-task zero-shot completi (NO --limit!); saltati solo nelle prove brevi (skip_benchmarks)
+        if not skip_benchmarks:
+            _run_shell(
+                f"python -u scripts/evaluate.py --checkpoint {final_ckpt} "
+                f"--data-dir {data_dir} --batch-size 16 "
+                f"--out {art_dir}/evaluation.json "
+                f"2>&1 | tee {art_dir}/eval_benchmarks.log"
+            )
 
         # Generazione qualitativa su prompt fissi
         prompts = [
@@ -404,7 +488,7 @@ def _execute_harvest(
                 [
                     "python", "-u", "scripts/generate.py",
                     "--checkpoint", str(final_ckpt),
-                    "--data-dir", str(DATA_DIR),
+                    "--data-dir", str(data_dir),
                     "--prompt", prompt,
                     "--max-new-tokens", "128",
                     "--seed", "1337",
@@ -421,7 +505,8 @@ def _execute_harvest(
         # Analisi finestre (solo punti programmati, senza interpolazione)
         val_map: dict[int, float] = {}
         trunk_metrics = WORKSPACE / "runs" / trunk_run_id / "metrics.jsonl"
-        if trunk_metrics.exists() and run_id != trunk_run_id:
+        # Pilot runs on a reduced corpus are from scratch: never mix in points from a 3B trunk.
+        if trunk_metrics.exists() and run_id != trunk_run_id and data_subdir == DEFAULT_DATA_SUBDIR:
             for line in trunk_metrics.read_text().splitlines():
                 row = json.loads(line)
                 if row.get("event") == "validation" and row["step"] <= 12817:
@@ -433,6 +518,8 @@ def _execute_harvest(
 
         deltas = {
             "run_id": run_id,
+            "data_subdir": data_subdir,
+            "benchmarks_skipped": bool(skip_benchmarks),
             "ce_12750": val_map.get(12750),
             "ce_13750": val_map.get(13750),
             "delta_early_12750_to_13750": (
@@ -469,6 +556,11 @@ def run_training_gpu(
     resume_sha256: str = "",
     ple_dim: str = "64",
     d_ff: str = "3072",
+    data_subdir: str = DEFAULT_DATA_SUBDIR,
+    stage1_tokens: int = DEFAULT_STAGE1_TOKENS,
+    decay_tokens: int = DEFAULT_DECAY_TOKENS,
+    mix_start_tokens: int = DEFAULT_MIX_START_TOKENS,
+    warmup_tokens: int = DEFAULT_WARMUP_TOKENS,
 ) -> None:
     _execute_training(
         run_id=run_id,
@@ -483,6 +575,11 @@ def run_training_gpu(
         resume_sha256=resume_sha256,
         ple_dim=ple_dim,
         d_ff=d_ff,
+        data_subdir=data_subdir,
+        stage1_tokens=stage1_tokens,
+        decay_tokens=decay_tokens,
+        mix_start_tokens=mix_start_tokens,
+        warmup_tokens=warmup_tokens,
     )
 
 
@@ -492,12 +589,16 @@ def harvest_and_evaluate_gpu(
     git_ref: str = "v1.0.2",
     trunk_run_id: str = "CD-C0-s1337",
     eval_batch_size: int = 20,
+    data_subdir: str = DEFAULT_DATA_SUBDIR,
+    skip_benchmarks: bool = False,
 ) -> None:
     _execute_harvest(
         run_id=run_id,
         git_ref=git_ref,
         trunk_run_id=trunk_run_id,
         eval_batch_size=eval_batch_size,
+        data_subdir=data_subdir,
+        skip_benchmarks=skip_benchmarks,
     )
 
 
@@ -517,6 +618,12 @@ def run_and_harvest_gpu(
     resume_sha256: str = "",
     ple_dim: str = "64",
     d_ff: str = "3072",
+    data_subdir: str = DEFAULT_DATA_SUBDIR,
+    stage1_tokens: int = DEFAULT_STAGE1_TOKENS,
+    decay_tokens: int = DEFAULT_DECAY_TOKENS,
+    mix_start_tokens: int = DEFAULT_MIX_START_TOKENS,
+    warmup_tokens: int = DEFAULT_WARMUP_TOKENS,
+    skip_benchmarks: bool = False,
 ) -> None:
     """Runs training and immediately runs full post-run extraction in the same container."""
     _execute_training(
@@ -532,10 +639,17 @@ def run_and_harvest_gpu(
         resume_sha256=resume_sha256,
         ple_dim=ple_dim,
         d_ff=d_ff,
+        data_subdir=data_subdir,
+        stage1_tokens=stage1_tokens,
+        decay_tokens=decay_tokens,
+        mix_start_tokens=mix_start_tokens,
+        warmup_tokens=warmup_tokens,
     )
     _execute_harvest(
         run_id=run_id,
         git_ref=git_ref,
         trunk_run_id=trunk_run_id,
         eval_batch_size=eval_batch_size,
+        data_subdir=data_subdir,
+        skip_benchmarks=skip_benchmarks,
     )

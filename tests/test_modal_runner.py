@@ -3,7 +3,8 @@
 The Modal volume is a temporary directory, `nvidia-smi` and `flock` are stubs, and the
 final `train.py` training call is recorded instead of executed. Everything else runs for
 real: tag guard, run-directory guard, checkpoint SHA256 check, clean checkout of the
-tagged commit, `scripts/train.sh` and its CPU data validation. Skipped if `modal` is not
+tagged commit, `scripts/train.sh` and its CPU data validation. Data preparation and harvest
+tests capture their shell commands instead of running them. Skipped if `modal` is not
 installed (it is not a training dependency).
 """
 import hashlib
@@ -176,6 +177,146 @@ class ModalRunnerOfflineTests(unittest.TestCase):
         result = subprocess.run(["bash", "-euo", "pipefail", "-c", failing + " | cat"],
                                 capture_output=True)
         self.assertNotEqual(result.returncode, 0)
+
+    # ---- LR pilot on a reduced corpus (LR-PR) -------------------------------------------------
+
+    MINI = dict(data_subdir="mini_200m", stage1_tokens=140_000_000, decay_tokens=60_000_000,
+                mix_start_tokens=100_000_000)
+
+    def make_mini(self):
+        mini = self.ws / "data" / "mini_200m"
+        mini.mkdir(parents=True)
+        self.make_data(mini)
+        (self.ws / "hashes" / "mini_200m").mkdir(parents=True)
+        (self.ws / "hashes" / "mini_200m" / "data_hashes.txt").write_text("mini fixture\n")
+        return mini
+
+    def capture_prepare(self, **kw):
+        """Run prepare_data_cpu with every shell command captured instead of executed."""
+        captured = []
+
+        def fake_shell(cmd, **_):
+            captured.append(cmd)
+            if cmd.startswith("sha256sum "):  # the hash step: emit the frozen hashes it must contain
+                out = Path(cmd.rsplit("> ", 1)[1].strip())
+                out.write_text(f"{self.mm.VAL_SHA256}  val_l2.bin\n{self.mm.TOK_SHA256}  tokenizer.json\n")
+
+        with mock.patch.object(self.mm, "_run_shell", side_effect=fake_shell), \
+             mock.patch.object(self.mm, "_checkout_repo", return_value=self.head):
+            self.mm.prepare_data_cpu.local(git_ref=TAG, **kw)
+        return captured
+
+    def test_prepare_default_corpus_command_is_unchanged(self):
+        shutil.rmtree(self.ws / "data" / "ultrafineweb_3b")
+        self.mm.DATA_DIR.mkdir()  # empty: no metadata.json yet
+        cmds = self.capture_prepare()
+        prep = [c for c in cmds if "prepare_data.py" in c]
+        self.assertEqual(len(prep), 1)
+        expected = (f"python -u prepare_data.py --out-dir {self.mm.DATA_DIR} "
+                    "--tokenizer-json baselines/validation/tokenizer.json "
+                    "--validation-reference baselines/validation/val_l2.bin "
+                    f"2>&1 | tee {self.ws / 'hashes'}/prepare.log")
+        self.assertEqual(prep[0], expected)  # byte-identical to the 22/11 command
+        self.assertNotIn("--stage1-tokens", prep[0])
+
+    def test_prepare_reduced_corpus_uses_its_own_dirs_and_budgets(self):
+        cmds = self.capture_prepare(**self.MINI)
+        prep = [c for c in cmds if "prepare_data.py" in c][0]
+        mini, hashes = self.ws / "data" / "mini_200m", self.ws / "hashes" / "mini_200m"
+        self.assertIn(f"--out-dir {mini} --stage1-tokens 140000000 --decay-tokens 60000000 "
+                      "--mix-start-tokens 100000000 ", prep)
+        self.assertIn(f"tee {hashes}/prepare.log", prep)
+        self.assertTrue(all(str(self.mm.DATA_DIR) not in c for c in cmds), cmds)
+        self.assertEqual((self.ws / "hashes" / "data_hashes.txt").read_text(), "fixture\n")  # 3B hashes intact
+
+    def test_prepare_refuses_existing_corpus_and_bad_requests(self):
+        with self.assertRaisesRegex(RuntimeError, "esiste già"):  # 3B corpus already prepared
+            self.capture_prepare()
+        self.make_mini()
+        with self.assertRaisesRegex(RuntimeError, "esiste già"):
+            self.capture_prepare(**self.MINI)
+        with self.assertRaisesRegex(RuntimeError, "BLOCCO PROTOCOLLO"):  # 3B corpus with other budgets
+            self.capture_prepare(stage1_tokens=140_000_000)
+        with self.assertRaisesRegex(RuntimeError, "plain name"):
+            self.capture_prepare(data_subdir="../ultrafineweb_3b")
+
+    def test_default_training_command_keeps_reference_budgets(self):
+        self.mm._execute_training(run_id="CD-C0-s9999", git_ref=TAG)
+        (cmd,) = self.recorded()
+        for name, value in (("--data-dir", str(self.mm.DATA_DIR)), ("--stage1-tokens", "2100000000"),
+                            ("--decay-tokens", "900000000"), ("--mix-start-tokens", "1500000000"),
+                            ("--warmup-tokens", "10000000"), ("--lr", "6e-4"), ("--muon-lr", "8e-4")):
+            self.assertEqual(self.flag(cmd, name), value, name)
+        self.assertNotIn("--resume", cmd)
+        launch = json.loads((self.ws / "artifacts" / "CD-C0-s9999" / "launch_env.json").read_text())
+        self.assertEqual(launch["data_subdir"], "ultrafineweb_3b")
+
+    def test_pilot_training_reaches_train_py_with_reduced_corpus(self):
+        mini = self.make_mini()
+        self.mm._execute_training(run_id="PILOT-LR-k2-s1337", git_ref=TAG, lr="1.2e-3", muon_lr="1.6e-3",
+                                  **self.MINI)
+        (cmd,) = self.recorded()
+        for name, value in (("--data-dir", str(mini)), ("--stage1-tokens", "140000000"),
+                            ("--decay-tokens", "60000000"), ("--mix-start-tokens", "100000000"),
+                            ("--warmup-tokens", "10000000"), ("--lr", "1.2e-3"), ("--muon-lr", "1.6e-3"),
+                            ("--weight-decay", "0.1"), ("--seed", "1337")):
+            self.assertEqual(self.flag(cmd, name), value, name)
+        art = self.ws / "artifacts" / "PILOT-LR-k2-s1337"
+        launch = json.loads((art / "launch_env.json").read_text())
+        self.assertEqual(launch["data_subdir"], "mini_200m")
+        self.assertEqual(launch["env"]["DATA_DIR"], str(mini))
+        self.assertEqual(launch["env"]["STAGE1_TOKENS"], "140000000")
+        self.assertEqual((art / "data_hashes.txt").read_text(), "mini fixture\n")  # pilot's own hashes
+
+    def test_pilot_training_rejections(self):
+        with self.assertRaisesRegex(RuntimeError, "BLOCCO PROTOCOLLO"):
+            self.mm._execute_training(run_id="X-s1337", git_ref=TAG, decay_tokens=60_000_000)
+        with self.assertRaisesRegex(RuntimeError, "BLOCCO PROTOCOLLO"):
+            self.mm._execute_training(run_id="X-s1337", git_ref=TAG, warmup_tokens=670_000)
+        with self.assertRaisesRegex(RuntimeError, "Manca"):  # reduced corpus not prepared yet
+            self.mm._execute_training(run_id="X-s1337", git_ref=TAG, **self.MINI)
+        self.make_mini()
+        with self.assertRaisesRegex(RuntimeError, "partono sempre da zero"):
+            self.train("X-s1337", **self.MINI)
+        self.assertEqual(self.recorded(), [])
+        self.assertFalse((self.ws / "runs" / "X-s1337").exists())
+
+    def capture_harvest(self, run_id, **kw):
+        out = self.ws / "runs" / run_id
+        out.mkdir(parents=True)
+        (out / "final_l3_mix.pt").write_bytes(b"x")
+        (out / "metrics.jsonl").write_text(json.dumps({"event": "validation", "step": 1220, "loss": 3.5}) + "\n")
+        trunk = self.ws / "runs" / "CD-C0-s1337" / "metrics.jsonl"
+        trunk.write_text(json.dumps({"event": "validation", "step": 12750, "loss": 3.2}) + "\n")
+        captured = []
+        with mock.patch.object(self.mm, "_run_shell", side_effect=lambda cmd, **_: captured.append(cmd)), \
+             mock.patch.object(self.mm, "_checkout_repo", return_value=self.head), \
+             mock.patch.object(self.mm.subprocess, "check_output", return_value="{}"):
+            self.mm._execute_harvest(run_id=run_id, git_ref=TAG, **kw)
+        deltas = json.loads((self.ws / "artifacts" / run_id / "window_deltas.json").read_text())
+        return captured, deltas
+
+    def test_skip_benchmarks_skips_only_evaluate_py(self):
+        mini = self.make_mini()
+        cmds, deltas = self.capture_harvest("PILOT-LR-k2-s1337", data_subdir="mini_200m", skip_benchmarks=True)
+        loss = [c for c in cmds if "evaluate_loss.py" in c]
+        self.assertEqual(len(loss), 2)  # batch 20 and batch 4
+        self.assertTrue(all(f"--data-dir {mini} " in c for c in loss))
+        self.assertFalse(any("scripts/evaluate.py" in c for c in cmds))
+        self.assertTrue(any("loss_plots.py" in c for c in cmds))
+        self.assertEqual(deltas["scheduled_validation_points"], {"1220": 3.5})  # no 3B trunk points mixed in
+        self.assertTrue(deltas["benchmarks_skipped"])
+        # Default harvest still runs the benchmarks on the 3B corpus.
+        cmds, deltas = self.capture_harvest("CD-T1-s1337")
+        self.assertEqual(sum("scripts/evaluate.py" in c for c in cmds), 1)
+        self.assertTrue(all(f"--data-dir {self.mm.DATA_DIR} " in c for c in cmds if "evaluate" in c))
+        self.assertEqual(deltas["scheduled_validation_points"], {"1220": 3.5, "12750": 3.2})
+
+    def test_harvest_requires_the_frozen_validation_file(self):
+        mini = self.make_mini()
+        (mini / "val_l2.bin").write_bytes(b"not the frozen validation")
+        with self.assertRaisesRegex(RuntimeError, "validazione congelata"):
+            self.capture_harvest("PILOT-LR-k2-s1337", data_subdir="mini_200m", skip_benchmarks=True)
 
 
 if __name__ == "__main__":
