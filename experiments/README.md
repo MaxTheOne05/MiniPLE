@@ -4,8 +4,8 @@
 
 - **Experiment 1 Report (Preliminary, Single Seed `1337`):** [Experiment 1 — WSD Cooldown Curve Shape & Decay Floor](../docs/experiments/EXP01_CURVE_SHAPE_REPORT.md) (`CD-C0/C1/T1/T2-s1337` on Modal `NVIDIA A100-SXM4-40GB`; inconclusive under pre-registered `δ = 0.005`).
 - **Experiment 1 Pre-Registered Proposal:** [PROPOSAL_EXP1.md](PROPOSAL_EXP1.md) (byte-identical to Git tag `proposal-v1:templates/PROPOSAL.md`).
-- **Active Revised Plan (P0–P5):** [PLAN.md](PLAN.md) (Exp 1 seed `1338` replication + token frequency check + Experiment 2 `A2-Width` on `20×4`).
-- **Experiment 2 Proposal (Draft):** [PROPOSAL_EXP2.md](PROPOSAL_EXP2.md) (pre-`proposal-v2` draft for `A2-Width`, pending Massimo's approval).
+- **Active Revised Plan (28/11):** [PLAN.md](PLAN.md) (peak-LR study: pilot on `mini_200m`, full run, conditional seed-`1338` confirmation; decision rules in §3, tagged `proposal-v2`; Exp 1 seed-`1338` replication cancelled; `A2-Width` shelved).
+- **`A2-Width` Proposal (Shelved Draft):** [PROPOSAL_EXP2.md](PROPOSAL_EXP2.md) (shelved on 28/11; not covered by `proposal-v2`).
 - **Next-Step Technical Roadmap:** [ROADMAP_NEXT_STEPS.md](../docs/ROADMAP_NEXT_STEPS.md) (historical/technical reference for `exp/*` branches).
 - **Repository & Artifact Policy:** [CONTRIBUTING.md](../CONTRIBUTING.md) (`main` stability rules, `exp/*` branches, `run/<Run ID>` tags, and off-Git heavy file storage).
 - **Modal Execution Workflow:** [MODAL_WORKFLOW.md](MODAL_WORKFLOW.md) (volume `miniple-workspace`, `$0` corpus migration, `scripts/modal_miniple.py` commands).
@@ -18,9 +18,9 @@
 ```text
 experiments/
   LEDGER.md               # one row per attempt (authoritative)
-  PLAN.md                 # active revised operational & scientific plan (P0-P5)
+  PLAN.md                 # active plan; §3 = LR-study decision rules (proposal-v2)
   PROPOSAL_EXP1.md        # byte-identical copy of proposal-v1:templates/PROPOSAL.md
-  PROPOSAL_EXP2.md        # draft proposal for Experiment 2 (pre-proposal-v2)
+  PROPOSAL_EXP2.md        # shelved A2-Width draft
   MODAL_WORKFLOW.md       # Modal Cloud execution & volume migration workflow
   analysis/               # raw pre-launch & post-hoc analysis artifacts (e.g. P2 token_freq_3b)
   archive/                # historical decision docs restored from ec30834
