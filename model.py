@@ -100,6 +100,20 @@ class MiniPLEConfig:
             raise ValueError("loss_backend must be one of: auto, torch, liger, chunked")
 
 
+C0_NUM_PARAMETERS = 146_496_016
+TRACK_A_MIN_PARAMETERS = 131_846_415
+TRACK_A_MAX_PARAMETERS = 161_145_617
+
+
+def check_track_a_parameter_band(n_params: int) -> None:
+    """Validate that trainable parameter count lies within +-10% of C0."""
+    if not (TRACK_A_MIN_PARAMETERS <= n_params <= TRACK_A_MAX_PARAMETERS):
+        raise ValueError(
+            f"Model parameter count {n_params:,} is outside the Track A +-10% band "
+            f"[{TRACK_A_MIN_PARAMETERS:,}, {TRACK_A_MAX_PARAMETERS:,}] around C0 ({C0_NUM_PARAMETERS:,})."
+        )
+
+
 class RotaryEmbedding(nn.Module):
     """Precomputed RoPE cache. Input layout is [B, T, H, D]."""
 
