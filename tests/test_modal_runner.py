@@ -187,6 +187,10 @@ class ModalRunnerOfflineTests(unittest.TestCase):
         mini = self.ws / "data" / "mini_200m"
         mini.mkdir(parents=True)
         self.make_data(mini)
+        # The synthetic fixture declares tiny budgets; give it the pilot's real ones.
+        meta = json.loads((mini / "metadata.json").read_text())
+        meta.update({k: v for k, v in self.MINI.items() if k != "data_subdir"})
+        (mini / "metadata.json").write_text(json.dumps(meta, indent=1))
         (self.ws / "hashes" / "mini_200m").mkdir(parents=True)
         (self.ws / "hashes" / "mini_200m" / "data_hashes.txt").write_text("mini fixture\n")
         return mini
@@ -235,7 +239,7 @@ class ModalRunnerOfflineTests(unittest.TestCase):
         self.make_mini()
         with self.assertRaisesRegex(RuntimeError, "esiste già"):
             self.capture_prepare(**self.MINI)
-        with self.assertRaisesRegex(RuntimeError, "BLOCCO PROTOCOLLO"):  # 3B corpus with other budgets
+        with self.assertRaisesRegex(RuntimeError, "budget di riferimento"):  # 3B corpus with other budgets
             self.capture_prepare(stage1_tokens=140_000_000)
         with self.assertRaisesRegex(RuntimeError, "plain name"):
             self.capture_prepare(data_subdir="../ultrafineweb_3b")
@@ -269,15 +273,18 @@ class ModalRunnerOfflineTests(unittest.TestCase):
         self.assertEqual((art / "data_hashes.txt").read_text(), "mini fixture\n")  # pilot's own hashes
 
     def test_pilot_training_rejections(self):
-        with self.assertRaisesRegex(RuntimeError, "BLOCCO PROTOCOLLO"):
+        with self.assertRaisesRegex(RuntimeError, "budget di riferimento"):
             self.mm._execute_training(run_id="X-s1337", git_ref=TAG, decay_tokens=60_000_000)
-        with self.assertRaisesRegex(RuntimeError, "BLOCCO PROTOCOLLO"):
+        with self.assertRaisesRegex(RuntimeError, "budget di riferimento"):
             self.mm._execute_training(run_id="X-s1337", git_ref=TAG, warmup_tokens=670_000)
         with self.assertRaisesRegex(RuntimeError, "Manca"):  # reduced corpus not prepared yet
             self.mm._execute_training(run_id="X-s1337", git_ref=TAG, **self.MINI)
         self.make_mini()
         with self.assertRaisesRegex(RuntimeError, "partono sempre da zero"):
             self.train("X-s1337", **self.MINI)
+        # Reduced corpus with the 3B budgets (flags forgotten): stopped before runs/<ID> exists.
+        with self.assertRaisesRegex(RuntimeError, "non corrispondono"):
+            self.mm._execute_training(run_id="X-s1337", git_ref=TAG, data_subdir="mini_200m")
         self.assertEqual(self.recorded(), [])
         self.assertFalse((self.ws / "runs" / "X-s1337").exists())
 
@@ -311,6 +318,38 @@ class ModalRunnerOfflineTests(unittest.TestCase):
         self.assertEqual(sum("scripts/evaluate.py" in c for c in cmds), 1)
         self.assertTrue(all(f"--data-dir {self.mm.DATA_DIR} " in c for c in cmds if "evaluate" in c))
         self.assertEqual(deltas["scheduled_validation_points"], {"1220": 3.5, "12750": 3.2})
+
+    def test_harvest_refuses_a_corpus_different_from_training(self):
+        art = self.ws / "artifacts" / "PILOT-LR-k2-s1337"
+        art.mkdir(parents=True)
+        (art / "launch_env.json").write_text(json.dumps({"data_subdir": "mini_200m"}))
+        self.make_mini()
+        with self.assertRaisesRegex(RuntimeError, "--data-subdir mini_200m"):  # flag forgotten
+            self.capture_harvest("PILOT-LR-k2-s1337")
+        # Old 3B launch_env.json files have no data_subdir key: still accepted on the 3B corpus.
+        art = self.ws / "artifacts" / "CD-T1-s1337"
+        art.mkdir(parents=True)
+        (art / "launch_env.json").write_text(json.dumps({"run_id": "CD-T1-s1337"}))
+        cmds, _ = self.capture_harvest("CD-T1-s1337")
+        self.assertEqual(sum("scripts/evaluate.py" in c for c in cmds), 1)
+
+    def test_modal_entrypoints_forward_every_parameter(self):
+        corpus = dict(self.MINI, warmup_tokens=5_000_000)
+        train_kw = dict(run_id="R", git_ref=TAG, resume_checkpoint="", decay_shape="1-sqrt", decay_floor="0.1",
+                        seed="7", lr="1e-3", muon_lr="2e-3", weight_decay="0.2", resume_sha256="", ple_dim="32",
+                        d_ff="4096", **corpus)
+        harvest_kw = dict(trunk_run_id="R", eval_batch_size=8, data_subdir="mini_200m", skip_benchmarks=True)
+        with mock.patch.object(self.mm, "_execute_training") as tr, \
+             mock.patch.object(self.mm, "_execute_harvest") as hv:
+            self.mm.run_and_harvest_gpu.local(**train_kw, **{k: v for k, v in harvest_kw.items()
+                                                             if k != "data_subdir"})
+            tr.assert_called_once_with(**train_kw)
+            hv.assert_called_once_with(run_id="R", git_ref=TAG, **harvest_kw)
+            tr.reset_mock(); hv.reset_mock()
+            self.mm.run_training_gpu.local(**train_kw)
+            tr.assert_called_once_with(**train_kw)
+            self.mm.harvest_and_evaluate_gpu.local(run_id="R", git_ref=TAG, **harvest_kw)
+            hv.assert_called_once_with(run_id="R", git_ref=TAG, **harvest_kw)
 
     def test_harvest_requires_the_frozen_validation_file(self):
         mini = self.make_mini()

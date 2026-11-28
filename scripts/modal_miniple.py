@@ -349,6 +349,18 @@ def _execute_training(
     vol.reload()
     if not (data_dir / "metadata.json").exists():
         raise RuntimeError(f"Manca {data_dir / 'metadata.json'}. Eseguire prima prepare_data_cpu!")
+    if data_subdir != DEFAULT_DATA_SUBDIR:
+        # Fail here, before train.sh touches runs/<RUN_ID>, rather than inside train.py on the GPU.
+        meta = json.loads((data_dir / "metadata.json").read_text())
+        requested = {"stage1_tokens": stage1_tokens, "decay_tokens": decay_tokens,
+                     "mix_start_tokens": mix_start_tokens}
+        mismatch = {k: {"metadata": meta.get(k), "richiesto": int(v)}
+                    for k, v in requested.items() if meta.get(k) != int(v)}
+        if mismatch:
+            raise RuntimeError(
+                f"I budget richiesti non corrispondono a {data_dir / 'metadata.json'}: {mismatch}. "
+                "Passare gli stessi --stage1-tokens/--decay-tokens/--mix-start-tokens usati in prepare_data_cpu."
+            )
     _require_tag(git_ref)
 
     out_dir = WORKSPACE / "runs" / run_id
@@ -441,6 +453,15 @@ def _execute_harvest(
     final_ckpt = out_dir / "final_l3_mix.pt"
     if not final_ckpt.exists():
         raise FileNotFoundError(f"Checkpoint finale assente: {final_ckpt}")
+    launch_env = art_dir / "launch_env.json"
+    if launch_env.exists():
+        # launch_env.json files written before data_subdir existed belong to the 3B corpus.
+        trained_on = json.loads(launch_env.read_text()).get("data_subdir", DEFAULT_DATA_SUBDIR)
+        if trained_on != data_subdir:
+            raise RuntimeError(
+                f"{run_id} è stata addestrata su data_subdir={trained_on!r} (launch_env.json), "
+                f"ma la raccolta è stata chiesta su {data_subdir!r}: ripetere con --data-subdir {trained_on}."
+            )
 
     _require_tag(git_ref)
     # Every corpus must carry the same frozen validation file, or its CE is not comparable.
