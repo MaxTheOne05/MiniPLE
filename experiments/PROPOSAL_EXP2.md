@@ -1,6 +1,7 @@
 # Experiment Proposal — Experiment 2 (`A2-Width`: PLE → MLP Rebalance)
 
-> **STATO: DRAFT (pre-`proposal-v2`) — NON ANCORA TAGGATO / NON APPROVATO PER LANCIO.**  
+> **STATO: ACCANTONATA il 28/11/2026** (vedi [`PLAN.md`](PLAN.md) §2–3): P2 ha smentito l'ipotesi originale e la priorità è passata allo studio LR. Il tag `proposal-v2` si riferisce ora alle regole dello studio LR in `PLAN.md` §3, **non** a questa bozza. Testo sotto conservato invariato.  
+> **STATO precedente: DRAFT — NON TAGGATO / NON APPROVATO PER LANCIO.**  
 > **P2 (conteggio frequenza token su CPU) COMPLETATA il 26/11/2026** (dati grezzi in [`analysis/token_freq_3b.json`](analysis/token_freq_3b.json) e [`analysis/token_freq_3b.log`](analysis/token_freq_3b.log)).  
 > Questa bozza sarà finalizzata e taggata `proposal-v2` solo dopo: (1) completamento di **P1** (misura di `CE(C0-s1338)` e variabilità cross-seed), (2) rivalutazione con Massimo della motivazione di A2 alla luce dei dati P2 (sez. 2.1), e (3) approvazione scritta di Massimo su budget e soglia `δ₂` (`[DA DECIDERE]`).
 
