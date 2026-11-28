@@ -38,9 +38,14 @@ import modal
 APP_NAME = "miniple-runner"
 VOLUME_NAME = "miniple-workspace"
 LOCAL_REPO = Path(__file__).resolve().parents[1]
-SRC_MOUNT = Path("/opt/MiniPLE_src")
+# Paths inside the Linux container. The *_POSIX strings are what Modal receives (image mount and
+# volume mount points): str(Path(...)) would give "\\opt\\..." when launching from Windows, which
+# Modal rejects. The Path objects are used only by code that runs inside the container.
+SRC_MOUNT_POSIX = "/opt/MiniPLE_src"
+WORKSPACE_POSIX = "/workspace"
+SRC_MOUNT = Path(SRC_MOUNT_POSIX)
 REPO_DIR = Path("/opt/MiniPLE")
-WORKSPACE = Path("/workspace")
+WORKSPACE = Path(WORKSPACE_POSIX)
 DEFAULT_DATA_SUBDIR = "ultrafineweb_3b"
 DATA_DIR = WORKSPACE / "data" / DEFAULT_DATA_SUBDIR
 # Reference-recipe token budgets (identical to the defaults of scripts/train.sh and prepare_data.py).
@@ -95,7 +100,7 @@ prep_image = (
         "huggingface_hub>=0.24",
         "matplotlib>=3.8",
     )
-    .add_local_dir(LOCAL_REPO, remote_path=str(SRC_MOUNT), ignore=IGNORE_PATTERNS)
+    .add_local_dir(LOCAL_REPO, remote_path=SRC_MOUNT_POSIX, ignore=IGNORE_PATTERNS)
 )
 
 gpu_image = (
@@ -126,7 +131,7 @@ gpu_image = (
         "assert datasets.__version__ == \"5.0.1\", datasets.__version__; "
         "print(torch.__version__, flash_attn.__version__, datasets.__version__)'",
     )
-    .add_local_dir(LOCAL_REPO, remote_path=str(SRC_MOUNT), ignore=IGNORE_PATTERNS)
+    .add_local_dir(LOCAL_REPO, remote_path=SRC_MOUNT_POSIX, ignore=IGNORE_PATTERNS)
 )
 
 
@@ -221,7 +226,7 @@ def _capture_host_telemetry(art_dir: Path, ref: str, commit_sha: str, label: str
     )
 
 
-@app.function(image=prep_image, volumes={str(WORKSPACE): vol}, cpu=8.0, memory=32768, timeout=14400)
+@app.function(image=prep_image, volumes={WORKSPACE_POSIX: vol}, cpu=8.0, memory=32768, timeout=14400)
 def prepare_data_cpu(
     git_ref: str = "v1.0.2",
     data_subdir: str = DEFAULT_DATA_SUBDIR,
@@ -272,7 +277,7 @@ def prepare_data_cpu(
         vol.commit()
 
 
-@app.function(image=prep_image, volumes={str(WORKSPACE): vol}, cpu=2.0, memory=4096, timeout=600)
+@app.function(image=prep_image, volumes={WORKSPACE_POSIX: vol}, cpu=2.0, memory=4096, timeout=600)
 def analyze_token_freq_cpu(git_ref: str = "exp/ple-rebalance") -> None:
     """CPU-only P2 token frequency analysis on the existing Modal volume (read-only on DATA_DIR)."""
     vol.reload()
@@ -293,7 +298,7 @@ def analyze_token_freq_cpu(git_ref: str = "exp/ple-rebalance") -> None:
         vol.commit()
 
 
-@app.function(image=gpu_image, volumes={str(WORKSPACE): vol}, gpu=GPU_TYPE, timeout=1800)
+@app.function(image=gpu_image, volumes={WORKSPACE_POSIX: vol}, gpu=GPU_TYPE, timeout=1800)
 def smoke_check_gpu(
     git_ref: str = "main",
     ple_dim: int = 64,
@@ -563,7 +568,7 @@ def _execute_harvest(
         vol.commit()
 
 
-@app.function(image=gpu_image, volumes={str(WORKSPACE): vol}, gpu=GPU_TYPE, timeout=86400)
+@app.function(image=gpu_image, volumes={WORKSPACE_POSIX: vol}, gpu=GPU_TYPE, timeout=86400)
 def run_training_gpu(
     run_id: str,
     git_ref: str,
@@ -604,7 +609,7 @@ def run_training_gpu(
     )
 
 
-@app.function(image=gpu_image, volumes={str(WORKSPACE): vol}, gpu=GPU_TYPE, timeout=14400)
+@app.function(image=gpu_image, volumes={WORKSPACE_POSIX: vol}, gpu=GPU_TYPE, timeout=14400)
 def harvest_and_evaluate_gpu(
     run_id: str,
     git_ref: str = "v1.0.2",
@@ -623,7 +628,7 @@ def harvest_and_evaluate_gpu(
     )
 
 
-@app.function(image=gpu_image, volumes={str(WORKSPACE): vol}, gpu=GPU_TYPE, timeout=86400)
+@app.function(image=gpu_image, volumes={WORKSPACE_POSIX: vol}, gpu=GPU_TYPE, timeout=86400)
 def run_and_harvest_gpu(
     run_id: str,
     git_ref: str,
