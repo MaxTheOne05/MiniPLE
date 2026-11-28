@@ -358,5 +358,30 @@ class ModalRunnerOfflineTests(unittest.TestCase):
             self.capture_harvest("PILOT-LR-k2-s1337", data_subdir="mini_200m", skip_benchmarks=True)
 
 
+class ModalRemotePathsTests(unittest.TestCase):
+    """Container paths handed to Modal must be POSIX strings, also when launching from Windows."""
+
+    def test_mount_points_are_posix_literals(self):
+        import ast
+        tree = ast.parse((ROOT / "scripts/modal_miniple.py").read_text(encoding="utf-8"))
+        consts = {t.id: n.value.value for n in ast.walk(tree) if isinstance(n, ast.Assign)
+                  for t in n.targets if isinstance(t, ast.Name) and isinstance(n.value, ast.Constant)}
+        mounts = []
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Call) and getattr(node.func, "attr", None) == "add_local_dir":
+                mounts += [k.value for k in node.keywords if k.arg == "remote_path"]
+            if isinstance(node, ast.keyword) and node.arg == "volumes" and isinstance(node.value, ast.Dict):
+                mounts += node.value.keys
+        self.assertEqual(len(mounts), 8)  # 2 images + 6 functions
+        for m in mounts:
+            # A str(Path(...)) call here becomes a backslash path on Windows: only literals are allowed.
+            value = m.value if isinstance(m, ast.Constant) else consts.get(getattr(m, "id", None))
+            self.assertIsInstance(value, str, ast.dump(m))
+            self.assertTrue(value.startswith("/") and "\\" not in value, value)
+        # The failure this guards against: what str(Path) gives on Windows.
+        from pathlib import PureWindowsPath
+        self.assertEqual(str(PureWindowsPath("/workspace")), "\\workspace")
+
+
 if __name__ == "__main__":
     unittest.main()
