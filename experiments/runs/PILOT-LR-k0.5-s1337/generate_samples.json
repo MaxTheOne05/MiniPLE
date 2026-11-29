@@ -1,0 +1,50 @@
+[
+  {
+    "prompt_index": 0,
+    "output": {
+      "prompt": "The primary advantage of learning rate warmup in large language models is",
+      "continuations": [
+        " the development of better learning outcomes. However, the average age of the learners is less than 1,000, and the overall average age is more than 3.8 and more than 5.8. A higher average age is also significantly more than the average age of the learners. This is a major issue in education and learning in schools where the average age is more than 6 months.\nAs the number of learners increases, the average age of the learners is much lower than the average age of the learners. There are three main ways to achieve this: 2) 1) learning in the middle of the first"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.2694453930000691,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 475.04987402017736,
+      "tokens_per_second_per_sequence": 475.04987402017736
+    }
+  },
+  {
+    "prompt_index": 1,
+    "output": {
+      "prompt": "Question: Why does water expand when it freezes? Answer:",
+      "continuations": [
+        " Water can evaporate too quickly and can also be burned."
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.2742761370000153,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 466.68296192312516,
+      "tokens_per_second_per_sequence": 466.68296192312516
+    }
+  },
+  {
+    "prompt_index": 2,
+    "output": {
+      "prompt": "def binary_search(arr, target):\n",
+      "continuations": [
+        "A common method to test a binary system to generate the binary values of one binary binary (i.e., one binary) and the one binary (i.e., one binary) and the binary binary option. The binary options are:\n- binary options - this is used to make the binary options the binary option is available to obtain the binary option.\n- The binary option is also available for the binary options of the binary option, which is available in the binary option.\n- the binary option is available for each binary option, which is known as the binary option.\n- The binary option is used to run the binary option.\n- The binary option"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.2825089590000971,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 453.08297638786036,
+      "tokens_per_second_per_sequence": 453.08297638786036
+    }
+  }
+]
