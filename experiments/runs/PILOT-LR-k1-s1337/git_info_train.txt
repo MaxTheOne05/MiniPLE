@@ -1,0 +1,4 @@
+requested_ref=run/PILOT-LR-k1-s1337
+resolved_sha=9e55d824ba9763d532816bf5245cfeb3f94b425b
+utc=2026-11-28T20:45:39.347575+00:00
+run/PILOT-LR-k0.5-s1337

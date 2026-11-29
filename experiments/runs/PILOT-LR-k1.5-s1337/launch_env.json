@@ -1,0 +1,27 @@
+{
+  "run_id": "PILOT-LR-k1.5-s1337",
+  "git_ref": "run/PILOT-LR-k1.5-s1337",
+  "commit_sha": "9e55d824ba9763d532816bf5245cfeb3f94b425b",
+  "data_subdir": "mini_200m",
+  "resume_checkpoint": "",
+  "resume_sha256": "",
+  "gpu_type_requested": "A100-40GB",
+  "env": {
+    "PYTHON": "/usr/local/bin/python3",
+    "GPU_ID": "0",
+    "DATA_DIR": "/workspace/data/mini_200m",
+    "OUT_DIR": "/workspace/runs/PILOT-LR-k1.5-s1337",
+    "STAGE1_TOKENS": "140000000",
+    "DECAY_TOKENS": "60000000",
+    "MIX_START_TOKENS": "100000000",
+    "WARMUP_TOKENS": "10000000",
+    "LR": "9e-4",
+    "MUON_LR": "1.2e-3",
+    "WEIGHT_DECAY": "0.1",
+    "DECAY_SHAPE": "linear",
+    "DECAY_FLOOR": "0.0",
+    "SEED": "1337",
+    "PLE_DIM": "64",
+    "D_FF": "3072"
+  }
+}
