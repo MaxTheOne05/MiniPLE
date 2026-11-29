@@ -1,0 +1,50 @@
+[
+  {
+    "prompt_index": 0,
+    "output": {
+      "prompt": "The primary advantage of learning rate warmup in large language models is",
+      "continuations": [
+        " that it is designed to be able to predict the actual frequency of a textual content in the language model. As the model learns the frequency of a word, it can be compared to a model developed using a 500-word machine. It offers a better understanding of the system's structure and uses it to estimate the frequency of the textual content in the language model. This method is more flexible and less time-intensive than the 500-word machine, so it requires more time and attention for the model to learn, as well as its ability to predict the content in a text.\nThe system provides a wide range of algorithms"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.27701595999997153,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 462.06723973598184,
+      "tokens_per_second_per_sequence": 462.06723973598184
+    }
+  },
+  {
+    "prompt_index": 1,
+    "output": {
+      "prompt": "Question: Why does water expand when it freezes? Answer:",
+      "continuations": [
+        " Water expands when it freezes, which allows water to melt in order to maintain its equilibrium.\n\nQuestion: What is the main reason water is considered a natural gas? Answer: Water expands when it freezes, making it a natural gas.\n\nQuestion: Which of the following best describes the relationship between water and temperature in the text?  \nA) Water melts faster and is more efficient than water  \nB) Water dissolves faster, and temperatures rise due to its lower temperature  \nC) Water melts faster when the temperature changes  \nD) Water melts when it freezes, leading to higher temperature Answer: B) Water dissolves faster, and temperatures"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.2856159350001235,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 448.15426702275784,
+      "tokens_per_second_per_sequence": 448.15426702275784
+    }
+  },
+  {
+    "prompt_index": 2,
+    "output": {
+      "prompt": "def binary_search(arr, target):\n",
+      "continuations": [
+        "boolean (number, number, number, count):\n- 4\n- - 2\n- - 3\n- - 4\n- - 5\n- - 3\n- - 5\n- - 8\n- - 10\n- - 8\n- - 7\n- - 8\n- - 4\n- - 10\n- - 12\n- - 15\n- - 18\n- - 14\n- - 14\n- - 14\n- - 14\n- - 15\n- - 15\n- -"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.28609765000010157,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 447.399690280415,
+      "tokens_per_second_per_sequence": 447.399690280415
+    }
+  }
+]

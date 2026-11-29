@@ -1,0 +1,50 @@
+[
+  {
+    "prompt_index": 0,
+    "output": {
+      "prompt": "The primary advantage of learning rate warmup in large language models is",
+      "continuations": [
+        " that students learn as much as they can. This can be as simple as a 500 word word or as much as 1,000,000 words per word. For example, in the language of the English language, the number of words can be as small as 1,000,000. For instance, in English, the number of words can be as small as 20,000,000. In this case, there are approximately 1,000,000 words each."
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.27512223000007907,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 465.2477555156601,
+      "tokens_per_second_per_sequence": 465.2477555156601
+    }
+  },
+  {
+    "prompt_index": 1,
+    "output": {
+      "prompt": "Question: Why does water expand when it freezes? Answer:",
+      "continuations": [
+        " Water expands when it freezes because it freezes because it freezes because it freezes because it freezes due to a change in temperature."
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.2764518050000788,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 463.0101800202155,
+      "tokens_per_second_per_sequence": 463.0101800202155
+    }
+  },
+  {
+    "prompt_index": 2,
+    "output": {
+      "prompt": "def binary_search(arr, target):\n",
+      "continuations": [
+        "I'm using \"crowd(),\");\" when I have a 10000,000,000,000 to create a custom list of the list in the field of $0 to $0,000,000 and $0 to $0,000,000. I want to create a list of the list, but it would be more complex than just creating an array of list types on the $0 to $0 array. I am assuming this is the case. But if I have multiple values to create it, then the $0 array will create a list of the array"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.2756993769999099,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 464.27380936751933,
+      "tokens_per_second_per_sequence": 464.27380936751933
+    }
+  }
+]

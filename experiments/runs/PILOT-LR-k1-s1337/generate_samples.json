@@ -1,0 +1,50 @@
+[
+  {
+    "prompt_index": 0,
+    "output": {
+      "prompt": "The primary advantage of learning rate warmup in large language models is",
+      "continuations": [
+        " the availability of standardized assessments that are often unavailable to the most developed learners (RM). However, this approach may be limited to only a few countries and may become even more costly in terms of accessibility (RMS), where the majority of learners can only access to the basic instructional materials. This paper describes the proposed method by which these materials are introduced to learners and provides a comprehensive framework for the implementation of RMS. This approach has the advantage that it allows learners to adapt to varying learning styles and contexts in order to achieve a complete understanding of the target language, thereby ensuring the quality and relevance of the assessment. The study was conducted at"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.32661429500012673,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 391.8995645917774,
+      "tokens_per_second_per_sequence": 391.8995645917774
+    }
+  },
+  {
+    "prompt_index": 1,
+    "output": {
+      "prompt": "Question: Why does water expand when it freezes? Answer:",
+      "continuations": [
+        " Water expand when it freezes because it can be cool, hot, and hard to cool.\n\nQuestion: Is it true that water is not cool enough to make it cool? Answer: Yes, it is true. Water can be cool enough to make it dry and hot, and it can be cool. It is not cold enough to cause a cold and dry area.\n\nQuestion: Which of the following best describes the impact of the water on water temperature?  \nA) It increases temperature  \nB) It can cause a dry area  \nC) It reduces the size of the area  \nD) It increases the temperature of the"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.3341725499999484,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 383.0356502950939,
+      "tokens_per_second_per_sequence": 383.0356502950939
+    }
+  },
+  {
+    "prompt_index": 2,
+    "output": {
+      "prompt": "def binary_search(arr, target):\n",
+      "continuations": [
+        "a -def binary_search(arr, target) (;\na) -def c: (def binary_search(arr, target)(arr, target) (;\na) -def (def binary_search(arr, target):\n[: (def binary_search(arr, target) (;\na) =def (def binary_search(arr, target) ();\nb) [: (def binary_search(arr, target) ();\na) =def (def binary_search(arr, target) ();\nb) =def (def binary_search(arr, target) ();\n"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.406628431000172,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 314.7836949943765,
+      "tokens_per_second_per_sequence": 314.7836949943765
+    }
+  }
+]

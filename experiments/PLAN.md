@@ -33,7 +33,7 @@ Valori verificati sui file grezzi in [`experiments/runs/`](runs/), [`experiments
 | **P0** | Correzioni documentali R1–R7 | `$0` | **Completata** (PR #5) |
 | **P2** | Conteggio frequenza token su `data/ultrafineweb_3b/` (solo CPU) | `< $0.01` | **Completata (26/11)** (`470d4fb`): `<100` = `0.58%`, `p10 = 4,165`, `Gini = 0.830`. Dati in [`analysis/token_freq_3b.json`](analysis/token_freq_3b.json). Ha smentito l'ipotesi originale di A2 |
 | **LR-0** | Supporto al corpus ridotto in `scripts/modal_miniple.py` (`--data-subdir`, budget, `--skip-benchmarks`) | `$0` | **Completata** (PR #7, `2dc3974`) |
-| **LR-1** | **Prova breve dell'LR** su `mini_200m` (A100): `PILOT-LR-k{0.5,1,1.5,2,3}-s1337` | `~$4–5` | Sceglie k\* (regola 3.3) |
+| **LR-1** | **Prova breve dell'LR** su `mini_200m` (A100): `PILOT-LR-k{0.5,1,1.5,2,3}-s1337` | `$6.11` (misurato) | **Completata (28/11):** CE 4.0141 / 3.6756 / 3.5846 / 3.5491 / 3.5174 per k = 0.5 / 1 / 1.5 / 2 / 3 → **k\* = 3** (estremo alto, accettato per la regola 3.3). Evidenze in `runs/PILOT-LR-k*-s1337/`, costi in [`LEDGER.md`](LEDGER.md) |
 | **LR-2** | **Run completa `CD-LRk*-s1337`** da zero, solo se k\* ≠ 1 | `~$10` | Test confermativo a singolo seed contro `CD-C0-s1337` |
 | **LR-3** | **Conferma seed `1338`**: `CD-C0-s1338` + `CD-LRk*-s1338` in parallelo, **solo se attivata** (regola 3.4) | `~$20` | Misura la variabilità tra seed e conferma l'effetto |
 | LR-4 | Ablation `lr·wd` costante (`--weight-decay 0.1/k*`) | `~$10` | Solo con budget extra e approvazione |

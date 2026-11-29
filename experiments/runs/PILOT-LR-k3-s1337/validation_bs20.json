@@ -1,0 +1,20 @@
+{
+  "checkpoint": "/workspace/runs/PILOT-LR-k3-s1337/final_l3_mix.pt",
+  "checkpoint_sha256": "76d3f6b0b1c7aec440f3d5b1dfe2559ac54c36b160ef1272e9590deb0f709204",
+  "step": 1220,
+  "training_tokens": 199884800,
+  "loss": 3.517392158508301,
+  "perplexity": 33.69643881092898,
+  "full_vocabulary": true,
+  "sequences": 128,
+  "sequence_length": 2048,
+  "validation_tokens": 262144,
+  "validation_sha256": "cd9b0e5cbf20e45922905d249a1dfe397d66abe886aa622d2632eaeb604e81a8",
+  "tokenizer_sha256": "78025606dd6a505cd74f4b187866bf5540ee83239131aa2f1ddefdfd2e104272",
+  "batch_size": 20,
+  "device": "cuda",
+  "dtype": "torch.bfloat16",
+  "torch_version": "2.8.0+cu128",
+  "attention_backend": "flash",
+  "loss_backend": "liger"
+}

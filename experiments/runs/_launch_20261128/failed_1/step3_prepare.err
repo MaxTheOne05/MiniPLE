@@ -1,0 +1,33 @@
++------------------------------- Traceback (most recent call last) --------------------------------+
+| C:\Users\<user>\AppData\Local\Programs\Python\Python312\Lib\site-packages\modal\cli\import_refs.p |
+| y:135 in import_file_or_module                                                                   |
+|                                                                                                  |
+|   134             with execution_context._import_context():                                      |
+| > 135                 spec.loader.exec_module(module)                                            |
+|   136         except Exception as exc:                                                           |
+| <frozen importlib._bootstrap_external>:999 in exec_module                                        |
+|                                                                                                  |
+| <frozen importlib._bootstrap>:488 in _call_with_frames_removed                                   |
+|                                                                                                  |
+|                                                                                                  |
+| C:\Users\<user>\Desktop\FDS\Exam\Project\MiniPLE\scripts/modal_miniple.py:98 in <module>          |
+|                                                                                                  |
+|    97     )                                                                                      |
+| >  98     .add_local_dir(LOCAL_REPO, remote_path=str(SRC_MOUNT), ignore=IGNORE_PATTERNS)         |
+|    99 )                                                                                          |
+|                                                                                                  |
+| C:\Users\<user>\AppData\Local\Programs\Python\Python312\Lib\site-packages\modal\_image.py:579 in  |
+| wrapper                                                                                          |
+|                                                                                                  |
+|    578             )                                                                             |
+| >  579         return method(self, *args, **kwargs)                                              |
+|    580                                                                                           |
+|                                                                                                  |
+| C:\Users\<user>\AppData\Local\Programs\Python\Python312\Lib\site-packages\modal\_image.py:1043 in |
+| add_local_dir                                                                                    |
+|                                                                                                  |
+|   1042             #  + make default remote_path="./"                                            |
+| > 1043             raise InvalidError("image.add_local_dir() currently only supports absolute r  |
+|   1044                                                                                           |
++--------------------------------------------------------------------------------------------------+
+InvalidError: image.add_local_dir() currently only supports absolute remote_path values

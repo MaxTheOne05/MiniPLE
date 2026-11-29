@@ -1,0 +1,18 @@
+{
+  "run_id": "PILOT-LR-k3-s1337",
+  "data_subdir": "mini_200m",
+  "benchmarks_skipped": true,
+  "ce_12750": null,
+  "ce_13750": null,
+  "delta_early_12750_to_13750": null,
+  "ce_17250": null,
+  "ce_18310": null,
+  "delta_tail_17250_to_18310": null,
+  "scheduled_validation_points": {
+    "250": 4.564766481518745,
+    "500": 4.024939984083176,
+    "750": 3.8089414462447166,
+    "1000": 3.63417786359787,
+    "1220": 3.517392158508301
+  }
+}
