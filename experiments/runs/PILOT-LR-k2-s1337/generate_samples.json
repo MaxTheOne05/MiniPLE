@@ -1,0 +1,50 @@
+[
+  {
+    "prompt_index": 0,
+    "output": {
+      "prompt": "The primary advantage of learning rate warmup in large language models is",
+      "continuations": [
+        " the ability to measure the difference between the average and the average (or a fraction of a second). The average, or a fraction of a second, represents the average (or a fraction of a second, or a fraction of a second).\nThe advantage of the ability to measure the difference between the average and the average of a fraction of a second is that it is able to measure the difference between the average and the average (or a fraction of a second, or a fraction of a second). The advantage of the ability to measure the difference between the average and the average is that the difference in average is the difference between the average and the"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.276441535999993,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 463.02737950350286,
+      "tokens_per_second_per_sequence": 463.02737950350286
+    }
+  },
+  {
+    "prompt_index": 1,
+    "output": {
+      "prompt": "Question: Why does water expand when it freezes? Answer:",
+      "continuations": [
+        " Water expands when it freezes because it does not freeze properly and so does not freeze properly, making the process of drying faster and easier.\n\nQuestion: Is water in the winter season more water in the winter? Answer: No, water in the winter season is less water in the winter.\n\nQuestion: What happens to water during the winter when the water freezes? Answer: Water in the winter can freeze in the winter to keep water in the winter.\n\nQuestion: What is the maximum water loss per person per person per person per person? Answer: The maximum water loss per person per person per person per person per person per person per person per person"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.2909622490001311,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 439.9196130764796,
+      "tokens_per_second_per_sequence": 439.9196130764796
+    }
+  },
+  {
+    "prompt_index": 2,
+    "output": {
+      "prompt": "def binary_search(arr, target):\n",
+      "continuations": [
+        "\"...(location)\" -- \"... (location)\"\n\"... (location)\" -- \"... (location)\"\nThis is a nonparametric search that uses \"a\" value and \"a\" value. When \"a\" is found, the search returns \"a\" and \"a\" to \"a\".\nThis results in a 10% increase in search result and can be a useful tool in web navigation. For example, to find results for a web browser or a website, a search result can be converted to a search result and then a search result can be displayed. For example, in"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.2897473840000657,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 441.7641265053526,
+      "tokens_per_second_per_sequence": 441.7641265053526
+    }
+  }
+]
