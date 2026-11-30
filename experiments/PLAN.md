@@ -84,7 +84,14 @@ Con `Δ_s = CE(LRk*-s) − CE(C0-s)` per `s ∈ {1337, 1338}` e
 - **inconcludente** in ogni altro caso.
 N = 2 seed: anche un effetto confermato resta un risultato a due seed, non la media/spread a tre seed del protocollo.
 
-### 3.6 Regole che non cambiano
+### 3.6 Decisione del 29/11 su LR-2 (dopo la prova breve, prima di qualunque run da 3B)
+- **LR-2 si esegue con k\* = 3, come da regola 3.3** (`CD-LRk3-s1337`: `--lr 1.8e-3 --muon-lr 2.4e-3`). Nessuna modifica alla regola.
+- Valutata e respinta la proposta di passare a k = 2 prima del lancio (`LR_STUDY_REVIEW.md`, Opzione B): la proiezione con Bjorck et al. (2025) usa β ≈ 0.25–0.40, valido per modelli ≥ 350M; per modelli piccoli il paper riporta β ≈ 0.65 (125M) e 0.70 (50M), e la sua ricetta (Adam + cosine) è diversa dalla nostra (Muon + WSD). L'orizzonte non permette quindi di fissare un k migliore di quello scelto dalla regola. Le probabilità della sezione 4 di quel documento sono stime non misurate e non si usano come evidenza.
+- **Eventuale `CD-LRk2-s1337` (k = 2):** **non pre-registrata**. Si decide solo dopo aver visto `CD-LRk3-s1337`, con Massimo; se eseguita è **esplorativa** (scelta del braccio fatta dopo un risultato) e va riportata come tale, insieme al risultato di k = 3, qualunque esso sia.
+- **Conferma LR-3:** regole 3.4–3.5 invariate. Se attivata da `CD-LRk3-s1337`, si conferma k = 3. Una conferma di k = 2 è possibile solo se la si decide esplicitamente dopo la run esplorativa, e resta etichettata come conferma di un braccio esplorativo.
+- **Crediti:** LR-2 (ed eventuale k = 2) sull'account Modal di Massimo (`~$23.9` residui della promozione da `$30`, dopo `$6.11` di LR-1), dopo la copia verificata del corpus da 3B ([`DRIVE_AND_MODAL_MIGRATION.md`](DRIVE_AND_MODAL_MIGRATION.md)); LR-3 sull'account del collega (`$30` di crediti, corpus da 3B già presente).
+
+### 3.7 Regole che non cambiano
 Criteri di stop di `proposal-v1` (NaN/inf, controlli falliti, divergenza `≥ 0.05` nats sopra il minimo); la CE della fase stabile non si usa per fermare o giudicare (con WSD un LR più alto alza il plateau); valutazione finale con `scripts/evaluate_loss.py`; benchmark completi senza `--limit` sulle run da 3B; ogni run da un tag `run/<ID>` su albero pulito, registrata in [`LEDGER.md`](LEDGER.md) anche se fallita.
 
 ---
@@ -105,10 +112,11 @@ I dettagli completi di Esperimento 2 (domanda, variabile, controlli, metrica, so
 
 ## 5. Gate Tecnici & Decisioni Aperte (`[DA DECIDERE]`)
 
-### Decisioni prese da Massimo (28/11)
+### Decisioni prese da Massimo (28–29/11)
 1. **Budget:** approvato `~$15` sicuri (LR-1 + LR-2), fino a `~$35` se si attiva la conferma (LR-3), `+~$1` se serve k = `0.25`. Ogni singola run richiede comunque approvazione prima del lancio.
 2. **Soglie:** attivazione `0.0025` nats, conferma con `δ₂` e stesso segno, stop se k\* = 1 (sezione 3).
 3. **Warmup della prova breve:** `62` update. **Estremi della griglia:** regola asimmetrica (sezione 3.3).
+4. **LR-2 con k = 3** e divisione dei crediti tra i due account (sezione 3.6, 29/11). Budget per account: Massimo al massimo i `$30` della promozione Modal, senza addebiti.
 
 ### Ancora aperte (`[DA DECIDERE]`)
 1. **Account Modal:** se si utilizza un nuovo profilo Modal per crediti aggiuntivi, verificare la conformità ai ToS Modal; se possibile, restare sul volume esistente (`miniple-workspace`). In caso di migrazione, verificare SHA256 di `metadata.json` (`72b2c7cd...`) **e** di ogni file `.bin`, registrando la verifica in [`LEDGER.md`](LEDGER.md).
@@ -129,9 +137,9 @@ I dettagli completi di Esperimento 2 (domanda, variabile, controlli, metrica, so
 | Finestra | Attività | Costo est. |
 |---|---|---:|
 | **Sab 28/11** | PR #7 (corpus ridotto, unita); questa revisione del piano e tag **`proposal-v2`** | `$0` |
-| **Dom 29 – Lun 30/11** | ⚠ Preparazione `mini_200m` su CPU; **LR-1** (5 prove brevi); scelta di k\* | `~$4–5` |
-| **Mar 1/12** | ⚠ **LR-2** `CD-LRk*-s1337` (`~4.4 h`), se k\* ≠ 1 | `~$10` |
-| **Mer 2/12** | ⚠ **LR-3** se attivata (`CD-C0-s1338` + `CD-LRk*-s1338` in parallelo); altrimenti eventuale ultima run approvata | `~$20` |
+| **Sab 28/11 (sera)** | Preparazione `mini_200m` su CPU; **LR-1** (5 prove brevi) → k\* = 3 — **fatto** | `$6.11` |
+| **Dom 29 – Lun 30/11** | Copia verificata del corpus da 3B sull'account di Massimo; ⚠ **LR-2** `CD-LRk3-s1337` (`~4.4 h`, account Massimo) | `~$10` |
+| **Mar 1 – Mer 2/12** | ⚠ **LR-3** se attivata (`CD-C0-s1338` + `CD-LRk3-s1338` in parallelo, account del collega); altrimenti eventuale `CD-LRk2-s1337` esplorativa, se decisa con Massimo (account Massimo) | `~$10–20` |
 | **Gio 3 – Ven 4/12** | Margine per rilanci approvati; script in `analysis/`. **Ultime run entro il 4/12** | `$0` |
 | **Sab 5 – Mer 9/12** | `templates/REPORT.md`, `templates/result.json`, checkpoint su Google Drive con SHA256, demo | `$0` |
 | **Gio 10/12** | Consegna | — |
