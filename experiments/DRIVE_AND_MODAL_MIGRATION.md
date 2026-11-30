@@ -92,7 +92,13 @@ modal volume ls miniple-workspace /data/ultrafineweb_3b
 modal volume ls miniple-workspace /hashes
 ```
 
-### Passo 5 — Preflight GPU (consigliato su account Modal nuovo, `~$0.07`)
+### Passo 4b — Verifica del corpus caricato (prima di qualunque run)
+Il primo lancio esegue `train.py --validate-data-only` sul volume (controlla metadati e riferimenti congelati), ma l'unico confronto con C0 è l'impronta: nel log di training l'evento `start` deve riportare `data_fingerprint = 2d5d8bebb022b2b7b1d29259c5c4b852140409f234f2c67b5bb5ac70982d57b3`. In più, prima del lancio, riscaricare `metadata.json` dal volume e confrontarne lo SHA256 con `72b2c7cd…`:
+```bash
+modal volume get miniple-workspace /data/ultrafineweb_3b/metadata.json - | sha256sum
+```
+
+### Passo 5 — Preflight GPU (`~$0.07`; facoltativo sull'account di Massimo, dove le prove brevi hanno già usato la stessa immagine GPU)
 - **Linux / macOS:**
   ```bash
   MINIPLE_GPU=A100-40GB modal run scripts/modal_miniple.py::smoke_check_gpu --git-ref main
@@ -105,7 +111,7 @@ modal volume ls miniple-workspace /hashes
   ```
 
 ### Passo 6 — Lancio LR-2: `CD-LRk3-s1337` (stima `~$10`, `~4.4 h` su A100-40GB)
-> **Prerequisito:** approvazione scritta del gruppo con budget per la singola run e albero Git pulito.
+> **Prerequisito:** approvazione scritta del gruppo con budget per la singola run e albero Git pulito. Decisione e divisione dei crediti: [`PLAN.md` §3.6](PLAN.md) (LR-2 sull'account di Massimo, LR-3 su quello del collega).
 
 1. Creare e pushare il tag della run su `main`:
    ```bash
@@ -116,22 +122,25 @@ modal volume ls miniple-workspace /hashes
    - **Linux / macOS:**
      ```bash
      MINIPLE_GPU=A100-40GB modal run --detach scripts/modal_miniple.py::run_and_harvest_gpu \
-       --run-id CD-LRk3-s1337 --git-ref run/CD-LRk3-s1337 \
+       --run-id CD-LRk3-s1337 --git-ref run/CD-LRk3-s1337 --trunk-run-id CD-LRk3-s1337 \
        --lr 1.8e-3 --muon-lr 2.4e-3
      ```
    - **Windows PowerShell:**
      ```powershell
-     $env:PYTHONIOENCODING = "utf-8"
+     $env:PYTHONIOENCODING = "utf-8"; $env:PYTHONUTF8 = "1"
      $env:MINIPLE_GPU = "A100-40GB"
      modal run --detach scripts/modal_miniple.py::run_and_harvest_gpu `
-       --run-id CD-LRk3-s1337 --git-ref run/CD-LRk3-s1337 `
+       --run-id CD-LRk3-s1337 --git-ref run/CD-LRk3-s1337 --trunk-run-id CD-LRk3-s1337 `
        --lr 1.8e-3 --muon-lr 2.4e-3
      ```
 
 ### Passo 7 — Post-run e decisione LR-3
-1. Scaricare le evidenze leggere nel repo:
+1. Scaricare le evidenze leggere nel repo, **senza i `.pt`**: la cartella `/artifacts/<ID>` intera più, da `/runs/<ID>/`, solo `metrics.jsonl`, `train.log`, `status`, `prepare.log`, `losses.png`, `losses.svg` (come per le prove brevi, vedi `experiments/runs/_launch_20261128/step5_download.ps1`). `modal volume get` con una cartella esistente come destinazione ci crea dentro la cartella remota con il suo nome:
    ```bash
-   modal volume get miniple-workspace /artifacts/CD-LRk3-s1337 ./experiments/runs/CD-LRk3-s1337
+   modal volume get miniple-workspace /artifacts/CD-LRk3-s1337 ./experiments/runs
+   for f in metrics.jsonl train.log status prepare.log losses.png losses.svg; do
+     modal volume get miniple-workspace /runs/CD-LRk3-s1337/$f ./experiments/runs/CD-LRk3-s1337
+   done
    ```
 2. Caricare `final_l3_mix.pt` su Google Drive (`Big_Files_MiniPLE`) con il relativo SHA256 (`checkpoint_hashes.txt`).
 3. Registrare tempi, costi reali (`modal billing report --resolution h --show-resources --json`) e CE finale in [`experiments/LEDGER.md`](LEDGER.md).
