@@ -1,0 +1,50 @@
+[
+  {
+    "prompt_index": 0,
+    "output": {
+      "prompt": "The primary advantage of learning rate warmup in large language models is",
+      "continuations": [
+        " that it allows them to be trained on a large scale using small amounts of data. However, the model is designed for a small amount of data which makes it easy to run. There is a potential problem with doing so; the model requires a high enough number of training samples to give a good generalization. This problem is more common in large language models and is not well addressed by the current training algorithm. To overcome the problem, the research group proposed the use of two new approaches. The first approach, called \"structured modeling\", is a model that combines the model and training samples to make the training process more efficient. The second"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.2707474010021542,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 472.76538768688516,
+      "tokens_per_second_per_sequence": 472.76538768688516
+    }
+  },
+  {
+    "prompt_index": 1,
+    "output": {
+      "prompt": "Question: Why does water expand when it freezes? Answer:",
+      "continuations": [
+        " Water expands when it freezes because it contains more air molecules than it contains hydrogen atoms, allowing more heat and potential energy to be released.\n\nQuestion: Is water more dense than air? Yes or no? Answer: Yes, water is more dense than air because it contains more air molecules than it contains hydrogen atoms, which increase its density."
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.2888388860010309,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 443.15362717311945,
+      "tokens_per_second_per_sequence": 443.15362717311945
+    }
+  },
+  {
+    "prompt_index": 2,
+    "output": {
+      "prompt": "def binary_search(arr, target):\n",
+      "continuations": [
+        "if (arr, target): return binary_search\na string that can be used as the target for the search. The string is a list of words that is in the search box.\na keyword string that can be used as the target for the search.\nif (arr, target): return list(arr, search),"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.28908702899934724,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 442.773238367222,
+      "tokens_per_second_per_sequence": 442.773238367222
+    }
+  }
+]

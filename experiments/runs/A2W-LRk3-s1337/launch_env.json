@@ -1,0 +1,27 @@
+{
+  "run_id": "A2W-LRk3-s1337",
+  "git_ref": "run/A2W-LRk3-s1337",
+  "commit_sha": "b76f3939819bc1f4dceb39fe592a35f212875517",
+  "data_subdir": "ultrafineweb_3b",
+  "resume_checkpoint": "",
+  "resume_sha256": "",
+  "gpu_type_requested": "A100-40GB",
+  "env": {
+    "PYTHON": "/usr/local/bin/python3",
+    "GPU_ID": "0",
+    "DATA_DIR": "/workspace/data/ultrafineweb_3b",
+    "OUT_DIR": "/workspace/runs/A2W-LRk3-s1337",
+    "STAGE1_TOKENS": "2100000000",
+    "DECAY_TOKENS": "900000000",
+    "MIX_START_TOKENS": "1500000000",
+    "WARMUP_TOKENS": "10000000",
+    "LR": "1.8e-3",
+    "MUON_LR": "2.4e-3",
+    "WEIGHT_DECAY": "0.1",
+    "DECAY_SHAPE": "linear",
+    "DECAY_FLOOR": "0.0",
+    "SEED": "1337",
+    "PLE_DIM": "32",
+    "D_FF": "4096"
+  }
+}

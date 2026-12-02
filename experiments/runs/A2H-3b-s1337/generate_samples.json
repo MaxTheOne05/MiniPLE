@@ -1,0 +1,50 @@
+[
+  {
+    "prompt_index": 0,
+    "output": {
+      "prompt": "The primary advantage of learning rate warmup in large language models is",
+      "continuations": [
+        " that it enables users to perform complex operations quickly and effectively. A key aspect of this process is that it allows modelers to define and enforce rules through explicit actions, ensuring that models consistently meet their expected outcomes. While models in general are typically designed to run in sequential order, the learning rate warmup is specifically designed to provide a systematic way to build models. This allows the model to learn and adjust as it encounters new input data, thereby optimizing performance and ensuring that models maintain their state as they run."
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.2834070270000666,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 451.647234561936,
+      "tokens_per_second_per_sequence": 451.647234561936
+    }
+  },
+  {
+    "prompt_index": 1,
+    "output": {
+      "prompt": "Question: Why does water expand when it freezes? Answer:",
+      "continuations": [
+        " Water expands when it freezes because it freezes as a gas that forms a hard, solid structure that is held together by a strong bond. This bond, combined with the strong attraction of ice molecules, ensures the water holds the frozen solid in place.\n\nQuestion: Does a liquid expand when it freezes? Answer: Yes, a liquid expands when it freezes because it contains a strong bond between its molecules and a weak solid layer that provides a secure holding environment.\n\nQuestion: What causes water to expand when it freezes? Answer: Water expands when it freezes because it combines with a strong solid substance that forms a hard, solid structure that holds the frozen molecules"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.3633511529988027,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 352.27630060780837,
+      "tokens_per_second_per_sequence": 352.27630060780837
+    }
+  },
+  {
+    "prompt_index": 2,
+    "output": {
+      "prompt": "def binary_search(arr, target):\n",
+      "continuations": [
+        "memory_of_memory, target, target_data, 0, target_type\nmemory_of_memory, target_type, target_data, target_type, target_data, target_type\nIf there are 2 values in the target, each value is 2x in length.\nIf there is one value in the target, there is one of them 1, 2 and so on.\nif target_type == (memory_of_memory, target_type, target_data, target_type) then:\nIf there is one value in the target,"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.2982437739992747,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 429.17911842247304,
+      "tokens_per_second_per_sequence": 429.17911842247304
+    }
+  }
+]
