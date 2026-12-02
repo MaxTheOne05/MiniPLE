@@ -1,0 +1,50 @@
+[
+  {
+    "prompt_index": 0,
+    "output": {
+      "prompt": "The primary advantage of learning rate warmup in large language models is",
+      "continuations": [
+        " that it allows learners to quickly and easily learn the key concepts quickly and with minimal effort, which can significantly reduce the time required to learn the language structure of the model. This makes the model more practical and efficient for individuals working in business or academic settings.\n\nThe benefits of learning rate warmup are especially important for beginners learning Chinese. The warmup process involves identifying the key concepts in the target language, then practicing on a large number of examples. When learners have a large number of questions, the warmup method is more effective than memorizing each question manually. By practicing in the target language and applying the model to a variety of language tasks"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.29311742299978505,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 436.6850618773824,
+      "tokens_per_second_per_sequence": 436.6850618773824
+    }
+  },
+  {
+    "prompt_index": 1,
+    "output": {
+      "prompt": "Question: Why does water expand when it freezes? Answer:",
+      "continuations": [
+        " Water expands when it freezes because the density of water increases in solution, so the more ice is added, the higher the temperature of the water will increase, causing the ice to expand and cause the water to expand faster than it would under normal conditions.\n\nQuestion: Why does water expand when it freezes? Answer: Water expands when it freezes because the density of water increases, leading to higher density. This higher density attracts more ice, causing it to expand faster than it would under normal conditions.\n\nQuestion: What happens to water when it freezes? Answer: When water freezes, it expands due to its density, which causes it to expand faster than"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.30156143799831625,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 424.45745334559217,
+      "tokens_per_second_per_sequence": 424.45745334559217
+    }
+  },
+  {
+    "prompt_index": 2,
+    "output": {
+      "prompt": "def binary_search(arr, target):\n",
+      "continuations": [
+        "a -> b -> c\nb -> c -> d\ntarget: a -> t\nb -> t -> b\ntarget: a -> c -> d\ntarget: a -> a -> b\nfinal: a -> b\nIf the result of the search is not a single item, the user has to choose between two options: to search for a single item or to select the search in the next iteration. If a single item is selected, the user does not have to do a search. The user simply selects the item they want to search for and then the next iteration starts.\nNote that in the final version"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.30568961600147304,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 418.72537796437024,
+      "tokens_per_second_per_sequence": 418.72537796437024
+    }
+  }
+]

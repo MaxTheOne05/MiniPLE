@@ -1,0 +1,50 @@
+[
+  {
+    "prompt_index": 0,
+    "output": {
+      "prompt": "The primary advantage of learning rate warmup in large language models is",
+      "continuations": [
+        " the reduction of learning time, which leads to more effective models over time. This allows models to be more efficient when training data is large and the results of training are limited to the maximum amount of data.\nA training time of 2 to 3 months is considered to be a good starting point for large language models.\nThere are many benefits to learning rate warmup in large language models. For example, a high learning rate can make models faster for training and faster for evaluation. However, the larger the language model, the faster will the model be learned.\nA high learning rate is a great feature for learning, but not all models need"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.3211479319998034,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 398.57021405349843,
+      "tokens_per_second_per_sequence": 398.57021405349843
+    }
+  },
+  {
+    "prompt_index": 1,
+    "output": {
+      "prompt": "Question: Why does water expand when it freezes? Answer:",
+      "continuations": [
+        " Water expands when it freezes because it's a liquid at the solid/liquid interface, and when the liquid is colder, it expands more. This makes water more brittle and more difficult to crack.\n\nQuestion: Is it true that water expands when it freezes according to the text? Answer: Yes, it is true that water expands when it freezes according to the text.\n\nQuestion: What is the main reason ice forms when water freezes? Answer: The main reason ice forms when water freezes is because the liquid stays colder than the solid, creating a barrier that makes it difficult to crack or break under the weight of ice.\n\nQuestion: Which of the"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.3103170160011359,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 412.4814090102344,
+      "tokens_per_second_per_sequence": 412.4814090102344
+    }
+  },
+  {
+    "prompt_index": 2,
+    "output": {
+      "prompt": "def binary_search(arr, target):\n",
+      "continuations": [
+        "- Binary search is performed by first searching the target, i.e., the target of a binary search. For example, the target of a binary search is the binary search of the current binary entry in the tree.\n- The current binary entry (for example, the current binary entry in the tree) is searched in the current entry in the binary search, i.e., the current binary entry in the tree. For example, the binary search of the current binary entry in the tree is the binary search of the binary search of the current binary entry in the tree.\n- If a target has not been searched in the current binary search,"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.33328367799913394,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 384.05721146756133,
+      "tokens_per_second_per_sequence": 384.05721146756133
+    }
+  }
+]
