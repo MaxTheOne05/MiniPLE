@@ -1,36 +1,69 @@
-# Experiments — Navigation, Layout & Rules
+# MiniPLE Experiments — Indice Unico, Stato & Regole (Human & AI-Agent Entrypoint)
 
-## Group Navigation
+> **Ultimo aggiornamento:** 2026-12-02  
+> **Obiettivo Track A (Equal Tokens):** battere il target storico `CE = 3.0081611946225166` e il nostro controllo `CD-C0-s1337` (`CE = 3.0092464611`) sul corpus congelato da `2,999,910,400` token restando nella banda parametri ±10% (`131,846,415 – 161,145,617`).  
+> **Miglior risultato attuale (singolo seed `1337`):** **`A2W-LRk3-s1337` → `CE = 2.965695` (`-0.043551` nats vs `C0`, PPL `19.408`, zero-shot `acc_norm` `43.42%`)**.
 
-- **Experiment 1 Report (Preliminary, Single Seed `1337`):** [Experiment 1 — WSD Cooldown Curve Shape & Decay Floor](../docs/experiments/EXP01_CURVE_SHAPE_REPORT.md) (`CD-C0/C1/T1/T2-s1337` on Modal `NVIDIA A100-SXM4-40GB`; inconclusive under pre-registered `δ = 0.005`).
-- **Experiment 1 Pre-Registered Proposal:** [PROPOSAL_EXP1.md](PROPOSAL_EXP1.md) (byte-identical to Git tag `proposal-v1:templates/PROPOSAL.md`).
-- **Active Revised Plan (28/11):** [PLAN.md](PLAN.md) (peak-LR study: pilot on `mini_200m`, full run, conditional seed-`1338` confirmation; decision rules in §3, tagged `proposal-v2`; Exp 1 seed-`1338` replication cancelled; `A2-Width` shelved).
-- **`A2-Width` Proposal (Shelved Draft):** [PROPOSAL_EXP2.md](PROPOSAL_EXP2.md) (shelved on 28/11; not covered by `proposal-v2`).
-- **Next-Step Technical Roadmap:** [ROADMAP_NEXT_STEPS.md](../docs/ROADMAP_NEXT_STEPS.md) (historical/technical reference for `exp/*` branches).
-- **Repository & Artifact Policy:** [CONTRIBUTING.md](../CONTRIBUTING.md) (`main` stability rules, `exp/*` branches, `run/<Run ID>` tags, and off-Git heavy file storage).
-- **Modal Execution Workflow:** [MODAL_WORKFLOW.md](MODAL_WORKFLOW.md) (volume `miniple-workspace`, `$0` corpus migration, `scripts/modal_miniple.py` commands).
-- **Experiment Ledger:** [LEDGER.md](LEDGER.md) (complete run log, GPU-hours, metered/billed costs, data/checkpoint hashes, and decisions).
-- **P2 Raw Token Frequency Data (3B corpus):** [analysis/token_freq_3b.json](analysis/token_freq_3b.json) & [analysis/token_freq_3b.log](analysis/token_freq_3b.log) (CPU-only count across `3,003,000,004` tokens: `<100` = `0.58%`, `p10 = 4,165`, `median = 16,436`, `Gini = 0.830`, `bottom 50%` = `4.54%`).
-- **Historical Archive:** [archive/](archive/) (restored decision history from commit `ec30834`: `AUDIT.md`, `AUDIT_RESPONSE.md`, `STATUS.md`, `README.md`, `infra/`, `runs/CD-C0-s1337/ANALYSIS.md`).
+---
 
-## Layout
+## 1. Mappa degli Esperimenti (1 Dossier Standard per Studio)
+
+Ogni dossier in `experiments/studies/` segue una struttura fissa (**YAML frontmatter** per agenti AI + 7 sezioni: *Cosa abbiamo fatto*, *Ipotesi & Risultati attesi*, *Dati grezzi*, *Analisi*, *Esito*, *Cosa abbiamo imparato*, *Come incorporarlo nei prossimi esperimenti*):
+
+| ID | Studio | Tipo | Miglior Run | CE `bs=20` | Δ vs `C0` | Verdetto | Dossier |
+|---|---|---|---|---:|---:|---|---|
+| **EXP01** | Forma Cooldown WSD (`1-sqrt` & `floor 0.1`) | Pre-registrato (`proposal-v1`) | `CD-T1-s1337` | `3.007846` | `-0.001401` | Inconcludente (sotto `δ=0.005`, s1337) | [`studies/EXP01_COOLDOWN_SHAPE.md`](studies/EXP01_COOLDOWN_SHAPE.md) |
+| **EXP02 (P2)** | Frequenza Token 3B (Check PLE, CPU) | Diagnostico (`<$0.01`) | `P2-token-freq` | — | — | Ipotesi rarità falsificata; `Gini = 0.830` | [`studies/EXP02_TOKEN_FREQ_P2.md`](studies/EXP02_TOKEN_FREQ_P2.md) |
+| **EXP03** | Studio Peak LR (`mini_200m` `k=0.5..3` → 3B) | Pre-registrato (`proposal-v2`) | **`CD-LRk3-s1337`** | **`2.989761`** | **`-0.019485`** | **Attiva `LR-3` (`7.8×` soglia)**, zero overhead | [`studies/EXP03_LR_PILOT_AND_3B.md`](studies/EXP03_LR_PILOT_AND_3B.md) |
+| **EXP04** | Ribilanciamento PLE→MLP (`A2H`, `A2W`) + Ibrido `k=3` | Esplorativo (`2×2`) | **`A2W-LRk3-s1337`** | **`2.965695`** | **`-0.043551`** | **Miglior modello**, 89.2% additivo (s1337) | [`studies/EXP04_PLE_REBALANCE_HYBRID.md`](studies/EXP04_PLE_REBALANCE_HYBRID.md) |
+| **NEXT** | Proposta `k=4/5`, `ple_dim=16`, Optuna & Piano Ablation | Bozza per revisione | — | — | — | In attesa di approvazione budget | [`NEXT_STUDY_LR45_REBALANCE_HPO.md`](NEXT_STUDY_LR45_REBALANCE_HPO.md) |
+
+---
+
+## 2. Struttura della Cartella `experiments/`
 
 ```text
 experiments/
-  LEDGER.md               # one row per attempt (authoritative)
-  PLAN.md                 # active plan; §3 = LR-study decision rules (proposal-v2)
-  PROPOSAL_EXP1.md        # byte-identical copy of proposal-v1:templates/PROPOSAL.md
-  PROPOSAL_EXP2.md        # shelved A2-Width draft
-  MODAL_WORKFLOW.md       # Modal Cloud execution & volume migration workflow
-  analysis/               # raw pre-launch & post-hoc analysis artifacts (e.g. P2 token_freq_3b)
-  archive/                # historical decision docs restored from ec30834
-  runs/<Run ID>/          # harvested evidence per run (logs, json, hashes, plots)
+├── README.md                          # <-- QUESTO FILE: indice unico & regole operative consolidate
+├── LEDGER.md                          # Registro cronologico immutabile di OGNI run (costi, GPU-h, hash, CE)
+├── studies/                           # <-- Dossier strutturati (1 file per esperimento, leggibili da umani & AI)
+│   ├── EXP01_COOLDOWN_SHAPE.md
+│   ├── EXP02_TOKEN_FREQ_P2.md
+│   ├── EXP03_LR_PILOT_AND_3B.md
+│   └── EXP04_PLE_REBALANCE_HYBRID.md
+├── NEXT_STUDY_LR45_REBALANCE_HPO.md   # Proposta prossima fase: k=4/5, ple=16, Optuna HPO, ablation Tier 1–3
+├── runs/<Run ID>/                     # Evidenze leggere grezze per ogni run (25 file: json, log, plot, hash; ZERO .pt/.bin)
+├── analysis/                          # Dati diagnostici grezzi (es. token_freq_3b.json)
+├── data_hashes/                       # SHA256 dei corpus ausiliari (es. mini_200m)
+├── PLAN.md                            # Piano operativo & regole pre-registrate proposal-v2 (§3)
+├── PROPOSAL_EXP1.md                   # Copia congelata di proposal-v1
+├── PROPOSAL_EXP2.md                   # Bozza storica A2-Width (accantonata il 28/11, riaperta in EXP04 come esplorativa)
+├── LR_STUDY_REVIEW.md                 # Review tecnica pre-lancio LR-2 (29/11)
+├── MODAL_WORKFLOW.md                  # Comandi e workflow Modal (`scripts/modal_miniple.py`)
+├── DRIVE_AND_MODAL_MIGRATION.md       # Guida migrazione corpus 3B (Google Drive ↔ Modal Volume)
+└── archive/                           # Documenti storici superati (sola lettura)
 ```
 
-## Rules (from `AGENTS.md`, `docs/PROTOCOL.md`, and `CONTRIBUTING.md`)
+**Report estesi in `docs/experiments/`:**
+- [`EXP01_CURVE_SHAPE_REPORT.md`](../docs/experiments/EXP01_CURVE_SHAPE_REPORT.md) (report completo EXP01)
+- [`EXP02_HYBRID_PLE_LRK3_REPORT.md`](../docs/experiments/EXP02_HYBRID_PLE_LRK3_REPORT.md) (report completo EXP03 + EXP04)
 
-- Never edit `baselines/`, `data/ultrafineweb_3b/`, validation, or tokenizer. Never bypass trainer checks (`data_fingerprint`, resume SHA256, `check_decay_branch`).
-- No direct commits to `main`: use feature/fix branches + PR + review; Massimo merges.
-- One Git tag per evaluated run, on a clean working tree: `git tag run/<Run ID> && git push origin run/<Run ID>`.
-- Checkpoints (`*.pt`) and data (`*.bin`) are never committed; store hashes in `experiments/runs/<Run ID>/` and heavy files on Modal Volume / Google Drive.
-- Long or paid GPU runs require explicit written approval from Massimo with per-run budget.
+---
+
+## 3. Regole Operative Consolidate (Unico Riferimento)
+
+Queste regole consolidano `AGENTS.md`, `docs/PROTOCOL.md`, `CONTRIBUTING.md` e `PLAN.md` §3:
+
+1. **Integrità Scientifica (Track A):**
+   - Mai modificare `baselines/`, il corpus congelato `data/ultrafineweb_3b/` (`metadata.json` SHA256 `72b2c7cd...`, `data_fingerprint` `2d5d8beb...`), `val_l2.bin` (`cd9b0e5c...`) o `tokenizer.json` (`78025606...`).
+   - Rispettare sempre la banda parametri ±10% (`131,846,415 – 161,145,617`) e il budget esatto (`2,999,910,400` token, batch `20×4`).
+   - Metrica primaria unica: full-vocabulary next-token CE (`scripts/evaluate_loss.py --batch-size 20`). Mai confrontare le CE del pilot `mini_200m` con quelle da 3B.
+   - Dichiarare sempre onestamente: **pre-registrato vs esplorativo**, **singolo seed vs multi-seed**, ed eventuali aumenti di parametri Muon / FLOPs / tempo GPU.
+2. **Protocollo di Esecuzione & Budget:**
+   - Prima di ogni run GPU: `python3 scripts/check_starter.py`, `python3 scripts/verify_artifacts.py --checkpoints none`, unit test, e approvazione scritta del budget per singola run.
+   - Ogni run valutata parte da un tag Git `run/<Run ID>` su albero pulito e va registrata in [`LEDGER.md`](LEDGER.md) **anche se fallita o negativa**.
+   - Con WSD, **mai** fermare o fare pruning di una run in base alla plateau loss di Stage 1 (solo su `NaN/inf` o divergenza `≥ 0.05` nats sopra il minimo).
+3. **Storage & Git Hygiene:**
+   - **In Git (`experiments/runs/<Run ID>/`):** solo artefatti leggeri (`metrics.jsonl`, `train.log`, `validation_bs{20,4}.json`, `evaluation.json`, `losses.{png,svg}`, `checkpoint_hashes.txt`, `launch_env.json`, ecc.).
+   - **Fuori da Git (Modal Volume `miniple-workspace` & Google Drive `Big_Files_MiniPLE`):** tutti i `*.pt` e `*.bin`, accompagnati sempre da `README_DRIVE.md` e verifica `sha256sum`.
+   - **Nuovo esperimento:** creare un nuovo dossier `experiments/studies/EXP0X_<NOME>.md` usando la stessa struttura YAML + 7 sezioni e aggiornare la tabella in questo `README.md` e in [`LEDGER.md`](LEDGER.md).

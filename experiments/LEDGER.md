@@ -1,4 +1,22 @@
-# Experiment ledger
+# Experiment Ledger (Registro Cronologico & Analisi Complessiva)
+
+> **Navigazione rapida:** indice unico & regole in [`README.md`](README.md) · dossier dettagliati per studio in [`studies/`](studies/) (`EXP01` → `EXP04`) · proposta fase successiva in [`NEXT_STUDY_LR45_REBALANCE_HPO.md`](NEXT_STUDY_LR45_REBALANCE_HPO.md).
+
+## Executive Summary — Progressione dei Risultati a 3B (Seed `1337`, `NVIDIA A100-SXM4-40GB`)
+
+| Studio | Run Chiave | Tipo | Modifica vs `C0` | Parametri (Muon) | CE `bs=20` | Δ vs `C0` | Δ vs Target `3.008161` | Esito & Dossier |
+|---|---|---|---|---:|---:|---:|---:|---|
+| Controllo | `CD-C0-s1337` | Baseline | Ricetta `v1.0.2` (`ple=64, d_ff=3072, k=1`) | `146.50M` (`87.7M`) | `3.009246` | `0.000000` | `+0.001085` | Controllo 3B ([`EXP01`](studies/EXP01_COOLDOWN_SHAPE.md)) |
+| **EXP01** | `CD-T1-s1337` | Pre-reg (`v1`) | Cooldown `1-sqrt → 0.0` (da `stage1_end.pt`) | `146.50M` (`87.7M`) | `3.007846` | `-0.001401` | `-0.000316` | Inconcludente (`< δ=0.005`) ([`EXP01`](studies/EXP01_COOLDOWN_SHAPE.md)) |
+| **EXP02 (P2)** | `P2-token-freq` | Diagnostico CPU | Analisi frequenze 3B (`3.003B` token) | — | — | — | — | Rarità smentita; `Gini=0.830` ([`EXP02`](studies/EXP02_TOKEN_FREQ_P2.md)) |
+| **EXP03** | `CD-LRk3-s1337` | Pre-reg (`v2`) | Peak LR `k = 3` (`1.8e-3 / 2.4e-3`), **0 overhead** | `146.50M` (`87.7M`) | **`2.989761`** | **`-0.019485`** | `-0.018400` | **Attiva `LR-3` (`7.8×` soglia)** ([`EXP03`](studies/EXP03_LR_PILOT_AND_3B.md)) |
+| **EXP04** | `A2H-3b-s1337` | Esplorativo | `ple=64, d_ff=3584, k=1` (`+13.5%` Muon) | `158.29M` (`99.5M`) | `2.988081` | `-0.021166` | `-0.020081` | Forte guadagno, battuto da `A2W` ([`EXP04`](studies/EXP04_PLE_REBALANCE_HYBRID.md)) |
+| **EXP04** | `A2W-3b-s1337` | Esplorativo | `ple=32, d_ff=4096, k=1` (`+25.6%` Muon) | `150.11M` (`110.2M`) | `2.979916` | `-0.029331` | `-0.028246` | Batte `A2H` con `8.2M` param. in meno ([`EXP04`](studies/EXP04_PLE_REBALANCE_HYBRID.md)) |
+| **EXP04** | **`A2W-LRk3-s1337`** | Esplorativo | **`ple=32, d_ff=4096` + `k = 3`** (`2×2` ibrido) | `150.11M` (`110.2M`) | **`2.965695`** | **`-0.043551`** | **`-0.042466`** | **Best CE & zero-shot (`43.42%`)** ([`EXP04`](studies/EXP04_PLE_REBALANCE_HYBRID.md)) |
+
+---
+
+## Registro Completo di Tutti i Tentativi
 
 Every attempt goes here, including failed pilots, aborted runs and unfavourable seeds. Never delete a row: mark it `aborted` / `invalid` and explain.
 
