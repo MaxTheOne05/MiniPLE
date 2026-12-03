@@ -20,6 +20,13 @@ seed="${SEED:-1337}"
 # Architecture overrides; defaults reproduce C0 (146,496,016 params) with an identical CLI.
 ple_dim="${PLE_DIM:-64}"
 d_ff="${D_FF:-3072}"
+d_model="${D_MODEL:-640}"
+n_heads="${N_HEADS:-8}"
+n_kv_heads="${N_KV_HEADS:-2}"
+n_layers="${N_LAYERS:-18}"
+attention_pattern="${ATTENTION_PATTERN:-}"
+value_residual="${VALUE_RESIDUAL:-0}"
+x0_residual="${X0_RESIDUAL:-0}"
 export OMP_NUM_THREADS="${OMP_NUM_THREADS:-4}"
 export TORCHINDUCTOR_COMPILE_THREADS="${TORCHINDUCTOR_COMPILE_THREADS:-4}"
 export PYTHONUNBUFFERED=1
@@ -75,6 +82,27 @@ if [[ "$ple_dim" != "64" ]]; then
 fi
 if [[ "$d_ff" != "3072" ]]; then
   extra_args+=(--d-ff "$d_ff")
+fi
+if [[ "$d_model" != "640" ]]; then
+  extra_args+=(--d-model "$d_model")
+fi
+if [[ "$n_heads" != "8" ]]; then
+  extra_args+=(--n-heads "$n_heads")
+fi
+if [[ "$n_kv_heads" != "2" ]]; then
+  extra_args+=(--n-kv-heads "$n_kv_heads")
+fi
+if [[ "$n_layers" != "18" ]]; then
+  extra_args+=(--n-layers "$n_layers")
+fi
+if [[ -n "$attention_pattern" ]]; then
+  extra_args+=(--attention-pattern "$attention_pattern")
+fi
+if [[ "$value_residual" == "1" || "$value_residual" == "true" ]]; then
+  extra_args+=(--value-residual)
+fi
+if [[ "$x0_residual" == "1" || "$x0_residual" == "true" ]]; then
+  extra_args+=(--x0-residual)
 fi
 "$python_bin" -u train.py --data-dir "$data_dir" --out-dir "$out_dir" \
   --stage1-tokens "$stage1_tokens" --decay-tokens "$decay_tokens" \
