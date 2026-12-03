@@ -11,7 +11,7 @@ control_ce: 3.5029159561
 best_run: PILOT-A2W-k4-s1337
 best_ce: 3.4939178675
 delta_ce_vs_anchor: -0.0089980886
-cost_usd_metered: 6.52
+cost_usd_metered: 6.33
 verdict: no_3b_promotion_k4_below_threshold_decoupled_and_a2x16_falsified
 raw_runs:
   - experiments/runs/PILOT-A2W-k3-s1337/
@@ -61,7 +61,7 @@ Seguendo la pre-registrazione [`../PROPOSAL_EXP4_TIER3.md`](../PROPOSAL_EXP4_TIE
 | `PILOT-A2X16-k3-s1337` | `16 / 4992 / k=3` | `3.503280` | `3.503281` | **`+0.000364`** | `-0.014112` | `3.8005 → 3.5033` (`-0.2972`) | `0.2300 / 1.2678 / 0.4302` | `0.06012 → 0.06290` | `24.41 GiB` / `0.497 h` |
 
 - **Nessun NaN/inf:** tutte e 5 le run hanno completato i `1,220` step con `0` righe non finite.
-- **Costo totale misurato (`matteologozzi`, Dec 3):** `$6.5180` ephemeral apps (`SMOKE-gpu-4` `$0.0769` + 5 pilot `~$1.29` avg ciascuno) + `$0.3494` volume storage = `$6.8694` metered (`$0.00` net billed con crediti Modal; `~$23.48` crediti residui su `matteologozzi`).
+- **Costo totale misurato (`matteologozzi`, Dec 3, bucket orario chiuso):** `2.895 GPU-h` / **`$6.3267`** ephemeral apps (`SMOKE-gpu-4` `$0.0769` / `0.036 h`, `PILOT-A2W-k3` `$1.2447` / `0.570 h`, `PILOT-A2W-k4` `$1.2353` / `0.565 h`, `PILOT-A2W-k5` `$1.2272` / `0.561 h`, `PILOT-A2W-kM4kA2` `$1.2265` / `0.561 h`, `PILOT-A2X16-k3` `$1.3162` / `0.602 h`) + `$0.3494` volume storage = **`$6.6794`** metered (`$0.00` net billed con crediti Modal; **`~$23.67`** crediti residui su `matteologozzi`).
 
 ## 5. Esito dell'Esperimento
 - **NESSUNA PROMOZIONE A 3B (`#9` NON lanciato):**
@@ -76,7 +76,7 @@ Seguendo la pre-registrazione [`../PROPOSAL_EXP4_TIER3.md`](../PROPOSAL_EXP4_TIE
 
 ## 7. Come Incorporarlo negli Esperimenti Futuri
 1. **Mantenere `A2W` (`ple_dim=32, d_ff=4096`) + `k = 3` (`lr=1.8e-3, muon_lr=2.4e-3`)** come configurazione ibrida di riferimento su `d_model = 640`.
-2. **Prossime priorità sul budget residuo (`~$23.48` su `matteologozzi`):**
+2. **Prossime priorità sul budget residuo (`~$23.67` su `matteologozzi`):**
    - **Tier 2 #4 (`~$3.5`, `1.5 h`):** `A2W-LRk3-1sqrt-s1337` (cooldown `1-sqrt` da `A2W-LRk3-s1337/stage1_end.pt`).
    - **Tier 1 (`~$19.2`–`$20.3`):** conferma multi-seed su `seed = 1338` (`CD-C0-s1338` + `CD-LRk3-s1338` per chiudere `LR-3`, oppure `A2W-LRk3-s1338`).
    - Eventuale esplorazione architetturale futura solo bilanciando `d_model = 768` (`A2M-16`), non espandendo ulteriormente `d_ff` a `d_model = 640`.
