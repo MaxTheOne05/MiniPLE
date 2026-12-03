@@ -1,0 +1,50 @@
+[
+  {
+    "prompt_index": 0,
+    "output": {
+      "prompt": "The primary advantage of learning rate warmup in large language models is",
+      "continuations": [
+        " the ability to handle large volumes of data. As such, when the performance of a large language model is not too good, the learning rate is generally better than the ability to handle large volumes of data in large data models. This is because the large scale models that are currently available today are less accurate and more efficient, since the performance of large models is less than the number of available models.\nOne major benefit of the small scale models that are available today is that they offer a wide range of applications for learning. They can handle vast datasets, and in fact provide a high degree of performance for a large dataset. This can be achieved in"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.2799083359998349,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 457.2925616623133,
+      "tokens_per_second_per_sequence": 457.2925616623133
+    }
+  },
+  {
+    "prompt_index": 1,
+    "output": {
+      "prompt": "Question: Why does water expand when it freezes? Answer:",
+      "continuations": [
+        " Water expands when it freezes because it cools and the wind does not move or move. It is a slow-moving and slow-moving stream, which is caused when the wind's speed and strength become too large or too strong."
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.3197251899998719,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 400.3438077558146,
+      "tokens_per_second_per_sequence": 400.3438077558146
+    }
+  },
+  {
+    "prompt_index": 2,
+    "output": {
+      "prompt": "def binary_search(arr, target):\n",
+      "continuations": [
+        "if the target name is 1 or 2.5 or 1.5, then 2.5 or 1.5 or 0.5.\nif the target is 1 or 2.5 or 1.5, then 2.5 or 1.5 or 2.5."
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.31486835199984853,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 406.5191029426215,
+      "tokens_per_second_per_sequence": 406.5191029426215
+    }
+  }
+]

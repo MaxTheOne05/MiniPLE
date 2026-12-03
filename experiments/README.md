@@ -16,7 +16,8 @@ Ogni dossier in `experiments/studies/` segue una struttura fissa (**YAML frontma
 | **EXP02 (P2)** | Frequenza Token 3B (Check PLE, CPU) | Diagnostico (`<$0.01`) | `P2-token-freq` | — | — | Ipotesi rarità falsificata; `Gini = 0.830` | [`studies/EXP02_TOKEN_FREQ_P2.md`](studies/EXP02_TOKEN_FREQ_P2.md) |
 | **EXP03** | Studio Peak LR (`mini_200m` `k=0.5..3` → 3B) | Pre-registrato (`proposal-v2`) | **`CD-LRk3-s1337`** | **`2.989761`** | **`-0.019485`** | **Attiva `LR-3` (`7.8×` soglia)**, zero overhead | [`studies/EXP03_LR_PILOT_AND_3B.md`](studies/EXP03_LR_PILOT_AND_3B.md) |
 | **EXP04** | Ribilanciamento PLE→MLP (`A2H`, `A2W`) + Ibrido `k=3` | Esplorativo (`2×2`) | **`A2W-LRk3-s1337`** | **`2.965695`** | **`-0.043551`** | **Miglior modello**, 89.2% additivo (s1337) | [`studies/EXP04_PLE_REBALANCE_HYBRID.md`](studies/EXP04_PLE_REBALANCE_HYBRID.md) |
-| **NEXT** | Proposta `k=4/5`, `ple_dim=16`, Optuna & Piano Ablation | Bozza per revisione | — | — | — | In attesa di approvazione budget | [`NEXT_STUDY_LR45_REBALANCE_HPO.md`](NEXT_STUDY_LR45_REBALANCE_HPO.md) |
+| **EXP05** | Tier 3 Frontier Pilots (`mini_200m`: `k=3/4/5`, `kM4kA2`, `A2X16`) | Pre-registrato (`PROPOSAL_EXP4_TIER3`) | `PILOT-A2W-k4-s1337` | `3.493918` *(200M)* | `-0.0090` *(vs A2W-k3)* | **Nessuna promo 3B** (`<0.015`); `k=3` confermato | [`studies/EXP05_TIER3_FRONTIER_PILOTS.md`](studies/EXP05_TIER3_FRONTIER_PILOTS.md) |
+| **NEXT** | Proposta `k=4/5`, `ple_dim=16`, Optuna & Piano Ablation | Bozza per revisione | — | — | — | Tier 1–2 in attesa di approvazione budget | [`NEXT_STUDY_LR45_REBALANCE_HPO.md`](NEXT_STUDY_LR45_REBALANCE_HPO.md) |
 
 ---
 
@@ -30,8 +31,10 @@ experiments/
 │   ├── EXP01_COOLDOWN_SHAPE.md
 │   ├── EXP02_TOKEN_FREQ_P2.md
 │   ├── EXP03_LR_PILOT_AND_3B.md
-│   └── EXP04_PLE_REBALANCE_HYBRID.md
+│   ├── EXP04_PLE_REBALANCE_HYBRID.md
+│   └── EXP05_TIER3_FRONTIER_PILOTS.md
 ├── NEXT_STUDY_LR45_REBALANCE_HPO.md   # Proposta prossima fase: k=4/5, ple=16, Optuna HPO, ablation Tier 1–3
+├── PROPOSAL_EXP4_TIER3.md             # Pre-registrazione Tier 3 frontier pilots (mini_200m)
 ├── runs/<Run ID>/                     # Evidenze leggere grezze per ogni run (25 file: json, log, plot, hash; ZERO .pt/.bin)
 ├── analysis/                          # Dati diagnostici grezzi (es. token_freq_3b.json)
 ├── data_hashes/                       # SHA256 dei corpus ausiliari (es. mini_200m)
