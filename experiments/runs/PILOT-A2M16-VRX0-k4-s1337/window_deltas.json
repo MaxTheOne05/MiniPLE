@@ -1,0 +1,18 @@
+{
+  "run_id": "PILOT-A2M16-VRX0-k4-s1337",
+  "data_subdir": "mini_200m",
+  "benchmarks_skipped": true,
+  "ce_12750": null,
+  "ce_13750": null,
+  "delta_early_12750_to_13750": null,
+  "ce_17250": null,
+  "ce_18310": null,
+  "delta_tail_17250_to_18310": null,
+  "scheduled_validation_points": {
+    "250": 4.280122518539429,
+    "500": 3.907185062766075,
+    "750": 3.730209395289421,
+    "1000": 3.5626698434352875,
+    "1220": 3.441114105284214
+  }
+}

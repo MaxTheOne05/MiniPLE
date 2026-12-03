@@ -1,0 +1,50 @@
+[
+  {
+    "prompt_index": 0,
+    "output": {
+      "prompt": "The primary advantage of learning rate warmup in large language models is",
+      "continuations": [
+        " the ability to adapt to changing language usage. This makes it suitable for the development of complex models, where the use of a large amount of language has a significant impact on the learning rate of the model and their application to new language models. The advantage of this technique is that it can be adapted to different language models. However, in the context of language model development, the ability to adapt to language change is also important.\nThe advantage of this technique is that it is simple to integrate and adapt to new language models, making it particularly suitable for the context of language model development. This makes it ideal for applications where the ability to adapt depends"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.23306358599984378,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 549.2063440579078,
+      "tokens_per_second_per_sequence": 549.2063440579078
+    }
+  },
+  {
+    "prompt_index": 1,
+    "output": {
+      "prompt": "Question: Why does water expand when it freezes? Answer:",
+      "continuations": [
+        " Water expands when it freezes because it cools because it is denser in the lower part of its body.\n\nQuestion: Can water expand when it freezes? Answer: Yes, water expands when it freezes because it has a large body of water.\n\nQuestion: True or False: Water expands when it freezes because it has a large body of water. Answer: True. Water expands when it freezes because it has a large body of water.\n\nQuestion: What happens to water after it freezes? Answer: Water expands when it freezes because it is denser in the lower part of its body.\n\nQuestion: How long does a water change during a time of extreme water"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.24459999600003357,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 523.3033609697296,
+      "tokens_per_second_per_sequence": 523.3033609697296
+    }
+  },
+  {
+    "prompt_index": 2,
+    "output": {
+      "prompt": "def binary_search(arr, target):\n",
+      "continuations": [
+        "To test whether the system's performance and performance are optimal when testing the hypothesis that the model's model's model will fail. To test whether the prediction model's model's performance will fail in the worst-case scenario, a series of tests will be done that test both hypotheses (i.e., the model's model's prediction will fail if it is correct) and the model's prediction will fail if it fails. We also assume that the prediction model will fail in the worst-case scenario.\nThe model's prediction accuracy is tested by testing two hypotheses that are independent of the model's predictions and the predictions of the predictions. The model's prediction accuracy"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.2556607100000292,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 500.6635552251473,
+      "tokens_per_second_per_sequence": 500.6635552251473
+    }
+  }
+]
