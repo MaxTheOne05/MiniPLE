@@ -1,0 +1,50 @@
+[
+  {
+    "prompt_index": 0,
+    "output": {
+      "prompt": "The primary advantage of learning rate warmup in large language models is",
+      "continuations": [
+        " the ability to make predictions. This feature is particularly important in many languages due to the large language models that are typically used in the literature. The goal is to learn from and apply some basic principles and techniques of a given language. It is important to have the appropriate training and resources to learn the languages of the language and to learn from and apply them to real-world situations. This training helps to understand and apply concepts learned by the students in a wide range of situations.\nThere are various ways to learn new languages and learn from each other. It is recommended to have the same approach to learn the languages of each language. For example, in"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.28566809700032536,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 448.07243561346723,
+      "tokens_per_second_per_sequence": 448.07243561346723
+    }
+  },
+  {
+    "prompt_index": 1,
+    "output": {
+      "prompt": "Question: Why does water expand when it freezes? Answer:",
+      "continuations": [
+        " Water expands when it freezes because it cools and forms ice.\n\nQuestion: How does the water level of the ice help in freezing? Answer: The water level of the ice helps the ice absorb water when the ice freezes.\n\nQuestion: What are two examples of freezing types mentioned in the text? Answer: Ice and ice can be freezing in the freezing state of freezing.\n\nQuestion: True or False: The text mentions that ice is freezing. Answer: True. The text mentions that ice is freezing because it absorbs water from the ice.\n\nQuestion: Which of the following best describes the role of the ice in freezing?  \nA) It is"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.27660482100009176,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 462.7540457798367,
+      "tokens_per_second_per_sequence": 462.7540457798367
+    }
+  },
+  {
+    "prompt_index": 2,
+    "output": {
+      "prompt": "def binary_search(arr, target):\n",
+      "continuations": [
+        "si = $($($($($($($($($$($$($$($$$($$$$$($$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.28865186700022605,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 443.4407486437625,
+      "tokens_per_second_per_sequence": 443.4407486437625
+    }
+  }
+]

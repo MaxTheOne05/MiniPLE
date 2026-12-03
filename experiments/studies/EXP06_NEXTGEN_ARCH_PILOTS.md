@@ -1,0 +1,78 @@
+---
+experiment_id: EXP06
+title: "Next-Gen Track A Architecture Pilots on mini_200m (VR+X0, Width A2M-32/16 vs Depth A2D-32)"
+status: complete_winner_selected_pending_k_bracket
+registration: pre-registered (experiments/PROPOSAL_EXP6_NEXTGEN_ARCH.md, commit 8c15900)
+track: Track A (mini_200m proxy, 199,884,800 tokens; ±10% param band 131.85M–161.15M)
+hardware: "NVIDIA A100-SXM4-40GB (Modal, matteologozzi)"
+seed: [1337]
+control_run: PILOT-A2W-k4-s1337
+control_ce: 3.4939178675
+best_run: PILOT-A2M32-VRX0-k4-s1337
+best_ce: 3.4402860552
+delta_ce_vs_anchor: -0.0536318123
+cost_usd_metered: 6.78
+verdict: a2m32_vrx0_wins_decisively_bracket_k3_k5_next
+raw_runs:
+  - experiments/runs/PILOT-A2W-k3p5-s1337/
+  - experiments/runs/PILOT-A2W-VRX0-k4-s1337/
+  - experiments/runs/PILOT-A2M32-VRX0-k4-s1337/
+  - experiments/runs/PILOT-A2M16-VRX0-k4-s1337/
+  - experiments/runs/PILOT-A2D32-VRX0-k4-s1337/
+full_report: experiments/PROPOSAL_EXP6_NEXTGEN_ARCH.md
+---
+
+# EXP06 — Next-Gen Track A Architecture Pilots su `mini_200m` (`VR+X0`, `A2M-32/16` vs `A2D-32`)
+
+## 1. Cosa Abbiamo Fatto
+Seguendo la pre-registrazione [`../PROPOSAL_EXP6_NEXTGEN_ARCH.md`](../PROPOSAL_EXP6_NEXTGEN_ARCH.md) (commit `8c15900`, dopo preflight GPU `74/74` PASS `SMOKE-gpu-6` `ap-NPEo01q33pWYBM4RIYLDue`), abbiamo eseguito **5 pilot deterministici** su `mini_200m` (`199,884,800` token, `1,220` step, `20×4`, `seed = 1337`, `--skip-benchmarks`, `matteologozzi` `A100-40GB`):
+- **`PILOT-A2W-k3p5-s1337`**: `A2W` (`18/640/8/2/4096/32`) a `k=3.5` (`lr=2.1e-3, muon_lr=2.8e-3`).
+- **`PILOT-A2W-VRX0-k4-s1337`**: `A2W` + `--value-residual --x0-residual` (`+53` scalari 1D, `150,108,165` param.) a `k=4` (`2.4e-3 / 3.2e-3`).
+- **`PILOT-A2M32-VRX0-k4-s1337`**: **`A2M-32`** (`L=18, D=768, H=12, KV=3, d_ff=3200, ple=32` + `VR+X0`, `160,429,133` param., `+9.51%` tot., `+32.61%` Muon) a `k=4`.
+- **`PILOT-A2M16-VRX0-k4-s1337`**: **`A2M-16`** (`L=18, D=768, H=12, KV=3, d_ff=3584, ple=16` + `VR+X0`, `160,944,941` param., `+9.86%` tot., `+43.95%` Muon) a `k=4`.
+- **`PILOT-A2D32-VRX0-k4-s1337`**: **`A2D-32`** (`L=23, D=640, H=10, KV=2, d_ff=3072, ple=32` + `VR+X0`, `159,600,906` param., `+8.95%` tot., `+30.46%` Muon) a `k=4`.
+
+*(Nota di protocollo: le CE su `mini_200m` non si confrontano mai direttamente con le run da 3B.)*
+
+## 2. Ipotesi & Risultati Attesi
+- **`k=3.5` vs `k=4`:** verificare se la curva tra `k=3` (`3.502916`) e `k=4` (`3.493918`) ha un minimo intermedio.
+- **`VR+X0` (`+53` scalari):** aggiungere `v0` value-residual mixing (ResFormer) e `x0` residual anchoring (modded-nanogpt) migliora il flusso del gradiente e riduce la CE a parità di parametri/FLOPs.
+- **Width (`A2M-32/16`, `D=768`) vs Depth (`A2D-32`, `L=23`):** espandere `d_model` (attenzione + residual stream + embedding + MLP bilanciato) supera l'espansione di sola profondità o di solo `d_ff`.
+
+## 3. Dati Grezzi
+- Pre-registrazione: [`../PROPOSAL_EXP6_NEXTGEN_ARCH.md`](../PROPOSAL_EXP6_NEXTGEN_ARCH.md)
+- Artefatti leggeri (`23` file per run, zero `.pt`):
+  - [`../runs/PILOT-A2W-k3p5-s1337/`](../runs/PILOT-A2W-k3p5-s1337/)
+  - [`../runs/PILOT-A2W-VRX0-k4-s1337/`](../runs/PILOT-A2W-VRX0-k4-s1337/)
+  - [`../runs/PILOT-A2M32-VRX0-k4-s1337/`](../runs/PILOT-A2M32-VRX0-k4-s1337/)
+  - [`../runs/PILOT-A2M16-VRX0-k4-s1337/`](../runs/PILOT-A2M16-VRX0-k4-s1337/)
+  - [`../runs/PILOT-A2D32-VRX0-k4-s1337/`](../runs/PILOT-A2D32-VRX0-k4-s1337/)
+- Ancore `mini_200m` precedenti: `PILOT-A2W-k4-s1337` (`3.493918`), `PILOT-A2W-k3-s1337` (`3.502916`), `PILOT-LR-k3-s1337` (`3.517392`).
+
+## 4. Analisi dei Dati
+
+| Run ID | **CE `bs=20`** | **CE `bs=4`** | **Δ vs `A2W-k4`** | **Δ vs `A2W-k3`** | **Δ vs `C0-k3`** | Cooldown (`s750 → s1220`) | `grad_norm` (`>100` med/p99/max) | `muon_w_rms` (`s854→s1220`) | VRAM / Wall |
+|---|---:|---:|---:|---:|---:|---:|---|---:|---:|
+| `PILOT-A2W-k4-s1337` *(ancora)* | `3.493918` | `3.493891` | `0.000000` | `-0.008998` | `-0.023474` | `3.7912 → 3.4939` (`-0.2973`) | `0.2237 / 0.3455 / 0.3750` | `0.07596 → 0.07886` | `21.88 GiB` / `27.56 m` |
+| `PILOT-A2W-k3p5-s1337` | `3.496597` | `3.496571` | `+0.002680` | `-0.006319` | `-0.020795` | `3.7987 → 3.4966` (`-0.3021`) | `0.2255 / 0.4110 / 0.4745` | `0.06815 → 0.07099` | `21.88 GiB` / `26.39 m` |
+| `PILOT-A2W-VRX0-k4-s1337` | `3.468622` | `3.468601` | **`-0.025296`** | `-0.034294` | `-0.048770` | `3.7613 → 3.4686` (`-0.2927`) | `0.1651 / 0.3367 / 0.3996` | `0.07602 → 0.07889` | `22.88 GiB` / `28.66 m` |
+| **`PILOT-A2M32-VRX0-k4-s1337`** | **`3.440286`** | **`3.440285`** | **`-0.053632`** | **`-0.062630`** | **`-0.077106`** | `3.7235 → 3.4403` (`-0.2833`) | **`0.1553 / 0.2789 / 0.3453`** | `0.07444 → 0.07725` | `23.30 GiB` / `31.42 m` |
+| `PILOT-A2M16-VRX0-k4-s1337` | `3.441114` | `3.441143` | `-0.052804` | `-0.061802` | `-0.076278` | `3.7302 → 3.4411` (`-0.2891`) | `0.1569 / 0.3707 / 0.3857` | `0.07485 → 0.07769` | `24.26 GiB` / `32.06 m` |
+| `PILOT-A2D32-VRX0-k4-s1337` | `3.454007` | `3.454045` | `-0.039911` | `-0.048909` | `-0.063385` | `3.7391 → 3.4540` (`-0.2851`) | `0.1505 / 0.3652 / 0.4021` | `0.07526 → 0.07812` | `25.81 GiB` / `34.22 m` |
+
+- **Nessun NaN/inf:** tutte e 5 le run hanno completato i `1,220` step con `0` righe non finite.
+- **Costo stimato `EXP06` (`matteologozzi`, Dec 3, in attesa chiusura bucket 16:00 CET):** `~$6.7822` ephemeral apps across failed/passed `smoke_check_gpu` + 5 pilot (`~$13.11` apps / `$13.46` metered cumulativi Dec 2026 su `matteologozzi`, **`~$16.89`** crediti residui).
+
+## 5. Esito dell'Esperimento
+- **VITTORIA NETTA DI `A2M32-VRX0` (`CE = 3.440286`):**
+  1. **`VR+X0` (`+53` scalari 1D):** da solo guadagna **`-0.025296` nats** su `A2W-k4` (`3.493918 → 3.468622`) e taglia la mediana di `grad_norm` (`>100`) del **`26%`** (`0.2237 → 0.1651`).
+  2. **Width (`A2M-32`, `D=768, L=18`) batte Depth (`A2D-32`) e `ple_dim=16` (`A2M-16`):** `PILOT-A2M32-VRX0-k4-s1337` raggiunge **`3.440286`** (**`-0.053632`** vs `A2W-k4`, **`-0.077106`** vs `PILOT-LR-k3`), battendo `A2D32` (`3.454007`) di `-0.013721` nats e `A2M16` (`3.441114`) di `-0.000828` nats con `~10M` parametri Muon in meno (`116.34M` vs `126.30M`), wall-time più rapido (`31.42 m` vs `32.06 m`), VRAM più bassa (`23.30 GiB` vs `24.26 GiB`) e `grad_norm` più pulito (`med 0.1553, max 0.3453`).
+  3. **`k=3.5` vs `k=4` su `A2W`:** `k=3.5` (`3.496597`) è `+0.002680` peggiore di `k=4` (`3.493918`).
+
+## 6. Cosa Abbiamo Imparato
+1. **`value_residual` + `x0_residual` a ~zero parametri (`+53` scalari) sono un moltiplicatore strutturale enorme** sia sulla CE (`-0.0253` nats) sia sulla stabilità dei gradienti (`-26%` `grad_norm` mediano).
+2. **Allargare `d_model = 768` (`A2M-32`) sblocca la saturazione vista a `d_model = 640`:** potenziare contemporaneamente attenzione (`12` head, `3` KV), residual stream, embedding e MLP (`3200`) batte l'aumento di profondità (`L=23`) e conferma che `ple_dim = 32` è preferibile a `ple_dim = 16`.
+
+## 7. Come Incorporarlo negli Esperimenti Futuri
+1. **Calibrazione `k` su `A2M32-VRX0` (prossimo passo immediato, `~$2.75`):** lanciare `PILOT-A2M32-VRX0-k3-s1337` e `PILOT-A2M32-VRX0-k5-s1337` su `mini_200m` per chiudere la curva `k ∈ {3, 4, 5}` su `D=768` prima di fissare l'LR per la run da 3B.
+2. **Run completa 3B (`~$12.1`):** lanciare `A2M32-VRX0` da zero a 3B token con l'LR ottimale scontato d'orizzonte sui `~$14.1` crediti residui di `matteologozzi` (dopo i 2 pilot `k=3, 5`).

@@ -1,0 +1,50 @@
+[
+  {
+    "prompt_index": 0,
+    "output": {
+      "prompt": "The primary advantage of learning rate warmup in large language models is",
+      "continuations": [
+        " the ability to achieve a significant increase in the number of speakers with a strong initial knowledge base. The goal of this study was to determine the relative increase of the percentage of speakers that speak at a consistent initial level on the language model. In this task, participants were asked to describe the speakers in different environments and to determine the relative changes in the frequency of speakers. The relative increase in the percentage of speakers who had a high initial knowledge base was defined as the difference between the percentage of speakers who spoke at a consistent initial level on the language model and those who spoke at a higher level. In contrast, participants who had a high initial knowledge"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.4437534180001421,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 288.4484824406671,
+      "tokens_per_second_per_sequence": 288.4484824406671
+    }
+  },
+  {
+    "prompt_index": 1,
+    "output": {
+      "prompt": "Question: Why does water expand when it freezes? Answer:",
+      "continuations": [
+        " Because water expands when it freezes because it freezes because the ice does not have a strong force to expand.\n\nQuestion: What is the purpose of the video in the text? Answer: The purpose of the video is to explore the concept of the \"fragrance\" of water and to explore the topic of water expansion and how it relates to the world of nature.\n\nQuestion: True or false: The video suggests that the amount of water that remains in the water is equal to the quantity of water in the body. Answer: False. The video states that water in the body is not exactly equal to the quantity of water in the body because"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.34121000700042714,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 375.13553932736727,
+      "tokens_per_second_per_sequence": 375.13553932736727
+    }
+  },
+  {
+    "prompt_index": 2,
+    "output": {
+      "prompt": "def binary_search(arr, target):\n",
+      "continuations": [
+        "def del = search(arr, target):\ndef search(\"test\")\ndef search(arr, target):\ndef search(\"test\", target):\ndef del = search(arr, target):\ndef search('test'); target:\ndef search(\"test\")\ndef search(\"test\", target):\ndef search(\"test\", target):\ndef search(arr, target):\ndef search(\"test\", target):\ndef search(\"test\", target):\ndef search(\"test\", target):\ndef search(\"test\", target):\ndef search(\"test\", target):\ndef search(\"test\", target):\ndef search(\"test\", target):\ndef search(\"test\", target):\n"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.3376935199999025,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 379.0419194304853,
+      "tokens_per_second_per_sequence": 379.0419194304853
+    }
+  }
+]
