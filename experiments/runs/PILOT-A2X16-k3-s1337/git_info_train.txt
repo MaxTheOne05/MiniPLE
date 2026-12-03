@@ -1,0 +1,4 @@
+requested_ref=run/PILOT-A2X16-k3-s1337
+resolved_sha=354e9e783994cfb9958827e95b276aa45e24fa66
+utc=2026-12-03T11:52:24.681813+00:00
+run/PILOT-A2W-k3-s1337

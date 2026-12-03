@@ -1,0 +1,50 @@
+[
+  {
+    "prompt_index": 0,
+    "output": {
+      "prompt": "The primary advantage of learning rate warmup in large language models is",
+      "continuations": [
+        " the ability to recognize and use the model's strengths, such as the use of the model's ability to recognize and use the model's strengths. These traits are crucial for learning the model's strengths and limitations, including how the model's strengths are assessed.\n\nThe primary advantage of learning rate warmup is its ability to learn complex mathematical patterns, such as the ability to recognize and use the model's strengths in the given language, such as using the model's ability to recognize and use the model's strengths. By using this model's strengths, the model gains insights into the underlying concepts, including their use of the model's strengths and limitations.\n\n"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.2908738800001629,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 440.0532629465675,
+      "tokens_per_second_per_sequence": 440.0532629465675
+    }
+  },
+  {
+    "prompt_index": 1,
+    "output": {
+      "prompt": "Question: Why does water expand when it freezes? Answer:",
+      "continuations": [
+        " Water expands when it freezes because it has a constant pressure difference from the surrounding water, allowing water to move freely. The pressure difference causes water to compress when it freezes, which results in increased water being forced to move, thus increasing the volume of water to move more freely.\n\nQuestion: What is the primary reason water expand may not cause water to expand when it freezes? Answer: The primary reason water expands is because it does not allow water to move freely because it has a constant pressure difference from the surrounding water, allowing it to move freely.\n\nQuestion: How does the pressure difference between the two water types compare to the volume of water that"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.3152008829999886,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 406.0902329388609,
+      "tokens_per_second_per_sequence": 406.0902329388609
+    }
+  },
+  {
+    "prompt_index": 2,
+    "output": {
+      "prompt": "def binary_search(arr, target):\n",
+      "continuations": [
+        "$ b $ b $ b $ b $ b $ b $ b $ b $ c $ c $ b $ c $ c $ b $ c $ b $ b $ c $ c $  c $ b $ b $ c $ b $ a $ b $ b $ b $ c $ c $ b $ c $  c $ c $ $ c $ b $ b $ c $  $ b $ $ c $ $ b $ c $ $ $ c $$ $ c $  $ b $ c $ b $ $ c $ $  $ $ b $ c $  $ c $ $  $ $ a"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.32047737399989273,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 399.4041713535847,
+      "tokens_per_second_per_sequence": 399.4041713535847
+    }
+  }
+]
