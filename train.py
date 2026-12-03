@@ -22,6 +22,7 @@ from model import (
     TRACK_A_MAX_PARAMETERS,
     TRACK_A_MIN_PARAMETERS,
     check_track_a_parameter_band,
+    default_attention_pattern,
 )
 from muon import MuonAdamW
 from sampled_softmax import CandidateBuilder, pr360_candidate_count, schedule_transitions
@@ -167,6 +168,16 @@ def parse_args():
     p.add_argument("--seq-len", type=int, default=2048)
     p.add_argument("--d-ff", type=int, default=3072)
     p.add_argument("--ple-dim", type=int, default=64)
+    p.add_argument("--d-model", type=int, default=640)
+    p.add_argument("--n-heads", type=int, default=8)
+    p.add_argument("--n-kv-heads", type=int, default=2)
+    p.add_argument("--n-layers", type=int, default=18)
+    p.add_argument("--attention-pattern", default="",
+                   help="Layer layout of L/G; empty uses default_attention_pattern(n_layers)")
+    p.add_argument("--value-residual", action="store_true",
+                   help="Mix layer-0 V into subsequent layers (ResFormer value residual)")
+    p.add_argument("--x0-residual", action="store_true",
+                   help="Mix scaled initial embedding x0 into each block entry")
 
     # Muon hidden matrices and auxiliary AdamW use independent peak rates.
     p.add_argument("--lr", type=float, default=6e-4)
@@ -534,9 +545,11 @@ def main():
         print(f"Prepared data and frozen validation/tokenizer verified: {args.data_dir}")
         return
     for name in ("micro_batch", "grad_accum", "seq_len", "eval_sequences",
-                 "log_interval", "ce_chunk_size", "d_ff", "ple_dim"):
+                 "log_interval", "ce_chunk_size", "d_ff", "ple_dim",
+                 "d_model", "n_heads", "n_kv_heads", "n_layers"):
         if getattr(args, name) <= 0:
             raise ValueError(f"--{name.replace('_', '-')} must be positive")
+    attention_pattern = args.attention_pattern or default_attention_pattern(args.n_layers)
     args.out_dir.mkdir(parents=True, exist_ok=True)
 
     random.seed(args.seed)
@@ -571,18 +584,39 @@ def main():
         cfg = MiniPLEConfig.from_checkpoint(ckpt["model_config"])
         if cfg.vocab_size != vocab_size or cfg.max_seq_len != args.seq_len:
             raise ValueError("Resume vocabulary/context mismatch; keep data and --seq-len unchanged")
-        for attr, flag in (("d_ff", "--d-ff"), ("ple_dim", "--ple-dim")):
+        for attr, flag in (
+            ("d_ff", "--d-ff"),
+            ("ple_dim", "--ple-dim"),
+            ("d_model", "--d-model"),
+            ("n_heads", "--n-heads"),
+            ("n_kv_heads", "--n-kv-heads"),
+            ("n_layers", "--n-layers"),
+            ("value_residual", "--value-residual"),
+            ("x0_residual", "--x0-residual"),
+        ):
             if getattr(cfg, attr) != getattr(args, attr):
                 raise ValueError(
                     f"Resume architecture mismatch for {flag}: "
                     f"checkpoint={getattr(cfg, attr)!r}, current={getattr(args, attr)!r}"
                 )
+        if cfg.attention_pattern != attention_pattern:
+            raise ValueError(
+                f"Resume architecture mismatch for --attention-pattern: "
+                f"checkpoint={cfg.attention_pattern!r}, current={attention_pattern!r}"
+            )
     else:
         cfg = MiniPLEConfig(
             vocab_size=vocab_size,
             max_seq_len=args.seq_len,
+            n_layers=args.n_layers,
+            d_model=args.d_model,
             d_ff=args.d_ff,
+            n_heads=args.n_heads,
+            n_kv_heads=args.n_kv_heads,
+            attention_pattern=attention_pattern,
             ple_dim=args.ple_dim,
+            value_residual=args.value_residual,
+            x0_residual=args.x0_residual,
         )
     cfg.attn_backend = args.attn
     cfg.loss_backend = args.loss_backend
