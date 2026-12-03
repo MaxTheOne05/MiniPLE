@@ -1,0 +1,50 @@
+[
+  {
+    "prompt_index": 0,
+    "output": {
+      "prompt": "The primary advantage of learning rate warmup in large language models is",
+      "continuations": [
+        " the ability to read and write in both spoken and written words at the pace of human cognitive development, according to Professor Robert L. Buchanan and Professor Dr. Robert H. C. Gurchen from the University of California, Berkeley. While this capability is not sufficient for large language models, it is not an advantage over other models.\nIn addition to the advantage of learning speed, the advantages of higher speed and more flexible models (as a general rule) are also important. For example, in a large language model such as the Cognacs, which has been shown to improve the performance of the language, the C"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.34743289800007915,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 368.4164646952081,
+      "tokens_per_second_per_sequence": 368.4164646952081
+    }
+  },
+  {
+    "prompt_index": 1,
+    "output": {
+      "prompt": "Question: Why does water expand when it freezes? Answer:",
+      "continuations": [
+        " Because when it freezes, water expands because it is warmer.\n\nQuestion: Which of the following best explains the difference between the two terms in the text? \nA) Water expands only when it freezes.\nB) Water expands when it freezes.\nC) Water expands when it freezes.\nD) Water expands only when it freezes. Answer: C) Water expands when it freezes.\n\nQuestion: What is the primary difference between the term \"Water\" and \"Water\" in terms of its application? Answer: Water has a lower application than \"Water\" because it is a water-resistant substance, whereas \"Water\" refers to a water-resistant substance."
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.29189493600006244,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 438.51394530521287,
+      "tokens_per_second_per_sequence": 438.51394530521287
+    }
+  },
+  {
+    "prompt_index": 2,
+    "output": {
+      "prompt": "def binary_search(arr, target):\n",
+      "continuations": [
+        "def 1 - 0\ndef 1 - 1\ndef 1-0\ndef 1 - 1\ndef 1 - 1\ndef 1-1 - 1\ndef 1-1 - 1\ndef 1-1 - 1\ndef 1-1 - 1\ndef 1-1 - 1\ndef 1-1 - 1\ndef 1-1 - 1\ndef 1-1 - 1\ndef 1-1 - 1\ndef 1-1 - 1\ndef 1-"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.3051941299995633,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 419.4051831867905,
+      "tokens_per_second_per_sequence": 419.4051831867905
+    }
+  }
+]
