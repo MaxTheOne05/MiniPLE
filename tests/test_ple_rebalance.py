@@ -26,6 +26,7 @@ from model import (  # noqa: E402
     TRACK_A_MIN_PARAMETERS,
     check_track_a_parameter_band,
 )
+from muon import MuonAdamW  # noqa: E402
 import analyze_token_freq  # noqa: E402
 import check_cooldown_branch  # noqa: E402
 
@@ -252,6 +253,74 @@ class TokenFreqAnalysisTests(unittest.TestCase):
             self.assertGreater(stats["gini"], 0.9)
             self.assertLessEqual(stats["gini"], 1.0)
             self.assertEqual(val_sha, hashlib.sha256((d / "val_l2.bin").read_bytes()).hexdigest())
+
+
+class Tier3FrontierConfigTests(unittest.TestCase):
+    def test_a2x16max_parameter_count_band_and_mlp_shapes(self):
+        cfg = MiniPLEConfig(
+            vocab_size=32768,
+            max_seq_len=64,
+            ple_dim=16,
+            d_ff=4992,
+            attn_backend="sdpa",
+            loss_backend="chunked",
+        )
+        with torch.device("meta"):
+            model = MiniPLE(cfg)
+        n_params = model.num_parameters()
+        self.assertEqual(n_params, 160_761_520)
+        self.assertLessEqual(n_params, TRACK_A_MAX_PARAMETERS)
+        check_track_a_parameter_band(n_params)
+
+        state = dict(model.named_parameters())
+        self.assertEqual(tuple(state["blocks.0.mlp.fc1.weight"].shape), (4992, 640))
+        self.assertEqual(tuple(state["blocks.0.mlp.fc2.weight"].shape), (640, 4992))
+
+        opt = MuonAdamW(
+            model,
+            lr=1.8e-3,
+            muon_lr=2.4e-3,
+            weight_decay=0.1,
+            betas=(0.9, 0.95),
+            compile_ns=False,
+        )
+        muon_group, adamw_group = opt.param_groups
+        muon_params = sum(p.numel() for p in muon_group["params"])
+        adamw_params = sum(p.numel() for p in adamw_group["params"])
+        self.assertEqual(muon_params, 130_314_240)
+        self.assertEqual(adamw_params, 30_447_280)
+        self.assertEqual(muon_params + adamw_params, 160_761_520)
+
+    def test_decoupled_lr_param_groups_separated(self):
+        cfg = MiniPLEConfig(
+            vocab_size=32768,
+            max_seq_len=64,
+            ple_dim=32,
+            d_ff=4096,
+            attn_backend="sdpa",
+            loss_backend="chunked",
+        )
+        with torch.device("meta"):
+            model = MiniPLE(cfg)
+        opt = MuonAdamW(
+            model,
+            lr=1.2e-3,
+            muon_lr=3.2e-3,
+            weight_decay=0.1,
+            betas=(0.9, 0.95),
+            compile_ns=False,
+        )
+        muon_group, adamw_group = opt.param_groups
+        self.assertEqual(muon_group["kind"], "muon")
+        self.assertEqual(muon_group["lr"], 3.2e-3)
+        self.assertEqual(muon_group["initial_lr"], 3.2e-3)
+        self.assertEqual(muon_group["weight_decay"], 0.1)
+        self.assertEqual(adamw_group["kind"], "adamw")
+        self.assertEqual(adamw_group["lr"], 1.2e-3)
+        self.assertEqual(adamw_group["initial_lr"], 1.2e-3)
+        self.assertEqual(adamw_group["weight_decay"], 0.0)
+        self.assertIn("blocks.0.mlp.fc1.weight", muon_group["param_names"])
+        self.assertIn("ple_embedding.weight", adamw_group["param_names"])
 
 
 if __name__ == "__main__":
