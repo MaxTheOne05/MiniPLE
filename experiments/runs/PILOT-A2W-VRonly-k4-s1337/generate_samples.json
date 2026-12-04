@@ -1,0 +1,50 @@
+[
+  {
+    "prompt_index": 0,
+    "output": {
+      "prompt": "The primary advantage of learning rate warmup in large language models is",
+      "continuations": [
+        " the ability to recognize and learn from each other. As language scientists, the ability to recognize and understand language is one of the most powerful tools in scientific and engineering literature. In the current technology world, language learning (or other) is one of the oldest and most widely used tools in the field of linguistics. It is a new field of study in language learning that aims to develop language learning techniques to support both the recognition and the understanding of other languages and to improve the understanding of other languages. A major obstacle in the field of linguistics is the lack of a unified approach that allows language scientists to work efficiently in their fields. As"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.2743031689999498,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 466.6369712995311,
+      "tokens_per_second_per_sequence": 466.6369712995311
+    }
+  },
+  {
+    "prompt_index": 1,
+    "output": {
+      "prompt": "Question: Why does water expand when it freezes? Answer:",
+      "continuations": [
+        " Water expands because it has a high viscosity, which is an extremely viscous medium that does not freeze, making it suitable for use in the water industry.\n\nQuestion: What is the typical operating range of water heaters in their production units? Answer: The typical operating range of water heaters in their production units is 100,000 square meters.\n\nQuestion: What is the recommended operating range for water heaters in their production units? Answer: The recommended operating range of water heaters in their production units is 0,000 square meters.\n\nQuestion: Which of the following best describes the function of a water heater?  \nA) To heat"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.3522765749999053,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 363.3508699805953,
+      "tokens_per_second_per_sequence": 363.3508699805953
+    }
+  },
+  {
+    "prompt_index": 2,
+    "output": {
+      "prompt": "def binary_search(arr, target):\n",
+      "continuations": [
+        "#: <default:> (default)  \ndefault: The following options apply:\ndefault: The default is the default:  \ndefault: The default is the default 3 (if specified)  \ndefault: The default is the default 3 (if specified)  \ndefault: The default is the default 3 (if specified)  \ndefault: The default is the default 3 (if specified)  \ndefault: The default is the default 3 (if specified)  \ndefault: The default 3 (if specified)  \ndefault:"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.29114452599992546,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 439.6441923831079,
+      "tokens_per_second_per_sequence": 439.6441923831079
+    }
+  }
+]
