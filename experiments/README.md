@@ -19,6 +19,8 @@ Ogni dossier in `experiments/studies/` segue una struttura fissa (**YAML frontma
 | **EXP05** | Tier 3 Frontier Pilots (`mini_200m`: `k=3/4/5`, `kM4kA2`, `A2X16`) | Pre-registrato (`PROPOSAL_EXP4_TIER3`) | `PILOT-A2W-k4-s1337` | `3.493918` *(200M)* | `-0.0090` *(vs A2W-k3)* | **Nessuna promo 3B** (`<0.015`); `k=3` confermato | [`studies/EXP05_TIER3_FRONTIER_PILOTS.md`](studies/EXP05_TIER3_FRONTIER_PILOTS.md) |
 | **EXP06** | Next-Gen Arch (`mini_200m`: `VR+X0`, `A2M-32/16` vs `A2D-32`) | Pre-registrato (`PROPOSAL_EXP6_NEXTGEN_ARCH`) | **`PILOT-A2M32-VRX0-k4-s1337`** | **`3.440286`** *(200M)* | **`-0.0536`** *(vs A2W-k4)* | **`A2M32-VRX0` vince**; bracket `k=3,5` poi 3B | [`studies/EXP06_NEXTGEN_ARCH_PILOTS.md`](studies/EXP06_NEXTGEN_ARCH_PILOTS.md) |
 | **EXP07** | Flagship 3B (`D=768, VR+X0, k=3.5`) | Promosso da `EXP06` | **`A2M32-VRX0-LRk3p5-s1337`** | **`2.919950`** | **`-0.089296`** | **Record assoluto** (PPL `18.540`, HellaSwag `36.07%`) | [`studies/EXP07_A2M32_VRX0_3B.md`](studies/EXP07_A2M32_VRX0_3B.md) |
+| **EXP07B** | Dissezione Causale `VR` vs `X0` & Anatomia 18L | Causale (`EXP06/07`) | `PILOT-A2W-VRonly-k4-s1337` | `3.480639` *(200M)* | `-0.013279` *(vs A2W-k4)* | **`VR` = 52.49%** + 100% stabilità `grad_norm`; `X0` = 47.51% | [`studies/EXP07B_VR_VS_X0_MECHANISM.md`](studies/EXP07B_VR_VS_X0_MECHANISM.md) |
+| **EXP08** | Proposta Formale: `A2M32-v2` + Cooldown Intelligente | Proposta (`Road to 0.10 nats`) | — | — | — | Target **`CE ≤ 2.909246`** (`≥ 0.1000` nats vs `C0`) | [`PROPOSAL_EXP8_ROAD_TO_010_NATS.md`](PROPOSAL_EXP8_ROAD_TO_010_NATS.md) |
 | **NEXT** | Proposta `k=4/5`, `ple_dim=16`, Optuna & Piano Ablation | Bozza per revisione | — | — | — | Tier 1–2 in attesa di approvazione budget | [`NEXT_STUDY_LR45_REBALANCE_HPO.md`](NEXT_STUDY_LR45_REBALANCE_HPO.md) |
 
 ---
@@ -36,10 +38,12 @@ experiments/
 │   ├── EXP04_PLE_REBALANCE_HYBRID.md
 │   ├── EXP05_TIER3_FRONTIER_PILOTS.md
 │   ├── EXP06_NEXTGEN_ARCH_PILOTS.md
-│   └── EXP07_A2M32_VRX0_3B.md
+│   ├── EXP07_A2M32_VRX0_3B.md
+│   └── EXP07B_VR_VS_X0_MECHANISM.md
 ├── NEXT_STUDY_LR45_REBALANCE_HPO.md   # Proposta prossima fase: k=4/5, ple=16, Optuna HPO, ablation Tier 1–3
 ├── PROPOSAL_EXP4_TIER3.md             # Pre-registrazione Tier 3 frontier pilots (mini_200m)
 ├── PROPOSAL_EXP6_NEXTGEN_ARCH.md      # Pre-registrazione EXP06 next-gen arch pilots (mini_200m)
+├── PROPOSAL_EXP8_ROAD_TO_010_NATS.md  # Proposta formale EXP08 (A2M32-v2 + cooldown intelligente, ≥0.10 nats)
 ├── runs/<Run ID>/                     # Evidenze leggere grezze per ogni run (25 file: json, log, plot, hash; ZERO .pt/.bin)
 ├── analysis/                          # Dati diagnostici grezzi (es. token_freq_3b.json)
 ├── data_hashes/                       # SHA256 dei corpus ausiliari (es. mini_200m)
