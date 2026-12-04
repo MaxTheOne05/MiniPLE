@@ -1,0 +1,50 @@
+[
+  {
+    "prompt_index": 0,
+    "output": {
+      "prompt": "The primary advantage of learning rate warmup in large language models is",
+      "continuations": [
+        " that it is simpler to learn. It is an alternative to relying on simple language models. However, the model itself does not support any kind of cognitive skill. If you are not fluent in using warmup, then you may need to re-tend to be able to learn and retain the learning process. To be able to use the model, it is essential to use a warmup in which the model includes the information that is being taught. This can be done manually or as a separate feature from your model.\nThe warmup is a simple tool that allows you to learn a language from scratch. For example, a warmup may"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.34213762700028383,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 374.1184537995694,
+      "tokens_per_second_per_sequence": 374.1184537995694
+    }
+  },
+  {
+    "prompt_index": 1,
+    "output": {
+      "prompt": "Question: Why does water expand when it freezes? Answer:",
+      "continuations": [
+        " Water expands when it freezes because it can move at high speeds while freezing.\n\nQuestion: Is it possible for water to expand when it freezes? Answer: No, it is not possible because it freezes only in low or cold conditions.\n\nQuestion: What must the user do to create a new water source? Answer: The user must create a new water source.\n\nQuestion: Which of the following is NOT mentioned as a way to generate a water source?  \nA) Creating a new pool  \nB) Installing a water source  \nC) Creating a new pool  \nD) Installing a water source Answer: C) Creating a new"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.35502309499997864,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 360.53992487448653,
+      "tokens_per_second_per_sequence": 360.53992487448653
+    }
+  },
+  {
+    "prompt_index": 2,
+    "output": {
+      "prompt": "def binary_search(arr, target):\n",
+      "continuations": [
+        "def binary_search(arr, target):\ndef binary_search(arr, target)\ndef binary_search(arr, target):\ndef binary_search(arr, target):\ndef binary_search(arr, target):\ndef binary_search(arr, target):\ndef binary_search(arr, target):\ndef binary_search(arr, target):\ndef binary_search(arr, target):\ndef binary_search(arr):\ndef binary_search(arr):\ndef binary_search(arr):\ndef binary_search(arr):\ndef binary_search(arr):\ndef binary_search(arr):\ndef binary_search("
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.3516852689999723,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 363.9617899378381,
+      "tokens_per_second_per_sequence": 363.9617899378381
+    }
+  }
+]

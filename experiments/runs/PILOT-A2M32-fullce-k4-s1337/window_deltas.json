@@ -1,0 +1,18 @@
+{
+  "run_id": "PILOT-A2M32-fullce-k4-s1337",
+  "data_subdir": "mini_200m",
+  "benchmarks_skipped": true,
+  "ce_12750": null,
+  "ce_13750": null,
+  "delta_early_12750_to_13750": null,
+  "ce_17250": null,
+  "ce_18310": null,
+  "delta_tail_17250_to_18310": null,
+  "scheduled_validation_points": {
+    "250": 4.213231757283211,
+    "500": 3.839868575334549,
+    "750": 3.69906697422266,
+    "1000": 3.561127044260502,
+    "1220": 3.441159136593342
+  }
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "prompt_index": 0,
+    "output": {
+      "prompt": "The primary advantage of learning rate warmup in large language models is",
+      "continuations": [
+        " that many models offer a small number of models at once. But as language models evolve and more sophisticated models are developed, the models become more sophisticated and complex. These models are now a large part of language models\u2019 computational power, and many of them operate on top of the basic physical models. To overcome this limitation, one way in which the models are adapted to the model\u2019s needs is to make it more sophisticated and efficient. One of the fundamental limitations in this model is that, while it is straightforward to build models, the process of learning is less intuitive, and the model\u2019s complexity and speed are much slower. As a result,"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.3886542459999873,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 329.34157111975605,
+      "tokens_per_second_per_sequence": 329.34157111975605
+    }
+  },
+  {
+    "prompt_index": 1,
+    "output": {
+      "prompt": "Question: Why does water expand when it freezes? Answer:",
+      "continuations": [
+        " Water expands when it freezes, so it freezes, and because it freezes when it freezes, it can cause the surface to freeze and freeze, causing the surface to freeze and become dry, leading to frost."
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.30145530599975245,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 424.6068901507579,
+      "tokens_per_second_per_sequence": 424.6068901507579
+    }
+  },
+  {
+    "prompt_index": 2,
+    "output": {
+      "prompt": "def binary_search(arr, target):\n",
+      "continuations": [
+        "def text_search(arr, target):\ndef text_search(arr, target):def target;\ndef text_search(arr, target):def target;\ndef text_search(arr, target):def target;\ndef text_search(arr, target):def target;\ndef text_search(arr, target):def target;\ndef target.def text_search(arr, target):def target;\ndef target.def target.def target.def target;\ndef target.def target.def target.def target.def target.def target.def target;\ndef target.def target.def target.def target"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.3090568910001821,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 414.1632292545277,
+      "tokens_per_second_per_sequence": 414.1632292545277
+    }
+  }
+]

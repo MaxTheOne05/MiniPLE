@@ -1,0 +1,50 @@
+[
+  {
+    "prompt_index": 0,
+    "output": {
+      "prompt": "The primary advantage of learning rate warmup in large language models is",
+      "continuations": [
+        " the ability to estimate the variance of the variance of the variables (i.e., the number of samples per sample is less than 0.1 for each sample). This allows us to model the differences among the various variance values of the variable (such as the difference between the variance of the variables between two samples). In other words, we can calculate the variance of the variance of the variables (such as the average of the variance of the variance of the variable) by comparing the differences between the variance values. The model also provides more detailed information about whether the variance of the variable (such as the variance between the variance of the variables,"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.3318312100000185,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 385.7382794101642,
+      "tokens_per_second_per_sequence": 385.7382794101642
+    }
+  },
+  {
+    "prompt_index": 1,
+    "output": {
+      "prompt": "Question: Why does water expand when it freezes? Answer:",
+      "continuations": [
+        " Water expands when it freezes because it does not have any solid surfaces, but it does have a liquid, which increases the risk of ice formation.\n\nQuestion: Is it true that water on the surface can expand when it melts? Answer: Yes, it is true that water on the surface can expand when it melts because water remains on a liquid, so it has no solid surfaces.\n\nQuestion: What happens when water does not melt? Answer: Water moves back when it freezes and begins ice formation, which results in ice formation.\n\nQuestion: Which of the following best describes the primary purpose of ice on the surface?  \nA) To cool"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.28631345499979943,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 447.06246865027583,
+      "tokens_per_second_per_sequence": 447.06246865027583
+    }
+  },
+  {
+    "prompt_index": 2,
+    "output": {
+      "prompt": "def binary_search(arr, target):\n",
+      "continuations": [
+        "1. The name of a function (def, target).\n2. When a function (def, target) is specified, it returns a list of arguments.\n3. The name of the function (def, target).\n4. The name of the function (def, target).\n5. The name of the function (def, target).\n6. A function (def, target) is used to define a method of defining a function. In the example, the method defined by defining a method is set as follows: (1) the method defined by defining a method is defined by the method defined by the method defined by the method defined"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.31249174599997787,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 409.61081896866824,
+      "tokens_per_second_per_sequence": 409.61081896866824
+    }
+  }
+]

@@ -1,0 +1,50 @@
+[
+  {
+    "prompt_index": 0,
+    "output": {
+      "prompt": "The primary advantage of learning rate warmup in large language models is",
+      "continuations": [
+        " the increased frequency of errors. This means that the error rate varies with age, and it can also vary with other factors such as age, gender, age, and a child's learning disability. If your child is having difficulty learning, they may also find it difficult to learn.\nWhen learning rate warmup is not the ideal goal, the error rate may decrease to a low value, meaning that learning will not have any effect on the learning rate. To improve the accuracy of learning rates, it is recommended to use the same learning rate model with different types of language models.\nIf you have questions regarding the learning rate warmup, please call"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.3205141599999024,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 399.3583310017847,
+      "tokens_per_second_per_sequence": 399.3583310017847
+    }
+  },
+  {
+    "prompt_index": 1,
+    "output": {
+      "prompt": "Question: Why does water expand when it freezes? Answer:",
+      "continuations": [
+        " Water expands when it freezes because it loses its ability to evaporate.\n\nQuestion: Is it possible for a person to become trapped in a frozen state? Answer: No, it is not possible. The text indicates that one of the most common places where an organism is trapped is the brain, where it has its own internal temperature.\n\nQuestion: Which of the following best describes the function of a liquid in the body?  \nA) It absorbs heat and uses water to evaporate  \nB) It allows it to absorb heat and use moisture for heat  \nC) It helps regulate body temperature by cooling the skin  \nD) It absorbs"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.2934384029999819,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 436.20739034627275,
+      "tokens_per_second_per_sequence": 436.20739034627275
+    }
+  },
+  {
+    "prompt_index": 2,
+    "output": {
+      "prompt": "def binary_search(arr, target):\n",
+      "continuations": [
+        "where (def.data) is the number of entries (null).\ndef binary_search() returns the binary value of the value of the input value of the value of the output.\ndef binary_search() returns the value of the output from that value, and returns the value of the output.\ndef binary_search() returns the value of the output from that value.\ndef binary_search(arr) returns the value of the output from that value, and returns the value of the output.\ndef binary_search(arr) returns the value of the output from that value.\ndef binary_search(arr) returns the value"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.302937060999966,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 422.53001193543093,
+      "tokens_per_second_per_sequence": 422.53001193543093
+    }
+  }
+]

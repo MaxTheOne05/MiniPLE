@@ -1,0 +1,18 @@
+{
+  "run_id": "PILOT-A2M32v2-cos-k5-s1337",
+  "data_subdir": "mini_200m",
+  "benchmarks_skipped": true,
+  "ce_12750": null,
+  "ce_13750": null,
+  "delta_early_12750_to_13750": null,
+  "ce_17250": null,
+  "ce_18310": null,
+  "delta_tail_17250_to_18310": null,
+  "scheduled_validation_points": {
+    "250": 4.175661399960518,
+    "500": 3.819326527416706,
+    "750": 3.680034063756466,
+    "1000": 3.5613088607788086,
+    "1220": 3.4382838159799576
+  }
+}

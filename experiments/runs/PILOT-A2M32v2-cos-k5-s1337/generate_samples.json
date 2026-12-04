@@ -1,0 +1,50 @@
+[
+  {
+    "prompt_index": 0,
+    "output": {
+      "prompt": "The primary advantage of learning rate warmup in large language models is",
+      "continuations": [
+        " that it is significantly more accurate than a standard model of model behavior. For example, a model that has a high level of accuracy can be used to model the interaction between a language model and a data source. As the model is trained and the interaction occurs in a more uniform manner, the model should be able to handle very large amounts of data in the absence of a uniform model. For example, in a given example of a model with a high level of accuracy, the model could be trained to understand and model a language model of a model with very high accuracy. As an example of such a model with a high level of accuracy,"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.31601671800035547,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 405.04186237342043,
+      "tokens_per_second_per_sequence": 405.04186237342043
+    }
+  },
+  {
+    "prompt_index": 1,
+    "output": {
+      "prompt": "Question: Why does water expand when it freezes? Answer:",
+      "continuations": [
+        " Water expands when it freezes because it cools when it freezes to conserve water for a long period of time, which causes the water to expand and eventually die, as the water expands when it freezes.\n\nQuestion: Is it true that water freezes when it freezes because it has a longer duration of time? Answer: Yes, it is true. The text states that water freezes when it freezes because it has a shorter duration of time and does not have a longer duration of time.\n\nQuestion: What is the primary cause of water freezes when it freezes? Answer: The primary cause of water freezes is a long, slow water, which increases the risk of"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.6491834499997822,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 197.17076890984043,
+      "tokens_per_second_per_sequence": 197.17076890984043
+    }
+  },
+  {
+    "prompt_index": 2,
+    "output": {
+      "prompt": "def binary_search(arr, target):\n",
+      "continuations": [
+        "The query output may be sorted by an integer, or by a sequence of 2, or more. The syntax for this operation is as follows:\nwhere is the length of a column of the code and is the column width of the same column:\nIf the query output is sorted by an integer, the result is the same as above.\nThe following syntax will be used with the query output:\nThe result may be the following:\nThe following are useful, if any, for the purpose of this code, as defined by the following query:\nThe result should be the same as above:\nThis code should be written as follows:\nThe result of"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.5988431440000568,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 213.74545451920187,
+      "tokens_per_second_per_sequence": 213.74545451920187
+    }
+  }
+]
