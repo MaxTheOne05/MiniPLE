@@ -117,7 +117,10 @@ def main() -> int:
     p.add_argument("--n-layers", type=int, default=18, help="Decoder layer count (default 18)")
     p.add_argument("--attention-pattern", default="", help="L/G layout (empty uses default)")
     p.add_argument("--value-residual", action="store_true", help="Enable layer-0 V residual mixing")
+    p.add_argument("--value-residual-per-head", action="store_true", help="Per-KV-head alpha for V residual")
     p.add_argument("--x0-residual", action="store_true", help="Enable x0 embedding residual mixing")
+    p.add_argument("--unet-skip", action="store_true", help="Enable U-Net encoder-to-decoder skips")
+    p.add_argument("--branch-scale", action="store_true", help="Enable per-layer branch residual scales")
     args = p.parse_args()
     arch_args: list[str] = []
     if args.ple_dim != 64:
@@ -136,8 +139,14 @@ def main() -> int:
         arch_args.extend(["--attention-pattern", args.attention_pattern])
     if args.value_residual:
         arch_args.append("--value-residual")
+    if args.value_residual_per_head:
+        arch_args.append("--value-residual-per-head")
     if args.x0_residual:
         arch_args.append("--x0-residual")
+    if args.unet_skip:
+        arch_args.append("--unet-skip")
+    if args.branch_scale:
+        arch_args.append("--branch-scale")
     backend = (["--device", "cuda", "--dtype", "bf16", "--attn", "flash", "--loss-backend", "liger"]
                if args.gpu else
                ["--device", "cpu", "--dtype", "fp32", "--attn", "sdpa", "--loss-backend", "auto"])

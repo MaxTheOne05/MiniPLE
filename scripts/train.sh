@@ -17,7 +17,7 @@ weight_decay="${WEIGHT_DECAY:-0.1}"
 decay_shape="${DECAY_SHAPE:-linear}"
 decay_floor="${DECAY_FLOOR:-0.0}"
 seed="${SEED:-1337}"
-# Architecture overrides; defaults reproduce C0 (146,496,016 params) with an identical CLI.
+# Architecture & EXP08 overrides; defaults reproduce C0 (146,496,016 params) with an identical CLI.
 ple_dim="${PLE_DIM:-64}"
 d_ff="${D_FF:-3072}"
 d_model="${D_MODEL:-640}"
@@ -26,7 +26,15 @@ n_kv_heads="${N_KV_HEADS:-2}"
 n_layers="${N_LAYERS:-18}"
 attention_pattern="${ATTENTION_PATTERN:-}"
 value_residual="${VALUE_RESIDUAL:-0}"
+value_residual_per_head="${VALUE_RESIDUAL_PER_HEAD:-0}"
 x0_residual="${X0_RESIDUAL:-0}"
+unet_skip="${UNET_SKIP:-0}"
+branch_scale="${BRANCH_SCALE:-0}"
+sampled_softmax="${SAMPLED_SOFTMAX:-pr360}"
+lr_decay_start_step="${LR_DECAY_START_STEP:--1}"
+ema_decay="${EMA_DECAY:-0.0}"
+ema_start_frac="${EMA_START_FRAC:-0.85}"
+ema_update_every="${EMA_UPDATE_EVERY:-10}"
 export OMP_NUM_THREADS="${OMP_NUM_THREADS:-4}"
 export TORCHINDUCTOR_COMPILE_THREADS="${TORCHINDUCTOR_COMPILE_THREADS:-4}"
 export PYTHONUNBUFFERED=1
@@ -101,8 +109,23 @@ fi
 if [[ "$value_residual" == "1" || "$value_residual" == "true" ]]; then
   extra_args+=(--value-residual)
 fi
+if [[ "$value_residual_per_head" == "1" || "$value_residual_per_head" == "true" ]]; then
+  extra_args+=(--value-residual-per-head)
+fi
 if [[ "$x0_residual" == "1" || "$x0_residual" == "true" ]]; then
   extra_args+=(--x0-residual)
+fi
+if [[ "$unet_skip" == "1" || "$unet_skip" == "true" ]]; then
+  extra_args+=(--unet-skip)
+fi
+if [[ "$branch_scale" == "1" || "$branch_scale" == "true" ]]; then
+  extra_args+=(--branch-scale)
+fi
+if [[ "$lr_decay_start_step" != "-1" ]]; then
+  extra_args+=(--lr-decay-start-step "$lr_decay_start_step")
+fi
+if [[ "$ema_decay" != "0.0" && "$ema_decay" != "0" ]]; then
+  extra_args+=(--ema-decay "$ema_decay" --ema-start-frac "$ema_start_frac" --ema-update-every "$ema_update_every")
 fi
 "$python_bin" -u train.py --data-dir "$data_dir" --out-dir "$out_dir" \
   --stage1-tokens "$stage1_tokens" --decay-tokens "$decay_tokens" \
@@ -111,7 +134,7 @@ fi
   --lr "$lr" --muon-lr "$muon_lr" --weight-decay "$weight_decay" --warmup-tokens "$warmup_tokens" \
   --decay-shape "$decay_shape" --decay-floor "$decay_floor" \
   --attn flash --loss-backend liger --dtype bf16 \
-  --sampled-softmax pr360 --full-softmax-at-decay \
+  --sampled-softmax "$sampled_softmax" --full-softmax-at-decay \
   --compile --compile-mode max-autotune-no-cudagraphs \
   --log-interval 10 --eval-interval 250 --eval-sequences 128 --save-interval 1000 --seed "$seed" \
   ${extra_args[@]+"${extra_args[@]}"} "$@" 2>&1 | tee -a "$out_dir/train.log"

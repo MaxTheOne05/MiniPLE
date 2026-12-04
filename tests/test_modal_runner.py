@@ -335,11 +335,13 @@ class ModalRunnerOfflineTests(unittest.TestCase):
 
     def test_modal_entrypoints_forward_every_parameter(self):
         corpus = dict(self.MINI, warmup_tokens=5_000_000)
-        train_kw = dict(run_id="R", git_ref=TAG, resume_checkpoint="", decay_shape="1-sqrt", decay_floor="0.1",
+        train_kw = dict(run_id="R", git_ref=TAG, resume_checkpoint="", decay_shape="pow-1.5", decay_floor="0.1",
                         seed="7", lr="1e-3", muon_lr="2e-3", weight_decay="0.2", resume_sha256="", ple_dim="32",
                         d_ff="4096", d_model="768", n_heads="12", n_kv_heads="3", n_layers="23",
-                        attention_pattern="GGLLLGLLLGLLLGLLLGLLLGG", value_residual=True, x0_residual=True,
-                        **corpus)
+                        attention_pattern="GGLLLGLLLGLLLGLLLGLLLGG", value_residual=True,
+                        value_residual_per_head=True, x0_residual=True, unet_skip=True, branch_scale=True,
+                        sampled_softmax="off", lr_decay_start_step=10986, ema_decay="0.999",
+                        ema_start_frac="0.85", ema_update_every=10, **corpus)
         harvest_kw = dict(trunk_run_id="R", eval_batch_size=8, data_subdir="mini_200m", skip_benchmarks=True)
         with mock.patch.object(self.mm, "_execute_training") as tr, \
              mock.patch.object(self.mm, "_execute_harvest") as hv:

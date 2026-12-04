@@ -347,7 +347,15 @@ def _execute_training(
     n_layers: str = "18",
     attention_pattern: str = "",
     value_residual: bool = False,
+    value_residual_per_head: bool = False,
     x0_residual: bool = False,
+    unet_skip: bool = False,
+    branch_scale: bool = False,
+    sampled_softmax: str = "pr360",
+    lr_decay_start_step: int = -1,
+    ema_decay: str = "0.0",
+    ema_start_frac: str = "0.85",
+    ema_update_every: int = 10,
     data_subdir: str = DEFAULT_DATA_SUBDIR,
     stage1_tokens: int = DEFAULT_STAGE1_TOKENS,
     decay_tokens: int = DEFAULT_DECAY_TOKENS,
@@ -439,7 +447,15 @@ def _execute_training(
             "N_LAYERS": str(n_layers),
             "ATTENTION_PATTERN": str(attention_pattern),
             "VALUE_RESIDUAL": "1" if value_residual else "0",
+            "VALUE_RESIDUAL_PER_HEAD": "1" if value_residual_per_head else "0",
             "X0_RESIDUAL": "1" if x0_residual else "0",
+            "UNET_SKIP": "1" if unet_skip else "0",
+            "BRANCH_SCALE": "1" if branch_scale else "0",
+            "SAMPLED_SOFTMAX": str(sampled_softmax),
+            "LR_DECAY_START_STEP": str(int(lr_decay_start_step)),
+            "EMA_DECAY": str(ema_decay),
+            "EMA_START_FRAC": str(ema_start_frac),
+            "EMA_UPDATE_EVERY": str(int(ema_update_every)),
         }
         (art_dir / "launch_env.json").write_text(
             json.dumps({"run_id": run_id, "git_ref": git_ref, "commit_sha": commit_sha,
@@ -505,6 +521,14 @@ def _execute_harvest(
                 f"--data-dir {data_dir} --batch-size 4 "
                 f"--out {art_dir}/validation_bs4.json "
                 f"2>&1 | tee {art_dir}/eval_loss_bs4.log"
+            )
+        ema_ckpt = out_dir / "final_l3_mix_ema.pt"
+        if ema_ckpt.exists():
+            _run_shell(
+                f"python -u scripts/evaluate_loss.py --checkpoint {ema_ckpt} "
+                f"--data-dir {data_dir} --batch-size {eval_batch_size} "
+                f"--out {art_dir}/validation_ema_bs{eval_batch_size}.json "
+                f"2>&1 | tee {art_dir}/eval_loss_ema_bs{eval_batch_size}.log"
             )
 
         # 4-task zero-shot completi (NO --limit!); saltati solo nelle prove brevi (skip_benchmarks)
@@ -602,7 +626,15 @@ def run_training_gpu(
     n_layers: str = "18",
     attention_pattern: str = "",
     value_residual: bool = False,
+    value_residual_per_head: bool = False,
     x0_residual: bool = False,
+    unet_skip: bool = False,
+    branch_scale: bool = False,
+    sampled_softmax: str = "pr360",
+    lr_decay_start_step: int = -1,
+    ema_decay: str = "0.0",
+    ema_start_frac: str = "0.85",
+    ema_update_every: int = 10,
     data_subdir: str = DEFAULT_DATA_SUBDIR,
     stage1_tokens: int = DEFAULT_STAGE1_TOKENS,
     decay_tokens: int = DEFAULT_DECAY_TOKENS,
@@ -628,7 +660,15 @@ def run_training_gpu(
         n_layers=n_layers,
         attention_pattern=attention_pattern,
         value_residual=value_residual,
+        value_residual_per_head=value_residual_per_head,
         x0_residual=x0_residual,
+        unet_skip=unet_skip,
+        branch_scale=branch_scale,
+        sampled_softmax=sampled_softmax,
+        lr_decay_start_step=lr_decay_start_step,
+        ema_decay=ema_decay,
+        ema_start_frac=ema_start_frac,
+        ema_update_every=ema_update_every,
         data_subdir=data_subdir,
         stage1_tokens=stage1_tokens,
         decay_tokens=decay_tokens,
@@ -678,7 +718,15 @@ def run_and_harvest_gpu(
     n_layers: str = "18",
     attention_pattern: str = "",
     value_residual: bool = False,
+    value_residual_per_head: bool = False,
     x0_residual: bool = False,
+    unet_skip: bool = False,
+    branch_scale: bool = False,
+    sampled_softmax: str = "pr360",
+    lr_decay_start_step: int = -1,
+    ema_decay: str = "0.0",
+    ema_start_frac: str = "0.85",
+    ema_update_every: int = 10,
     data_subdir: str = DEFAULT_DATA_SUBDIR,
     stage1_tokens: int = DEFAULT_STAGE1_TOKENS,
     decay_tokens: int = DEFAULT_DECAY_TOKENS,
@@ -706,7 +754,15 @@ def run_and_harvest_gpu(
         n_layers=n_layers,
         attention_pattern=attention_pattern,
         value_residual=value_residual,
+        value_residual_per_head=value_residual_per_head,
         x0_residual=x0_residual,
+        unet_skip=unet_skip,
+        branch_scale=branch_scale,
+        sampled_softmax=sampled_softmax,
+        lr_decay_start_step=lr_decay_start_step,
+        ema_decay=ema_decay,
+        ema_start_frac=ema_start_frac,
+        ema_update_every=ema_update_every,
         data_subdir=data_subdir,
         stage1_tokens=stage1_tokens,
         decay_tokens=decay_tokens,
