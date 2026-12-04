@@ -1,8 +1,8 @@
 # MiniPLE Experiments — Indice Unico, Stato & Regole (Human & AI-Agent Entrypoint)
 
-> **Ultimo aggiornamento:** 2026-12-02  
+> **Ultimo aggiornamento:** 2026-12-04  
 > **Obiettivo Track A (Equal Tokens):** battere il target storico `CE = 3.0081611946225166` e il nostro controllo `CD-C0-s1337` (`CE = 3.0092464611`) sul corpus congelato da `2,999,910,400` token restando nella banda parametri ±10% (`131,846,415 – 161,145,617`).  
-> **Miglior risultato attuale (singolo seed `1337`):** **`A2W-LRk3-s1337` → `CE = 2.965695` (`-0.043551` nats vs `C0`, PPL `19.408`, zero-shot `acc_norm` `43.42%`)**.
+> **Miglior risultato attuale (singolo seed `1337`):** **`A2M32-VRX0-LRk3p5-s1337` → `CE = 2.919950` (`-0.089296` nats vs `C0`, PPL `18.540`, zero-shot `acc_norm` `43.57%`)**.
 
 ---
 
@@ -18,6 +18,7 @@ Ogni dossier in `experiments/studies/` segue una struttura fissa (**YAML frontma
 | **EXP04** | Ribilanciamento PLE→MLP (`A2H`, `A2W`) + Ibrido `k=3` | Esplorativo (`2×2`) | **`A2W-LRk3-s1337`** | **`2.965695`** | **`-0.043551`** | **Miglior modello**, 89.2% additivo (s1337) | [`studies/EXP04_PLE_REBALANCE_HYBRID.md`](studies/EXP04_PLE_REBALANCE_HYBRID.md) |
 | **EXP05** | Tier 3 Frontier Pilots (`mini_200m`: `k=3/4/5`, `kM4kA2`, `A2X16`) | Pre-registrato (`PROPOSAL_EXP4_TIER3`) | `PILOT-A2W-k4-s1337` | `3.493918` *(200M)* | `-0.0090` *(vs A2W-k3)* | **Nessuna promo 3B** (`<0.015`); `k=3` confermato | [`studies/EXP05_TIER3_FRONTIER_PILOTS.md`](studies/EXP05_TIER3_FRONTIER_PILOTS.md) |
 | **EXP06** | Next-Gen Arch (`mini_200m`: `VR+X0`, `A2M-32/16` vs `A2D-32`) | Pre-registrato (`PROPOSAL_EXP6_NEXTGEN_ARCH`) | **`PILOT-A2M32-VRX0-k4-s1337`** | **`3.440286`** *(200M)* | **`-0.0536`** *(vs A2W-k4)* | **`A2M32-VRX0` vince**; bracket `k=3,5` poi 3B | [`studies/EXP06_NEXTGEN_ARCH_PILOTS.md`](studies/EXP06_NEXTGEN_ARCH_PILOTS.md) |
+| **EXP07** | Flagship 3B (`D=768, VR+X0, k=3.5`) | Promosso da `EXP06` | **`A2M32-VRX0-LRk3p5-s1337`** | **`2.919950`** | **`-0.089296`** | **Record assoluto** (PPL `18.540`, HellaSwag `36.07%`) | [`studies/EXP07_A2M32_VRX0_3B.md`](studies/EXP07_A2M32_VRX0_3B.md) |
 | **NEXT** | Proposta `k=4/5`, `ple_dim=16`, Optuna & Piano Ablation | Bozza per revisione | — | — | — | Tier 1–2 in attesa di approvazione budget | [`NEXT_STUDY_LR45_REBALANCE_HPO.md`](NEXT_STUDY_LR45_REBALANCE_HPO.md) |
 
 ---
@@ -34,7 +35,8 @@ experiments/
 │   ├── EXP03_LR_PILOT_AND_3B.md
 │   ├── EXP04_PLE_REBALANCE_HYBRID.md
 │   ├── EXP05_TIER3_FRONTIER_PILOTS.md
-│   └── EXP06_NEXTGEN_ARCH_PILOTS.md
+│   ├── EXP06_NEXTGEN_ARCH_PILOTS.md
+│   └── EXP07_A2M32_VRX0_3B.md
 ├── NEXT_STUDY_LR45_REBALANCE_HPO.md   # Proposta prossima fase: k=4/5, ple=16, Optuna HPO, ablation Tier 1–3
 ├── PROPOSAL_EXP4_TIER3.md             # Pre-registrazione Tier 3 frontier pilots (mini_200m)
 ├── PROPOSAL_EXP6_NEXTGEN_ARCH.md      # Pre-registrazione EXP06 next-gen arch pilots (mini_200m)
@@ -53,6 +55,7 @@ experiments/
 **Report estesi in `docs/experiments/`:**
 - [`EXP01_CURVE_SHAPE_REPORT.md`](../docs/experiments/EXP01_CURVE_SHAPE_REPORT.md) (report completo EXP01)
 - [`EXP02_HYBRID_PLE_LRK3_REPORT.md`](../docs/experiments/EXP02_HYBRID_PLE_LRK3_REPORT.md) (report completo EXP03 + EXP04)
+- [`EXP03_NEXTGEN_A2M32_VRX0_REPORT.md`](../docs/experiments/EXP03_NEXTGEN_A2M32_VRX0_REPORT.md) (report completo EXP05 → EXP06 → EXP07)
 
 ---
 
