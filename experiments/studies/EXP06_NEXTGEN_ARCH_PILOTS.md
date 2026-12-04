@@ -46,6 +46,7 @@ Seguendo la pre-registrazione [`../PROPOSAL_EXP6_NEXTGEN_ARCH.md`](../PROPOSAL_E
 - Artefatti leggeri (`23` file per run, zero `.pt`):
   - [`../runs/PILOT-A2W-k3p5-s1337/`](../runs/PILOT-A2W-k3p5-s1337/)
   - [`../runs/PILOT-A2W-VRX0-k4-s1337/`](../runs/PILOT-A2W-VRX0-k4-s1337/)
+  - [`../runs/PILOT-A2W-VRonly-k4-s1337/`](../runs/PILOT-A2W-VRonly-k4-s1337/)
   - [`../runs/PILOT-A2M32-VRX0-k4-s1337/`](../runs/PILOT-A2M32-VRX0-k4-s1337/)
   - [`../runs/PILOT-A2M16-VRX0-k4-s1337/`](../runs/PILOT-A2M16-VRX0-k4-s1337/)
   - [`../runs/PILOT-A2D32-VRX0-k4-s1337/`](../runs/PILOT-A2D32-VRX0-k4-s1337/)
@@ -78,6 +79,38 @@ Seguendo la pre-registrazione [`../PROPOSAL_EXP6_NEXTGEN_ARCH.md`](../PROPOSAL_E
   - `EXP06` (7 app = **`$6.7258`**): `SMOKE-gpu-5` (`$0.0456`, `0.021 h`, failed), `SMOKE-gpu-6` (`$0.0837`, `0.039 h`, pass), `PILOT-A2W-k3p5` (`$1.1342`, `0.519 h`), `PILOT-A2W-VRX0-k4` (`$1.2381`, `0.566 h`), `PILOT-A2M32-VRX0-k4` (`$1.3447`, `0.615 h`), `PILOT-A2M16-VRX0-k4` (`$1.3832`, `0.632 h`), `PILOT-A2D32-VRX0-k4` (`$1.4963`, `0.684 h`).
   - Bracket `k ∈ {3, 5}` (`PILOT-A2M32-VRX0-k3` + `k5`): **`$3.0886`** combinati (`~$1.54` ciascuno, in attesa chiusura bucket `16:00–17:00 CET`).
   - Totale cumulativo `matteologozzi` Dec 2026: **`$16.1411`** apps + `$0.3494` volume = **`$16.4894`** metered (`$0.00` net billed; **`~$13.86`** crediti residui).
+
+### Dissezione Causale `VR` vs `X0` (`mini_200m`, `A2W` `ple=32, d_ff=4096, k=4`, `seed=1337`)
+
+| Arm | `val CE (bs=20)` | `val CE (bs=4)` | Δ vs `A2W-k4` | Quota di `VR+X0` (`-0.025296`) | `grad_norm` (`>100` med/p99/max) | VRAM / Wall |
+|---|---:|---:|---:|---:|---|---:|
+| `PILOT-A2W-k4-s1337` *(Baseline)* | `3.493918` | `3.493891` | `0.000000` | — | `0.2237 / 0.3455 / 0.3750` | `21.88 GiB` / `27.56 m` |
+| **`PILOT-A2W-VRonly-k4-s1337`** *(`+17` VR)* | **`3.480639`** | `3.480686` | **`-0.013279`** | **`52.49%`** (`Δ(VR)`) | **`0.1577 / 0.3022 / 0.3554`** | `22.05 GiB` / `27.93 m` |
+| `PILOT-A2W-VRX0-k4-s1337` *(`+53` VR+X0)* | `3.468622` | `3.468601` | `-0.025296` | **`47.51%`** (`Δ(X0\|VR) = -0.012018`) | `0.1651 / 0.3367 / 0.3996` | `22.88 GiB` / `28.66 m` |
+
+- **Meccanismo:** `VR` (`52.49%`) e `X0` (`47.51%`) contribuiscono quasi equamente in nats, ma **`VR` da solo spiega il 100% della stabilizzazione di `grad_norm`** (`0.2237 → 0.1577`, max `0.3554`), mentre `X0` aggiunge `-0.0120` nats ortogonali tramite re-iniezione nei primi layer (`x0_lambda > 0`) e sottrazione nei layer finali prima della `lm_head` legata (`x0_lambda < 0`).
+
+### Ispezione Pesi Appresi 18 Layer — 3B `A2M32-VRX0-LRk3p5-s1337` (`ap-kZdiOmN9H8fItdKRMvvYoN`)
+| Layer | Type | `alpha=sig(v_res)` (`s1_end` → `final`) | `resid_lambda` (`s1_end` → `final`) | `x0_lambda` (`s1_end` → `final`) |
+|---:|:---:|---:|---:|---:|
+| `0` | `G` | `N/A` | `+1.2038` → `+0.9628` | `+0.2038` → `-0.0372` |
+| `1` | `G` | `0.4474` → `0.4312` | `+0.1512` → `+0.2319` | `+0.5075` → `+0.3534` |
+| `2` | `L` | `0.4164` → `0.3941` | `+0.7463` → `+0.6863` | `+0.6801` → `+0.4922` |
+| `3` | `L` | `0.3946` → `0.3618` | `+0.6365` → `+0.5922` | `+0.3470` → `+0.2016` |
+| `4` | `L` | `0.3037` → `0.2626` | `+0.6716` → `+0.6207` | `+0.4033` → `+0.2736` |
+| `5` | `G` | `0.2210` → `0.1717` | `+0.7149` → `+0.6618` | `+0.3411` → `+0.1895` |
+| `6` | `L` | `0.2405` → `0.1848` | `+0.6585` → `+0.6282` | `-0.0153` → `-0.0299` |
+| `7` | `L` | `0.1686` → `0.1181` | `+0.7521` → `+0.7214` | `+0.0425` → `+0.0041` |
+| `8` | `L` | `0.0635` → `0.0353` | `+0.6847` → `+0.6459` | `-0.0617` → `-0.0483` |
+| `9` | `G` | `0.1451` → `0.0622` | `+0.6508` → `+0.6192` | `+0.0351` → `+0.0126` |
+| `10` | `L` | `0.1357` → `0.0800` | `+0.7338` → `+0.7127` | `+0.1294` → `+0.0657` |
+| `11` | `L` | `0.1221` → `0.0764` | `+0.6840` → `+0.6388` | `+0.0136` → `+0.0055` |
+| `12` | `L` | `0.1915` → `0.1184` | `+0.6634` → `+0.6441` | `+0.0772` → `+0.0376` |
+| `13` | `G` | `0.7956` → **`0.7861`** | `+0.5206` → `+0.4768` | `-0.1033` → `-0.0485` |
+| `14` | `L` | `0.5121` → `0.4960` | `+1.0378` → `+1.0484` | `+0.1381` → `+0.0891` |
+| `15` | `L` | `0.7376` → **`0.7451`** | `+0.9396` → `+0.8861` | `-0.0675` → `-0.0352` |
+| `16` | `L` | `0.7762` → **`0.7769`** | `+0.9295` → `+0.8965` | `-0.0685` → `-0.0283` |
+| `17` | `G` | `0.6655` → **`0.7247`** | `+1.2755` → `+1.2534` | `-0.1404` → `-0.0756` |
 
 ## 5. Esito dell'Esperimento
 - **VITTORIA NETTA DI `A2M32-VRX0` (`CE = 3.440286`):**

@@ -77,8 +77,9 @@ L'arco sperimentale `EXP05 → EXP06 → EXP07` risponde a tre domande successiv
 
 ## 6. Theoretical Analysis of Next Steps (Post-`EXP07`)
 
-1. **`VR` vs `X0` ablation & perché `VR+X0` dimezza `grad_norm` (`0.2237 → 0.1020` mediano a 3B):**
-   - `x0_residual` fornisce un percorso diretto di gradiente dall'uscita di ogni blocco all'embedding `x0`, riducendo l'accumulo moltiplicativo attraverso `18` residui; `value_residual` stabilizza i valori dei layer profondi ancorandoli a `v0` di layer `0` (che ha distribuzione di norma più regolare). Un'ablation `VR`-only vs `X0`-only su `mini_200m` (`~$2.6`) isolerebbe i due contributi.
+1. **`VR` vs `X0` ablation (`PILOT-A2W-VRonly-k4-s1337` completata) & ispezione pesi 18 layer:**
+   - La dissezione causale su `mini_200m` (`A2W`, `k=4`, `seed=1337`) dimostra che `VR` e `X0` contribuiscono quasi equamente in nats: `PILOT-A2W-k4` (`3.493918`) → `PILOT-A2W-VRonly-k4` (`3.480639`, **`Δ(VR) = -0.013279`**, **`52.49%`**) → `PILOT-A2W-VRX0-k4` (`3.468622`, **`Δ(X0|VR) = -0.012018`**, **`47.51%`**).
+   - **Scoperta meccanicistica:** **`VR` da solo produce il 100% della stabilizzazione di `grad_norm`** (`0.2237 → 0.1577`, max `0.3554` vs `0.3996` con `VR+X0`), ancorando i valori dei layer profondi (`alpha = 0.72–0.79` nei layer `13, 15, 16, 17` della 3B) a `v0` di layer `0`. `X0` invece opera un guadagno ortogonale di `-0.0120` nats tramite forte re-iniezione iniziale (`x0_lambda` fino a `+0.49` al layer `2` della 3B) e lieve sottrazione nei layer profondi (`-0.0756` al layer `17`) prima della `lm_head` legata (tabella completa dei 18 layer in [`EXP06_NEXTGEN_ARCH_PILOTS.md`](../../experiments/studies/EXP06_NEXTGEN_ARCH_PILOTS.md)).
 2. **Cooldown `1-sqrt` e/o estensione al `40%` (`decay_tokens = 1.2B`) dal `stage1_end.pt` (`88ab4b0c…`):**
    - Negli ultimi `1,060` step (`17,250 → 18,310`) la CE di `A2M32-VRX0` scende ancora di **`-0.037134` nats** (`-0.2387` su tutto il cooldown), indicando che il cooldown lineare termina mentre la curva è ancora ripida. Un branch `1-sqrt` (`~$3.8`) dal `stage1_end.pt` già salvato è la leva a più alto ROI senza riaddestrare Stage 1.
 3. **`k = 4.0` a 3B, conferma multi-seed (`s1338`), e upgrade `full-softmax` / `PLE-context`:**

@@ -1,0 +1,18 @@
+{
+  "run_id": "PILOT-A2W-VRonly-k4-s1337",
+  "data_subdir": "mini_200m",
+  "benchmarks_skipped": true,
+  "ce_12750": null,
+  "ce_13750": null,
+  "delta_early_12750_to_13750": null,
+  "ce_17250": null,
+  "ce_18310": null,
+  "delta_tail_17250_to_18310": null,
+  "scheduled_validation_points": {
+    "250": 4.353463441133499,
+    "500": 3.9351819679141045,
+    "750": 3.7691197767853737,
+    "1000": 3.5997418016195297,
+    "1220": 3.480639301240444
+  }
+}
