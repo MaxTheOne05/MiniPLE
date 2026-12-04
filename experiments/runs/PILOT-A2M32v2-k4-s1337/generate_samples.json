@@ -1,0 +1,50 @@
+[
+  {
+    "prompt_index": 0,
+    "output": {
+      "prompt": "The primary advantage of learning rate warmup in large language models is",
+      "continuations": [
+        " the ability to track the progress of students in a language learning unit. It is important for students who have difficulty accessing language learning units. The learning rates in this unit are designed to increase student engagement by improving their fluency. However, this can be achieved without any difficulty in accessing language learning units. Students with difficulty accessing language learning units should not be given any extra support. For instance, when using the same unit of study in a language learning unit, students may not have enough time to access the unit during this time period. The difficulty level of the lesson plan is also very high, so the teacher should have some time to adjust the teaching"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.3461374309999883,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 369.79531404681956,
+      "tokens_per_second_per_sequence": 369.79531404681956
+    }
+  },
+  {
+    "prompt_index": 1,
+    "output": {
+      "prompt": "Question: Why does water expand when it freezes? Answer:",
+      "continuations": [
+        " Water expands because water freezes when it freezes because it does not release heat until it freezes, so water does not move because it does not release heat or heat until it freezes.\n\nQuestion: When does water freezes? Answer: Water freezes when it freezes after being frozen.\n\nQuestion: What is the main reason for the slow freezing process in ice dams? Answer: The main reason is to keep the water temperature low during storage and freezing, which is necessary for the water to continue to freeze when it freezes.\n\nQuestion: Which of the following best describes the role of water in ice dams? (A) It increases water temperature (B) It increases"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.3338808040002732,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 383.3703479397853,
+      "tokens_per_second_per_sequence": 383.3703479397853
+    }
+  },
+  {
+    "prompt_index": 2,
+    "output": {
+      "prompt": "def binary_search(arr, target):\n",
+      "continuations": [
+        "text:def method(text, target):\ntext:def method(text, target):text method(text, target):text method(text, target):text method(text, target):text)def method(text, target):text);\nIf the text is not already part of the argument, the target should be:\nsudo target:text method(text, target):text);\nThe target should be a list of the options of the arguments that the method might choose from. The text must be in the target file, and the arguments must be in the target. If the arguments are in the target file, the option"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.34201683499986757,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 374.2505833084198,
+      "tokens_per_second_per_sequence": 374.2505833084198
+    }
+  }
+]

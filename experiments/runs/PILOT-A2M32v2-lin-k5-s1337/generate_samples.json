@@ -1,0 +1,50 @@
+[
+  {
+    "prompt_index": 0,
+    "output": {
+      "prompt": "The primary advantage of learning rate warmup in large language models is",
+      "continuations": [
+        " the ability to achieve high performance in language models. In many systems, performance is achieved by using the ability to use a large language model, which often has a few distinct advantages over the previous models. This means that performance is not dependent on the underlying data structure; rather, it is dependent on the model's underlying assumptions. For instance, in the context of the 1D model, the learning rate is not a large model and is dependent on the data structure, while the data structure is a non-distinguishable model. This difference in data structure can be further enhanced through a model-specific learning curve where the learning rate is more"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.34631090700031564,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 369.61007410570335,
+      "tokens_per_second_per_sequence": 369.61007410570335
+    }
+  },
+  {
+    "prompt_index": 1,
+    "output": {
+      "prompt": "Question: Why does water expand when it freezes? Answer:",
+      "continuations": [
+        " Water expands when it freezes because it absorbs water from the inside environment, so it doesn\u2019t absorb it."
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.3371460719999959,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 379.6573966906592,
+      "tokens_per_second_per_sequence": 379.6573966906592
+    }
+  },
+  {
+    "prompt_index": 2,
+    "output": {
+      "prompt": "def binary_search(arr, target):\n",
+      "continuations": [
+        "def binary_search(arr, target):\ndef binary_search(arr, target)\ndef binary_search(arr, target):\ndef binary_search(arr, target)\ndef binary_search(arr, target):\ndef binary_search(arr, target):\ndef binary_search(arr, target):\ndef binary_search(arr, target):\ndef binary_search(arr, target):\ndef binary_search(arr, target):\ndef binary_search(arr, target):\ndef binary_search(arr, target):\ndef binary_search(arr, target):\ndef binary_search(arr, target):\ndef binary"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.33679827100013426,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 380.04945696395504,
+      "tokens_per_second_per_sequence": 380.04945696395504
+    }
+  }
+]
