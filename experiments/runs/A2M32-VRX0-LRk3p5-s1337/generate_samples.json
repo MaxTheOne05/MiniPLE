@@ -1,0 +1,50 @@
+[
+  {
+    "prompt_index": 0,
+    "output": {
+      "prompt": "The primary advantage of learning rate warmup in large language models is",
+      "continuations": [
+        " the ability to perform real-time language understanding. This enables applications to access large language models at the moment they are ready for use, which is particularly valuable when deploying and deploying large language models for real-time use. It allows models to be started and ready before deployment, which is especially beneficial for applications that do not require continuous integration or ongoing deployment. For instance, if a model needs to be started, deployed, and ready to be used in production, the system can automatically be started at the moment the model is ready. This eliminates the need to manually setup the model at the moment of use.\n\nHowever, this functionality comes with a trade-off"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.3229352599992126,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 396.3642743759604,
+      "tokens_per_second_per_sequence": 396.3642743759604
+    }
+  },
+  {
+    "prompt_index": 1,
+    "output": {
+      "prompt": "Question: Why does water expand when it freezes? Answer:",
+      "continuations": [
+        " Water expands when it freezes because it expands when it freezes and contracts when it freezes. The expansion occurs due to the presence of air, which is essential to the process. If the air does not flow properly, the ice will expand and burst, preventing further freezing. This phenomenon is the basis for the behavior of water ice at constant atmospheric pressure.\n\nQuestion: What causes water to expand when it freezes? Answer: Water expands when it freezes due to the presence of air, which is needed to overcome the heat created by the freezing state.\n\nQuestion: Is it true that water expands when it is heated to its freezing point? Answer: No,"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.27841014099976746,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 459.753367964089,
+      "tokens_per_second_per_sequence": 459.753367964089
+    }
+  },
+  {
+    "prompt_index": 2,
+    "output": {
+      "prompt": "def binary_search(arr, target):\n",
+      "continuations": [
+        "target = [[[[-1]+2*]/[-2]]\narr = [[-1]+2*]\ntarget = [[-2]+3*]\nThis means that the string \"Arroyo\" is searched for when the target is the first character.\nIt is not necessary to know what a \"target\" is to use this feature. A string \"Arroyo\" is searched only when the target is \"Arroyo\"."
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.2910673120022693,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 439.7608206826126,
+      "tokens_per_second_per_sequence": 439.7608206826126
+    }
+  }
+]
