@@ -1,0 +1,50 @@
+[
+  {
+    "prompt_index": 0,
+    "output": {
+      "prompt": "The primary advantage of learning rate warmup in large language models is",
+      "continuations": [
+        " that it enables a more efficient and natural learning process, making it a preferred choice for developers who require rapid and flexible training. However, the effectiveness of learning rate warmup depends heavily on the model's accuracy and adaptability, which can be improved through training experience. The model's performance is influenced by its ability to learn quickly and adapt over time, with the quality of the input data and the model's internal architecture acting as its primary learning source.\n\nDespite its strengths, learning rate warmup presents certain limitations. These include a high computational cost, which can hinder the speed of training, especially for complex or large language models. Additionally, the process"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.3048521939999773,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 419.8756069966468,
+      "tokens_per_second_per_sequence": 419.8756069966468
+    }
+  },
+  {
+    "prompt_index": 1,
+    "output": {
+      "prompt": "Question: Why does water expand when it freezes? Answer:",
+      "continuations": [
+        " When water freezes, it expands because there is a small amount of water surrounding it, causing the surrounding liquid to shrink. This causes the liquid to fall to the bottom of the container. As the container cools, the surrounding liquid expands, and the amount of water remaining inside increases. This process is essential for maintaining the temperature of the surrounding water. Therefore, if the water expands, the container will cool faster than it would normally. In contrast, if the surrounding liquid expands, the container will expand slightly before cooling completely, resulting in less cooling. This principle applies to both liquids and solids, making freezing and thawing of water a common everyday phenomenon"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.29176038399964455,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 438.7161760801492,
+      "tokens_per_second_per_sequence": 438.7161760801492
+    }
+  },
+  {
+    "prompt_index": 2,
+    "output": {
+      "prompt": "def binary_search(arr, target):\n",
+      "continuations": [
+        "return '<A>' if the target is in 'shell'.\ndef binary_search_export(arr, target):\nreturn '<C>' if the target is in 'mask'.\ndef binary_search_apply(arr, target):\nreturn '<A>' if the target is in 'bask'.\ndef binary_search_bind(arr, target, target, 'mask'):\nreturn '<B>' if the target is in 'mask'.\ndef binary_search_mask (arr, target, target):\ndef binary_search_mask (arr, target"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.29768084899842506,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 429.99071129589936,
+      "tokens_per_second_per_sequence": 429.99071129589936
+    }
+  }
+]

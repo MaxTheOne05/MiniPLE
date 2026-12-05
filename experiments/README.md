@@ -1,8 +1,8 @@
 # MiniPLE Experiments — Indice Unico, Stato & Regole
 
-> **Ultimo aggiornamento:** 2026-12-04  
+> **Ultimo aggiornamento:** 2026-12-05  
 > **Obiettivo Track A (Equal Tokens):** battere il target storico `CE = 3.0081611946225166` e il nostro controllo `CD-C0-s1337` (`CE = 3.0092464611`) sul corpus congelato da `2,999,910,400` token restando nella banda parametri ±10% (`131,846,415 – 161,145,617`).  
-> **Miglior risultato attuale (singolo seed `1337`):** **`A2M32-VRX0-LRk3p5-s1337` → `CE = 2.919950` (`-0.089296` nats vs `C0`, PPL `18.540`, zero-shot `acc_norm` `43.57%`)**.
+> **Miglior risultato attuale (singolo seed `1337`):** **`A2M32v2-40lin-fullce-LRk4-s1337` → `CE = 2.909934` (`-0.099312` nats vs `C0`, PPL `18.356`, zero-shot `acc_norm` `44.20%`)**.
 
 ---
 
@@ -22,6 +22,7 @@ Ogni dossier in `experiments/studies/` segue una struttura fissa (**YAML frontma
 | **EXP07B** | Dissezione Causale `VR` vs `X0` & Anatomia 18L | Causale (`EXP06/07`) | `PILOT-A2W-VRonly-k4-s1337` | `3.480639` *(200M)* | `-0.013279` *(vs A2W-k4)* | **`VR` = 52.49%** + 100% stabilità `grad_norm`; `X0` = 47.51% | [`studies/EXP07B_VR_VS_X0_MECHANISM.md`](studies/EXP07B_VR_VS_X0_MECHANISM.md) |
 | **EXP08** | Proposta Formale: `A2M32-v2` + Cooldown Intelligente | Proposta (`Road to 0.10 nats`) | — | — | — | Target **`CE ≤ 2.909246`** (`≥ 0.1000` nats vs `C0`) | [`PROPOSAL_EXP8_ROAD_TO_010_NATS.md`](PROPOSAL_EXP8_ROAD_TO_010_NATS.md) |
 | **EXP08A** | Screening & Shootout `mini_200m` (`v2`, `full-softmax`, `40% lin`, `k=5`) | Pre-registrato (`EXP08`) | **`PILOT-A2M32v2-40lin-k5-s1337`** | **`3.422527`** *(200M)* | **`-0.017759`** *(vs v1-k4)* | **`v2 + 40% lin + fullce` vince**; promosso a 3B `k=4` | [`studies/EXP08A_ROAD_TO_010_PILOTS.md`](studies/EXP08A_ROAD_TO_010_PILOTS.md) |
+| **EXP08B** | Flagship 3B (`A2M32-v2`, `40% lin`, `fullce`, `k=4`) | Promosso da `EXP08A` | **`A2M32v2-40lin-fullce-LRk4-s1337`** | **`2.909934`** | **`-0.099312`** | **Nuovo record assoluto** (PPL `18.356`, `acc_norm 44.20%`) | [`studies/EXP08B_A2M32V2_3B.md`](studies/EXP08B_A2M32V2_3B.md) |
 | **NEXT** | Proposta `k=4/5`, `ple_dim=16`, Optuna & Piano Ablation | Bozza per revisione | — | — | — | Tier 1–2 in attesa di approvazione budget | [`NEXT_STUDY_LR45_REBALANCE_HPO.md`](NEXT_STUDY_LR45_REBALANCE_HPO.md) |
 
 ---
@@ -41,7 +42,8 @@ experiments/
 │   ├── EXP06_NEXTGEN_ARCH_PILOTS.md
 │   ├── EXP07_A2M32_VRX0_3B.md
 │   ├── EXP07B_VR_VS_X0_MECHANISM.md
-│   └── EXP08A_ROAD_TO_010_PILOTS.md
+│   ├── EXP08A_ROAD_TO_010_PILOTS.md
+│   └── EXP08B_A2M32V2_3B.md
 ├── NEXT_STUDY_LR45_REBALANCE_HPO.md   # Proposta prossima fase: k=4/5, ple=16, Optuna HPO, ablation Tier 1–3
 ├── PROPOSAL_EXP4_TIER3.md             # Pre-registrazione Tier 3 frontier pilots (mini_200m)
 ├── PROPOSAL_EXP6_NEXTGEN_ARCH.md      # Pre-registrazione EXP06 next-gen arch pilots (mini_200m)
