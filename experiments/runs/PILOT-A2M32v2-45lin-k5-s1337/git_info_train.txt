@@ -1,0 +1,4 @@
+requested_ref=run/PILOT-A2M32v2-45lin-k5-s1337
+resolved_sha=6a7d03972a3ff0528ffa0e69e539da98fe08a41f
+utc=2026-12-05T15:50:04.934873+00:00
+run/A2M32-VRX0-40lin-fullce-LRk4-s1337

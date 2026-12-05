@@ -77,3 +77,15 @@ Con 3 account Modal da `$30.00` ciascuno (`$90.00` cap totale), il piano operati
 | **`modalspam1`** | `$30.00` | `A2M32v2-40lin-fullce-LRk4-s1338` (`$13.80`) + `A2M32v2-30lin-fullce-LRk4-s1337` (`$13.80`) | **`~$27.60`** | `~$2.40` |
 | **`modalspam2`** | `$30.00` | **Wave-1:** `PILOT-A2M32v2-45lin-k5-s1337` (`$1.40`) + `PILOT-A2M32v2-50lin-k5-s1337` (`$1.40`) + `A2M32-noVRX0-LRk3p5-s1337` (`$11.80`) · **Wave-2 (Adattivo):** default `A2M32-VRX0-40lin-fullce-LRk4-s1337` (`$11.80`, isolamento 1-fattore `v1 vs v2` a 3B) oppure push 3B `45%/50% linear` se Wave-1 guadagna `≥ 0.003` nats su `40% linear` | **`~$26.40`** | `~$3.60` |
 | **Totale `EXP09`** | **`$90.00`** | **13 run taggate** (`7` `mini_200m` + `6` `3B`) | **`~$80.40`** | **`~$9.60`** |
+
+---
+
+## 7. Execution Closure — `EXP09` Complete
+
+Tutte le **13 run** di `EXP09` sono state eseguite, raccolte senza `.pt` in `experiments/runs/` e verificate su `matteologozzi25` (`$27.10`, `$2.90` residui), `modalspam1` (`$27.66`, `$2.34` residui) e `modalspam2` (`$28.60`, `$1.40` residui):
+- **Spesa effettiva:** **`$83.3620` metered** (`38.08 GPU-h`, `$0` billed) contro `$80.40` stimati (`$6.64` crediti residui complessivi).
+- **Esiti principali:**
+  1. **Multi-seed (`s1337` vs `s1338`):** `CD-C0` `3.007463 ± 0.001784`; `CD-LRk3` `2.987589 ± 0.002172` (paired `-0.019874 ± 0.000389`, chiude `LR-3`); flagship `A2M32v2-40lin-fullce-LRk4` **`2.910421 ± 0.000487`** (paired `-0.097042 ± 0.002271` vs `CD-C0`, target superato a `s15750` su entrambi i seed).
+  2. **Isolamenti `3B`:** `VR+X0` = `-0.027537` (`108.9%` transfer da 200M); `30% → 40% linear` = `-0.008292` (`2.20×` amplificazione); `v1 → v2` = `-0.002378`; `pr360` lossless (`+0.000654` vs `fullce`).
+  3. **Micro-ablation `200M`:** `VR × X0` super-additivo (`126.2%`), **`--branch-scale` ONLY = `102.4%` di `v2`** (`3.433468` vs `3.433631`), `wd=0.0333` (`98.64%` dinamica LR), e U-curve cooldown (`45%` `3.422341`, `50%` `3.423868`).
+- **Documentazione completa:** [`studies/EXP09_COMPLETE_ABLATION_AND_MULTISEED.md`](studies/EXP09_COMPLETE_ABLATION_AND_MULTISEED.md) e [`../docs/experiments/EXP05_COMPLETE_ABLATION_AND_ORTHOGONALITY_REPORT.md`](../docs/experiments/EXP05_COMPLETE_ABLATION_AND_ORTHOGONALITY_REPORT.md).

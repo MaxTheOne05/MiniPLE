@@ -119,3 +119,5 @@ Per verificare se una coda `1-sqrt` nell'ultimo `25%` del cooldown (`frac > 0.75
 | `18,310` | **`2.911086`** | **`2.909934`** | **`+0.001152`** |
 
 - **Diagnosi & Verdetto:** `linear-tail-sqrt` scatta avanti fino a **`-0.0110` nats** a step `17,000` grazie al decadimento iniziale più rapido, ma poi si blocca sulla coda a LR troppo basso (`lr = 5.3e-5` a `18,000`, guadagnando solo `-0.020016` da `17,250→18,310` contro `-0.031345` di `40lin`) venendo superato da `40% linear` dopo step `18,000` (`+0.000984` a `18,250`, `+0.001152` a `18,310`). **`A2M32v2-40lin-fullce-LRk4-s1337` (`CE = 2.909934`, `-0.099312` nats vs `C0`) rimane il nostro miglior modello a 3B.**
+
+> **Addendum `EXP09` (`2026-12-06`):** in [`EXP09_COMPLETE_ABLATION_AND_MULTISEED.md`](EXP09_COMPLETE_ABLATION_AND_MULTISEED.md), la replica `s1338` (`2.910908`) fissa la media 2-seed a **`2.910421 ± 0.000487`** (`-0.097042` vs 2-seed `C0`), l'isolamento `30lin` (`2.918226`) quantifica il `40% linear` a **`-0.008292` nats**, l'isolamento `v1` (`2.912312`) quantifica `v1 → v2` a **`-0.002378` nats**, e il leave-one-out su `200M` mostra che **`--branch-scale` genera il `102.4%`** del guadagno di `v2`.

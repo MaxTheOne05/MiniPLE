@@ -1,0 +1,18 @@
+{
+  "run_id": "PILOT-A2M32v2-45lin-k5-s1337",
+  "data_subdir": "mini_200m",
+  "benchmarks_skipped": true,
+  "ce_12750": null,
+  "ce_13750": null,
+  "delta_early_12750_to_13750": null,
+  "ce_17250": null,
+  "ce_18310": null,
+  "delta_tail_17250_to_18310": null,
+  "scheduled_validation_points": {
+    "250": 4.173127740621567,
+    "500": 3.8167461827397346,
+    "750": 3.660977363586426,
+    "1000": 3.509246326982975,
+    "1220": 3.4223405718803406
+  }
+}
