@@ -1,0 +1,50 @@
+[
+  {
+    "prompt_index": 0,
+    "output": {
+      "prompt": "The primary advantage of learning rate warmup in large language models is",
+      "continuations": [
+        " that it is efficient and efficient. For example, a student is able to learn about a language in the first hour of class and the second hour of classes. But in a large language model, if students are unable to learn the language during the hour-long learning period, they may miss the opportunity to do so. The primary advantage of this approach is that it is efficient and efficient, allowing learners to quickly learn at a fast pace, even after all the information is lost and the task is completed. Furthermore, this method is more powerful than learning rate, where learning is delayed by a few hours or even a few days in a few months"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.29561100799992346,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 433.0014665760794,
+      "tokens_per_second_per_sequence": 433.0014665760794
+    }
+  },
+  {
+    "prompt_index": 1,
+    "output": {
+      "prompt": "Question: Why does water expand when it freezes? Answer:",
+      "continuations": [
+        " Water expands because it freezes because it freezes because it has already thawed.\n\nQuestion: What happens when a water body freezes? Answer: When a water body freezes, it releases a burst of energy to generate heat.\n\nQuestion: Which of the following best describes the main idea of the text?  \nA) Water freezes and is not suitable for swimming.  \nB) Water is essential for proper water movement and recovery.  \nC) Water is always harmful and not suitable for swimming.  \nD) Water is not appropriate for swimming. Answer: B) Water is essential for proper water movement and recovery.\n\nQuestion: How can"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.3083817290003026,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 415.0699861984184,
+      "tokens_per_second_per_sequence": 415.0699861984184
+    }
+  },
+  {
+    "prompt_index": 2,
+    "output": {
+      "prompt": "def binary_search(arr, target):\n",
+      "continuations": [
+        "def binary_search(arr, target):\ndef binary_search(arr, target)\ndef binary_search(arr, target):\ndef binary_search(arr, target)\ndef binary_search(arr, target):\ndef binary_search(arr, target):\ndef binary_search(arr, target):\ndef binary_search(arr, target):\ndef binary_search(arr, target):\ndef binary_search(arr, target):\ndef binary_search(arr, target):\ndef binary_search(arr, target):\ndef binary_search(arr, target):\ndef binary_search(arr, target):\ndef binary"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.28303058400024383,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 452.24794504854543,
+      "tokens_per_second_per_sequence": 452.24794504854543
+    }
+  }
+]

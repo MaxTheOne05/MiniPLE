@@ -1,0 +1,50 @@
+[
+  {
+    "prompt_index": 0,
+    "output": {
+      "prompt": "The primary advantage of learning rate warmup in large language models is",
+      "continuations": [
+        " that it allows models to adapt to varying levels of difficulty by using a more nuanced learning strategy. For example, the model might learn to recognize words when it encounters a more challenging sentence or sentence fragment, which can result in an increase in accuracy. As these models improve, they can progressively increase the difficulty of the learning phase, refining their understanding of the language's structure and content. This iterative progression supports the development of a more accurate model, reinforcing the model's ability to predict outcomes accurately.\n\nOne example of how the learning rate model might adapt is by training it to recognize a more difficult word or sentence. Instead of being limited to single"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.2772225169974263,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 461.7229559357487,
+      "tokens_per_second_per_sequence": 461.7229559357487
+    }
+  },
+  {
+    "prompt_index": 1,
+    "output": {
+      "prompt": "Question: Why does water expand when it freezes? Answer:",
+      "continuations": [
+        " Water expands when it freezes because it freezes because it expands as it freezes and expands as the water expands. This behavior is known as expansion and contraction.\nThe water expands when it freezes and contracts when it freezes. However, this behavior is not the same as expansion and contraction. In terms of the temperature difference between the liquid and the gas phase, the temperature is the same.\nQuestion: Which of the following is a consequence of the liquid freezing?\nA) Increased pressure in the pipeline\nB) Higher gas pressure\nC) Decreased pressure in the pipeline\nD) Increased flow velocity in the pipeline\nAnswer: C) Decreased pressure"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.2928688650026743,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 437.05567677476125,
+      "tokens_per_second_per_sequence": 437.05567677476125
+    }
+  },
+  {
+    "prompt_index": 2,
+    "output": {
+      "prompt": "def binary_search(arr, target):\n",
+      "continuations": [
+        ": int type(int) => int\n: int a = b\n: a = a\n: int a = b\n: int a =\n: int a = a\n: int a =\n: int a =\n: int a =\n: int a =\n: int a =\n: int a =\n: int a =\n: int a =\n: int a =\n: int a =\n: int a =\n: int a =\n: int a =\n: int a =\n: int a =\n: int a =\n: int a =\n: int a =\n: int a =\n: int a =\n: int a =\n: int a =\n: int a"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.3027687909998349,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 422.7648417041432,
+      "tokens_per_second_per_sequence": 422.7648417041432
+    }
+  }
+]

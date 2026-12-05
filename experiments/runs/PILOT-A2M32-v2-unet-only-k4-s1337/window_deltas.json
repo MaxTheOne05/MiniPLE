@@ -1,0 +1,18 @@
+{
+  "run_id": "PILOT-A2M32-v2-unet-only-k4-s1337",
+  "data_subdir": "mini_200m",
+  "benchmarks_skipped": true,
+  "ce_12750": null,
+  "ce_13750": null,
+  "delta_early_12750_to_13750": null,
+  "ce_17250": null,
+  "ce_18310": null,
+  "delta_tail_17250_to_18310": null,
+  "scheduled_validation_points": {
+    "250": 4.283110752701759,
+    "500": 3.908925123512745,
+    "750": 3.725044324994087,
+    "1000": 3.561918720602989,
+    "1220": 3.4431535080075264
+  }
+}

@@ -1,8 +1,8 @@
 # MiniPLE Experiments — Indice Unico, Stato & Regole
 
-> **Ultimo aggiornamento:** 2026-12-05  
-> **Obiettivo Track A (Equal Tokens):** battere il target storico `CE = 3.0081611946225166` e il nostro controllo `CD-C0-s1337` (`CE = 3.0092464611`) sul corpus congelato da `2,999,910,400` token restando nella banda parametri ±10% (`131,846,415 – 161,145,617`).  
-> **Miglior risultato attuale (singolo seed `1337`):** **`A2M32v2-40lin-fullce-LRk4-s1337` → `CE = 2.909934` (`-0.099312` nats vs `C0`, PPL `18.356`, zero-shot `acc_norm` `44.20%`)**.
+> **Ultimo aggiornamento:** 2026-12-06  
+> **Obiettivo Track A (Equal Tokens):** battere il target storico `CE = 3.0081611946225166` e il controllo `CD-C0` (`3.009246` su `s1337`, 2-seed `3.007463 ± 0.001784`) sul corpus congelato da `2,999,910,400` token restando nella banda parametri ±10% (`131,846,415 – 161,145,617`).  
+> **Miglior risultato attuale:** **`A2M32v2-40lin-fullce-LRk4`** → **`s1337`: `CE = 2.909934` (`-0.099312` nats vs `C0-s1337`, PPL `18.356`, `acc_norm 44.20%`)** | **Media 2-seed (`s1337/s1338`): `2.910421 ± 0.000487` (`-0.097042 ± 0.002271` vs 2-seed `C0`, `acc_norm 43.90%`)**.
 
 ---
 
@@ -24,6 +24,7 @@ Ogni dossier in `experiments/studies/` segue una struttura fissa (**YAML frontma
 | **EXP08A** | Screening & Shootout `mini_200m` (`v2`, `full-softmax`, `40% lin`, `k=5`) | Pre-registrato (`EXP08`) | **`PILOT-A2M32v2-40lin-k5-s1337`** | **`3.422527`** *(200M)* | **`-0.017759`** *(vs v1-k4)* | **`v2 + 40% lin + fullce` vince**; promosso a 3B `k=4` | [`studies/EXP08A_ROAD_TO_010_PILOTS.md`](studies/EXP08A_ROAD_TO_010_PILOTS.md) |
 | **EXP08B** | Flagship 3B (`A2M32-v2`, `40% lin`, `fullce`, `k=4`) | Promosso da `EXP08A` | **`A2M32v2-40lin-fullce-LRk4-s1337`** | **`2.909934`** | **`-0.099312`** | **Nuovo record assoluto** (PPL `18.356`, `acc_norm 44.20%`) | [`studies/EXP08B_A2M32V2_3B.md`](studies/EXP08B_A2M32V2_3B.md) |
 | **EXP08C** | Cooldown Branch (`linear-tail-sqrt`, `frac>0.75`) | Branch da `EXP08B` | `A2M32v2-40lintail-fullce-LRk4-s1337` | `2.911086` | `-0.098160` | **Negativo (`+0.001152` vs `40lin`)**: `40lin` resta record | [`studies/EXP08B_A2M32V2_3B.md#8-exp08c--cooldown-branch-control-linear-tail-sqrt-a2m32v2-40lintail-fullce-lrk4-s1337`](studies/EXP08B_A2M32V2_3B.md#8-exp08c--cooldown-branch-control-linear-tail-sqrt-a2m32v2-40lintail-fullce-lrk4-s1337) |
+| **EXP09** | Chiusura Causale & Multi-Seed (`6` 3B + `7` 200M) | Pre-reg (`ABLATION_MASTER_PLAN`) | **`A2M32v2-40lin-fullce-LRk4` (2-seed)** | **`2.910421 ± 0.000487`** | **`-0.097042`** *(2-seed)* | **Catena causale chiusa**: `VR+X0` `-0.0275`, `40% lin` `-0.0083`, `branch_scale` = `102.4%` di `v2` | [`studies/EXP09_COMPLETE_ABLATION_AND_MULTISEED.md`](studies/EXP09_COMPLETE_ABLATION_AND_MULTISEED.md) |
 | **NEXT** | Proposta `k=4/5`, `ple_dim=16`, Optuna & Piano Ablation | Bozza per revisione | — | — | — | Tier 1–2 in attesa di approvazione budget | [`NEXT_STUDY_LR45_REBALANCE_HPO.md`](NEXT_STUDY_LR45_REBALANCE_HPO.md) |
 
 ---
@@ -44,7 +45,8 @@ experiments/
 │   ├── EXP07_A2M32_VRX0_3B.md
 │   ├── EXP07B_VR_VS_X0_MECHANISM.md
 │   ├── EXP08A_ROAD_TO_010_PILOTS.md
-│   └── EXP08B_A2M32V2_3B.md
+│   ├── EXP08B_A2M32V2_3B.md
+│   └── EXP09_COMPLETE_ABLATION_AND_MULTISEED.md
 ├── NEXT_STUDY_LR45_REBALANCE_HPO.md   # Proposta prossima fase: k=4/5, ple=16, Optuna HPO, ablation Tier 1–3
 ├── PROPOSAL_EXP4_TIER3.md             # Pre-registrazione Tier 3 frontier pilots (mini_200m)
 ├── PROPOSAL_EXP6_NEXTGEN_ARCH.md      # Pre-registrazione EXP06 next-gen arch pilots (mini_200m)
@@ -67,6 +69,7 @@ experiments/
 - [`EXP02_HYBRID_PLE_LRK3_REPORT.md`](../docs/experiments/EXP02_HYBRID_PLE_LRK3_REPORT.md) (report completo EXP03 + EXP04)
 - [`EXP03_NEXTGEN_A2M32_VRX0_REPORT.md`](../docs/experiments/EXP03_NEXTGEN_A2M32_VRX0_REPORT.md) (report completo EXP05 → EXP06 → EXP07)
 - [`EXP04_ROAD_TO_0099_NATS_FINAL_REPORT.md`](../docs/experiments/EXP04_ROAD_TO_0099_NATS_FINAL_REPORT.md) (report finale EXP08A → EXP08B → EXP08C + sintesi 8 curve cooldown)
+- [`EXP05_COMPLETE_ABLATION_AND_ORTHOGONALITY_REPORT.md`](../docs/experiments/EXP05_COMPLETE_ABLATION_AND_ORTHOGONALITY_REPORT.md) (capstone EXP01 → EXP09: chiusura causale, multi-seed & leggi di ortogonalità)
 
 ---
 

@@ -1,0 +1,18 @@
+{
+  "run_id": "PILOT-CD-LRk3-wd033-s1337",
+  "data_subdir": "mini_200m",
+  "benchmarks_skipped": true,
+  "ce_12750": null,
+  "ce_13750": null,
+  "delta_early_12750_to_13750": null,
+  "ce_17250": null,
+  "ce_18310": null,
+  "delta_tail_17250_to_18310": null,
+  "scheduled_validation_points": {
+    "250": 4.59651044011116,
+    "500": 4.015815801918507,
+    "750": 3.8051445186138153,
+    "1000": 3.6334586292505264,
+    "1220": 3.5195406153798103
+  }
+}

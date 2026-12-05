@@ -6,6 +6,8 @@
 > **Controllo di riferimento:** [`CD-C0-s1337`](../../experiments/runs/CD-C0-s1337/) (`CE = 3.0092464611`, seed `1337`); target storico protocollo: `3.0081611946225166`.  
 > **Stato metodologico:** `EXP08A` è pre-registrato su `mini_200m` ([`PROPOSAL_EXP8_ROAD_TO_010_NATS.md`](../../experiments/PROPOSAL_EXP8_ROAD_TO_010_NATS.md)); `EXP08B` (`A2M32v2-40lin-fullce-LRk4-s1337`, tag `run/A2M32v2-40lin-fullce-LRk4-s1337` @ `5ee95e7`) è la run completa a 3B promossa dal vincitore di `EXP08A` su **singolo seed (`1337`)**; `EXP08C` (`A2M32v2-40lintail-fullce-LRk4-s1337`, tag `run/A2M32v2-40lintail-fullce-LRk4-s1337` @ `1af59f4`) è un branch controllato di cooldown da `stage1_end.pt`.
 
+> **Nota di chiusura (`2026-12-06`):** le ablation causali Tier 1–3 e la chiusura multi-seed (`s1338`) di `EXP08` sono ora completate in [`EXP05_COMPLETE_ABLATION_AND_ORTHOGONALITY_REPORT.md`](EXP05_COMPLETE_ABLATION_AND_ORTHOGONALITY_REPORT.md) e [`EXP09_COMPLETE_ABLATION_AND_MULTISEED.md`](../../experiments/studies/EXP09_COMPLETE_ABLATION_AND_MULTISEED.md).
+
 ---
 
 ## 1. Question and Claim

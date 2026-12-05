@@ -1,0 +1,50 @@
+[
+  {
+    "prompt_index": 0,
+    "output": {
+      "prompt": "The primary advantage of learning rate warmup in large language models is",
+      "continuations": [
+        " the ability to automatically generate and refine training data. A major issue with these models is the high cost associated with learning and training large volumes of data, often requiring costly hardware and resources. By using data-driven approaches, we can significantly reduce both the amount of training data and the cost of acquiring it. We have developed and evaluated a learning rate warmup algorithm based on the HMM (Hierarchical Markov Decision Mutation) technique. The key innovation lies in the method's adaptability to different datasets and training scenarios, enabling the adaptation of the algorithm over time and across different domains.\n\nWe implemented and evaluated a three-step learning rate warmup"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.28842161300053704,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 443.79475819574475,
+      "tokens_per_second_per_sequence": 443.79475819574475
+    }
+  },
+  {
+    "prompt_index": 1,
+    "output": {
+      "prompt": "Question: Why does water expand when it freezes? Answer:",
+      "continuations": [
+        " Water expands when it freezes because it loses its volume due to density, allowing it to expand and fill the space below the surface.\n\nQuestion: Is it true that water expands when it freezes? Answer: No, it is false. Water expands when it freezes because it loses its volume due to density, allowing it to fill the space below the surface.\n\nQuestion: What causes water to expand when it freezes? Answer: When water freezes, its density causes it to expand because it loses its volume, allowing it to fill the space below the surface.\n\nQuestion: Which of the following best describes how water expands when frozen?  \nA) It"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.26836152400210267,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 476.96852399376405,
+      "tokens_per_second_per_sequence": 476.96852399376405
+    }
+  },
+  {
+    "prompt_index": 2,
+    "output": {
+      "prompt": "def binary_search(arr, target):\n",
+      "continuations": [
+        "<div id=\"true\"> <div id=\"true\"> <div id=\"true\" /> <div id=\"true\"> <div id=\"true\" /> <div id=\"true\" /> <div id=\"true\"> <div id=\"true\" /> <div id=\"true\"> <div id=\"true\"> <div id=\"true\"> <div id=\"true\"> <div id=\"true\"> <div id=\"true\" /> <div id=\"true\"> <div id=\"true\"> <div id=\"true\"> <div id=\"true\"> <div id=\"true\"> <div id=\"true\"> <div id"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.28223333800269756,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 453.5254442505888,
+      "tokens_per_second_per_sequence": 453.5254442505888
+    }
+  }
+]

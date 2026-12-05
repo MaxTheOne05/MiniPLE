@@ -91,3 +91,5 @@ Per isolare il meccanismo fisico del guadagno ottenuto in [`EXP06`](EXP06_NEXTGE
 
 ## 7. Come Incorporarlo negli Esperimenti Futuri
 Tutte queste evidenze alimentano direttamente la proposta formale [`../PROPOSAL_EXP8_ROAD_TO_010_NATS.md`](../PROPOSAL_EXP8_ROAD_TO_010_NATS.md) per superare `0.1000` nats (`CE ≤ 2.909246`).
+
+> **Addendum `EXP09` (`2026-12-06`):** `PILOT-A2W-X0only-k4-s1337` (`3.487146`, `-0.006772` vs `A2W-k4`) chiude la fattoriale `2×2` `VR × X0` confermando una **super-additività del `126.2%`** (`-0.005245` nats di sinergia pura); a scala `3B`, `A2M32-noVRX0-LRk3p5-s1337` (`2.947487`) isola il guadagno puro di `VR+X0` a **`-0.027537` nats** (`108.9%` transfer da `200M`). Vedi [`EXP09_COMPLETE_ABLATION_AND_MULTISEED.md`](EXP09_COMPLETE_ABLATION_AND_MULTISEED.md).

@@ -1,0 +1,50 @@
+[
+  {
+    "prompt_index": 0,
+    "output": {
+      "prompt": "The primary advantage of learning rate warmup in large language models is",
+      "continuations": [
+        " the ability to apply the model to real-world conditions. However, the primary advantage of learning rate warmup is that it is more flexible and can be used to perform certain tasks such as estimating the speed at which a system must be run.\nThe following two examples are used to illustrate the advantages of learning rate warmup. (1) A model can be created with a 100% accuracy. This can be achieved with a 1:1 ratio, which is sufficient for models with a 30% accuracy.\nThe 0:1 ratio has a significant impact on performance, as shown in Figure 1. Figure 1 compares"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.2891097029996672,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 442.73851300019265,
+      "tokens_per_second_per_sequence": 442.73851300019265
+    }
+  },
+  {
+    "prompt_index": 1,
+    "output": {
+      "prompt": "Question: Why does water expand when it freezes? Answer:",
+      "continuations": [
+        " Water expands when it freezes to prevent freezing, which makes it useful for making ice crystals."
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.26931482400004825,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 475.2801873244715,
+      "tokens_per_second_per_sequence": 475.2801873244715
+    }
+  },
+  {
+    "prompt_index": 2,
+    "output": {
+      "prompt": "def binary_search(arr, target):\n",
+      "continuations": [
+        "If we consider an array of binary objects, we should define what we should do to do it.\nWe can specify the following:\nWe can specify which of the following:\nWe can specify that we have the following to use:\nWe can specify the default state for each of the following:\nWe can specify that we have to choose the correct state for the array. The default state for the array is that it will need to hold the array. When we specify a state, we can also specify that we need to select the correct state in the array."
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.28830761599965626,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 443.9702349040707,
+      "tokens_per_second_per_sequence": 443.9702349040707
+    }
+  }
+]
