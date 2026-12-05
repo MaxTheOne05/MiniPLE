@@ -23,6 +23,7 @@ Ogni dossier in `experiments/studies/` segue una struttura fissa (**YAML frontma
 | **EXP08** | Proposta Formale: `A2M32-v2` + Cooldown Intelligente | Proposta (`Road to 0.10 nats`) | — | — | — | Target **`CE ≤ 2.909246`** (`≥ 0.1000` nats vs `C0`) | [`PROPOSAL_EXP8_ROAD_TO_010_NATS.md`](PROPOSAL_EXP8_ROAD_TO_010_NATS.md) |
 | **EXP08A** | Screening & Shootout `mini_200m` (`v2`, `full-softmax`, `40% lin`, `k=5`) | Pre-registrato (`EXP08`) | **`PILOT-A2M32v2-40lin-k5-s1337`** | **`3.422527`** *(200M)* | **`-0.017759`** *(vs v1-k4)* | **`v2 + 40% lin + fullce` vince**; promosso a 3B `k=4` | [`studies/EXP08A_ROAD_TO_010_PILOTS.md`](studies/EXP08A_ROAD_TO_010_PILOTS.md) |
 | **EXP08B** | Flagship 3B (`A2M32-v2`, `40% lin`, `fullce`, `k=4`) | Promosso da `EXP08A` | **`A2M32v2-40lin-fullce-LRk4-s1337`** | **`2.909934`** | **`-0.099312`** | **Nuovo record assoluto** (PPL `18.356`, `acc_norm 44.20%`) | [`studies/EXP08B_A2M32V2_3B.md`](studies/EXP08B_A2M32V2_3B.md) |
+| **EXP08C** | Cooldown Branch (`linear-tail-sqrt`, `frac>0.75`) | Branch da `EXP08B` | `A2M32v2-40lintail-fullce-LRk4-s1337` | `2.911086` | `-0.098160` | **Negativo (`+0.001152` vs `40lin`)**: `40lin` resta record | [`studies/EXP08B_A2M32V2_3B.md#8-exp08c--cooldown-branch-control-linear-tail-sqrt-a2m32v2-40lintail-fullce-lrk4-s1337`](studies/EXP08B_A2M32V2_3B.md#8-exp08c--cooldown-branch-control-linear-tail-sqrt-a2m32v2-40lintail-fullce-lrk4-s1337) |
 | **NEXT** | Proposta `k=4/5`, `ple_dim=16`, Optuna & Piano Ablation | Bozza per revisione | — | — | — | Tier 1–2 in attesa di approvazione budget | [`NEXT_STUDY_LR45_REBALANCE_HPO.md`](NEXT_STUDY_LR45_REBALANCE_HPO.md) |
 
 ---
@@ -48,6 +49,7 @@ experiments/
 ├── PROPOSAL_EXP4_TIER3.md             # Pre-registrazione Tier 3 frontier pilots (mini_200m)
 ├── PROPOSAL_EXP6_NEXTGEN_ARCH.md      # Pre-registrazione EXP06 next-gen arch pilots (mini_200m)
 ├── PROPOSAL_EXP8_ROAD_TO_010_NATS.md  # Proposta formale EXP08 (A2M32-v2 + cooldown intelligente, ≥0.10 nats)
+├── ABLATION_MASTER_PLAN.md            # Piano completo di ablation a 3 Tier (multi-seed + causale 3B + micro 200M)
 ├── runs/<Run ID>/                     # Evidenze leggere grezze per ogni run (25 file: json, log, plot, hash; ZERO .pt/.bin)
 ├── analysis/                          # Dati diagnostici grezzi (es. token_freq_3b.json)
 ├── data_hashes/                       # SHA256 dei corpus ausiliari (es. mini_200m)
@@ -64,6 +66,7 @@ experiments/
 - [`EXP01_CURVE_SHAPE_REPORT.md`](../docs/experiments/EXP01_CURVE_SHAPE_REPORT.md) (report completo EXP01)
 - [`EXP02_HYBRID_PLE_LRK3_REPORT.md`](../docs/experiments/EXP02_HYBRID_PLE_LRK3_REPORT.md) (report completo EXP03 + EXP04)
 - [`EXP03_NEXTGEN_A2M32_VRX0_REPORT.md`](../docs/experiments/EXP03_NEXTGEN_A2M32_VRX0_REPORT.md) (report completo EXP05 → EXP06 → EXP07)
+- [`EXP04_ROAD_TO_0099_NATS_FINAL_REPORT.md`](../docs/experiments/EXP04_ROAD_TO_0099_NATS_FINAL_REPORT.md) (report finale EXP08A → EXP08B → EXP08C + sintesi 8 curve cooldown)
 
 ---
 
