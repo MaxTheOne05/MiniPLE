@@ -98,3 +98,24 @@ Promossa dal vincitore di [`EXP08A`](EXP08A_ROAD_TO_010_PILOTS.md) (`PILOT-A2M32
 ## 7. Come Incorporarlo negli Esperimenti Futuri
 1. **Conferma multi-seed (`s1338` / `s1339`):** verificare la varianza inter-seed della ricetta `A2M32v2-40lin-fullce-LRk4`.
 2. **Sfruttare l'anatomia appresa:** l'amplificazione di `ple_lambda` (`~2–3×`) e `attn_lambda` in profondità (`~2×`) suggerisce di testare inizializzazioni/scaling dedicati e la potatura selettiva degli skip `u_lambda`.
+
+## 8. `EXP08C` — Cooldown Branch Control: `linear-tail-sqrt` (`A2M32v2-40lintail-fullce-LRk4-s1337`)
+
+Per verificare se una coda `1-sqrt` nell'ultimo `25%` del cooldown (`frac > 0.75`, da step `16,479` a `18,310`) potesse estrarre quell'ultimo `0.0007` nats di margine rispetto a `40% linear`, abbiamo eseguito un branch controllato da `A2M32v2-40lin-fullce-LRk4-s1337/stage1_end.pt` (`005d1157…`, step `12,817`) su `NVIDIA A100-SXM4-40GB` (`logozzi-2109096`, app `ap-ysyd0KacAfrjeMcfag7kIn`, tag `run/A2M32v2-40lintail-fullce-LRk4-s1337` @ `1af59f4`, `--skip-benchmarks`, `23` file leggeri in [`../runs/A2M32v2-40lintail-fullce-LRk4-s1337/`](../runs/A2M32v2-40lintail-fullce-LRk4-s1337/), `final_l3_mix.pt` SHA256 `a04fbe4b3f433a39b1608a8fbb7112a40395eb4bbb3361d66fb8f62a1062a935`):
+
+- **Risultato finale (`128 × 2048` frozen val):** `bs=20` **`CE = 2.9110860974`** (`PPL = 18.3767`), `bs=4` `CE = 2.9110683575` (`PPL = 18.3764`), **`+0.0011518672` nats peggio del tronco `40lin` (`2.9099342301`)** (`-0.098160` vs `CD-C0-s1337`, `-0.097075` vs target). Costo: `1.9967 h` wall (`1.8852 h` train) / **`$4.5657`** (`$4.56573650`).
+- **Traiettoria della coda (`16,500 → 18,310`):**
+
+| Step | `linear-tail-sqrt` CE | `40lin` Trunk CE | Δ (`tail - 40lin`) |
+|---:|---:|---:|---:|
+| `16,500` | `2.970763` | `2.971833` | `-0.001070` |
+| `16,750` | `2.952235` | `2.961726` | `-0.009491` |
+| `17,000` | `2.939873` | `2.950871` | **`-0.010997`** |
+| `17,250` | `2.931102` | `2.941279` | `-0.010177` |
+| `17,500` | `2.924248` | `2.932668` | `-0.008420` |
+| `17,750` | `2.918697` | `2.924111` | `-0.005415` |
+| `18,000` | `2.914259` | `2.916567` | `-0.002308` |
+| `18,250` | `2.911224` | `2.910240` | `+0.000984` |
+| `18,310` | **`2.911086`** | **`2.909934`** | **`+0.001152`** |
+
+- **Diagnosi & Verdetto:** `linear-tail-sqrt` scatta avanti fino a **`-0.0110` nats** a step `17,000` grazie al decadimento iniziale più rapido, ma poi si blocca sulla coda a LR troppo basso (`lr = 5.3e-5` a `18,000`, guadagnando solo `-0.020016` da `17,250→18,310` contro `-0.031345` di `40lin`) venendo superato da `40% linear` dopo step `18,000` (`+0.000984` a `18,250`, `+0.001152` a `18,310`). **`A2M32v2-40lin-fullce-LRk4-s1337` (`CE = 2.909934`, `-0.099312` nats vs `C0`) rimane il nostro miglior modello a 3B.**

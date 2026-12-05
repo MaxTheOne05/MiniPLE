@@ -1,0 +1,50 @@
+[
+  {
+    "prompt_index": 0,
+    "output": {
+      "prompt": "The primary advantage of learning rate warmup in large language models is",
+      "continuations": [
+        " that it enables them to identify the most likely target word, eliminating the need for explicit knowledge about word boundaries. By applying a rate of 1 in the first two words of the sentence, the model achieves a perfect 80% accuracy when the rate drops below 1. This efficiency is achieved through the use of an encoder-decoder network, which is implemented in the Lua language. The encoder, composed of two neural networks, processes incoming signals and outputs a sequence of encoded tokens. The output stream is then sent to a base station, which retrieves the correct sentence and the next sentence, and finally outputs the resulting token as input"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.3324670049996712,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 385.0006108128733,
+      "tokens_per_second_per_sequence": 385.0006108128733
+    }
+  },
+  {
+    "prompt_index": 1,
+    "output": {
+      "prompt": "Question: Why does water expand when it freezes? Answer:",
+      "continuations": [
+        " When water freezes, it expands because ice crystals are broken away from the surrounding water molecules. As they break apart, the water molecules lose their ability to stick together, which causes them to separate and break off from the ice.\nQuestion: Can water flow around ice in a bottle? Answer: Yes, water can flow around ice in a bottle. As ice is broken away from the surrounding water molecules, the water molecules are drawn into the bottle and flow around the ice. This phenomenon demonstrates the principle of intermolecular forces, which allows water to move freely within a closed container.\nQuestion: How can I make ice drinkable? Answer: One"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.3108757099998911,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 411.7401131148034,
+      "tokens_per_second_per_sequence": 411.7401131148034
+    }
+  },
+  {
+    "prompt_index": 2,
+    "output": {
+      "prompt": "def binary_search(arr, target):\n",
+      "continuations": [
+        "binary_search(arr, target):\n# Set the range of output to the specified length.\nbinary_search(arr, target):\nif not (arr, target) else (arr, target):\nThis will search the given array of\nsamples, and return the desired output.\nYou can use the -e option with\nbinary_search(arr, target):\ndef binary_search(arr, target):\nIf the returned value is\nan array of\nfiles, then you can use\nbinary_search(arr, target):\ndef binary_search(arr, target):\nFor example, you can write"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.31795350200081884,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 402.5745877762666,
+      "tokens_per_second_per_sequence": 402.5745877762666
+    }
+  }
+]
