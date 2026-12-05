@@ -284,6 +284,19 @@ class Exp08CooldownAndEmaTests(unittest.TestCase):
             0.0,
         )
 
+    def test_check_decay_branch_linear_tail_sqrt(self):
+        ckpt_sched = {"decay_shape": "linear", "decay_floor": 0.0}
+        tail_sched = {"decay_shape": "linear-tail-sqrt", "decay_floor": 0.0, "total_steps": 18310}
+        sqrt_sched = {"decay_shape": "1-sqrt", "decay_floor": 0.0, "total_steps": 18310}
+        # Branching at step 12,817 (frac=0.2500 <= 0.75) from linear -> linear-tail-sqrt is allowed
+        self.assertTrue(train.check_decay_branch(ckpt_sched, tail_sched, 12817, 10986))
+        # Other post-decay-start changes remain rejected
+        with self.assertRaises(ValueError):
+            train.check_decay_branch(ckpt_sched, sqrt_sched, 12817, 10986)
+        # Branching past frac > 0.75 (step 16,500) is rejected
+        with self.assertRaises(ValueError):
+            train.check_decay_branch(ckpt_sched, tail_sched, 16500, 10986)
+
     def test_cpu_fp32_ema_update_helper(self):
         w = torch.tensor([1.0, 2.0], dtype=torch.bfloat16)
         shadow = {"w": w.detach().to(device="cpu", dtype=torch.float32).clone()}

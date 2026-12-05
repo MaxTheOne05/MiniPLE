@@ -398,6 +398,15 @@ def check_decay_branch(ckpt_schedule: dict[str, Any], schedule: dict[str, Any],
     if previous == current:
         return False
     if start_step > stage1_steps:
+        # linear and linear-tail-sqrt are bit-exact identical for frac <= 0.75 (same decay_floor).
+        if (
+            previous[1] == current[1]
+            and {previous[0], current[0]} == {"linear", "linear-tail-sqrt"}
+            and "total_steps" in schedule
+        ):
+            decay_steps = max(1, int(schedule["total_steps"]) - stage1_steps)
+            if decay_steps > 1 and (start_step - stage1_steps) / (decay_steps - 1) <= 0.75:
+                return True
         raise ValueError(
             f"Resume cooldown mismatch: checkpoint={previous}, current={current} at step "
             f"{start_step} after the cooldown began at step {stage1_steps}. A different "
