@@ -253,6 +253,37 @@ class Exp08CooldownAndEmaTests(unittest.TestCase):
         self.assertEqual(train.wsd_lr(650, total, 700, 1.0, warmup, "linear", 0.0), 1.0)
         self.assertLess(train.wsd_lr(650, total, 600, 1.0, warmup, "linear", 0.0), 1.0)
 
+    def test_linear_tail_sqrt_cooldown(self):
+        base_lr = 2.4e-3
+        # Exact 3B schedule: total_steps=18310, lr_decay_start_step=10986 -> decay_steps=7324
+        total, stage1, warmup = 18310, 10986, 61
+        decay_steps = total - stage1
+        # Exact continuity at frac = 0.75 (synthetic grid with (decay_steps - 1) divisible by 4)
+        self.assertEqual(
+            train.wsd_lr(700 + 75, 801, 700, base_lr, 50, "linear-tail-sqrt", 0.0),
+            0.25 * base_lr,
+        )
+        # Bit-for-bit match with linear for frac <= 0.75, strictly below for 0.75 < frac < 1.0, 0.0 at frac = 1.0
+        for step in range(stage1, total):
+            frac = min(1.0, (step - stage1) / (decay_steps - 1))
+            lr_lin = train.wsd_lr(step, total, stage1, base_lr, warmup, "linear", 0.0)
+            lr_tail = train.wsd_lr(step, total, stage1, base_lr, warmup, "linear-tail-sqrt", 0.0)
+            if frac <= 0.75:
+                self.assertEqual(lr_tail, lr_lin, f"step={step} frac={frac}")
+            elif frac < 1.0:
+                self.assertLess(lr_tail, lr_lin, f"step={step} frac={frac}")
+            else:
+                self.assertEqual(lr_tail, 0.0)
+        # Explicit check on step 12,817 (inside frac <= 0.75) and final step 18,309
+        self.assertEqual(
+            train.wsd_lr(12817, total, stage1, base_lr, warmup, "linear-tail-sqrt", 0.0),
+            train.wsd_lr(12817, total, stage1, base_lr, warmup, "linear", 0.0),
+        )
+        self.assertEqual(
+            train.wsd_lr(total - 1, total, stage1, base_lr, warmup, "linear-tail-sqrt", 0.0),
+            0.0,
+        )
+
     def test_cpu_fp32_ema_update_helper(self):
         w = torch.tensor([1.0, 2.0], dtype=torch.bfloat16)
         shadow = {"w": w.detach().to(device="cpu", dtype=torch.float32).clone()}

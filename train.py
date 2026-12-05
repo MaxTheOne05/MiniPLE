@@ -199,7 +199,7 @@ def parse_args():
     )
     p.add_argument(
         "--decay-shape",
-        choices=("linear", "1-sqrt", "cosine", "pow-1.5", "pow-2"),  # keep in sync with DECAY_SHAPES
+        choices=("linear", "1-sqrt", "cosine", "pow-1.5", "pow-2", "linear-tail-sqrt"),  # keep in sync with DECAY_SHAPES
         default="linear",
         help="Shape of the WSD cooldown multiplier",
     )
@@ -317,7 +317,7 @@ def make_optimizer(model: nn.Module, args, device: torch.device):
     return opt
 
 
-DECAY_SHAPES = ("linear", "1-sqrt", "cosine", "pow-1.5", "pow-2")
+DECAY_SHAPES = ("linear", "1-sqrt", "cosine", "pow-1.5", "pow-2", "linear-tail-sqrt")
 
 
 def wsd_lr(
@@ -362,6 +362,11 @@ def wsd_lr(
         shape = 0.5 * (1.0 + math.cos(math.pi * frac))
     elif decay_shape == "pow-1.5":
         shape = (1.0 - frac) ** 1.5
+    elif decay_shape == "linear-tail-sqrt":
+        if frac <= 0.75:
+            shape = 1.0 - frac
+        else:
+            shape = 0.25 * (1.0 - math.sqrt((frac - 0.75) / 0.25))
     else:
         shape = (1.0 - frac) ** 2.0
     return base_lr * (decay_floor + (1.0 - decay_floor) * shape)
