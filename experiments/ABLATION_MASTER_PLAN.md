@@ -64,3 +64,16 @@ Dissezione fine su `mini_200m` (`199,884,800` token, `--skip-benchmarks`) prima 
    - **Tag:** ogni run valutata parte da un tag Git `run/<Run ID>` su albero pulito (zero `.pt`/`.bin` in Git).
    - **Corpus:** `data/ultrafineweb_3b/` (`72b2c7cd…`, `2,999,910,400` token) per Tier 1 & 2; `mini_200m` (`53687c3c…`, `199,884,800` token) per Tier 3. Mai confrontare CE tra `200M` e `3B`.
    - **Seed & Logging:** `seed=1338` per Tier 1, `seed=1337` per Tier 2 & 3; tutte le run (incluse negative/fallite) vanno registrate in [`LEDGER.md`](LEDGER.md).
+
+---
+
+## 6. Finalized 3-Account (`$90`) Bin-Packed Execution Schedule (`EXP09`)
+
+Con 3 account Modal da `$30.00` ciascuno (`$90.00` cap totale), il piano operativo `EXP09` alloca **13 run** (`~$80.40` stimati totali, **`$2.40–$3.60`** di buffer per account) con isolamento causale completo e slot adattivo in Wave-2:
+
+| Account Modal | Cap | Run Assegnate (`Tag = run/<Run ID>`) | Est. Cost | Buffer |
+|---|---:|---|---:|---:|
+| **`matteologozzi25`** | `$30.00` | `CD-C0-s1338` (`$9.68`) + `CD-LRk3-s1338` (`$9.57`) + 5 pilot `mini_200m` (`PILOT-A2W-X0only-k4-s1337`, `PILOT-A2M32-v2-branch-only-k4-s1337`, `PILOT-A2M32-v2-vrhead-only-k4-s1337`, `PILOT-A2M32-v2-unet-only-k4-s1337`, `PILOT-CD-LRk3-wd033-s1337`, `~$7.15`) | **`~$26.40`** | `~$3.60` |
+| **`modalspam1`** | `$30.00` | `A2M32v2-40lin-fullce-LRk4-s1338` (`$13.80`) + `A2M32v2-30lin-fullce-LRk4-s1337` (`$13.80`) | **`~$27.60`** | `~$2.40` |
+| **`modalspam2`** | `$30.00` | **Wave-1:** `PILOT-A2M32v2-45lin-k5-s1337` (`$1.40`) + `PILOT-A2M32v2-50lin-k5-s1337` (`$1.40`) + `A2M32-noVRX0-LRk3p5-s1337` (`$11.80`) · **Wave-2 (Adattivo):** default `A2M32-VRX0-40lin-fullce-LRk4-s1337` (`$11.80`, isolamento 1-fattore `v1 vs v2` a 3B) oppure push 3B `45%/50% linear` se Wave-1 guadagna `≥ 0.003` nats su `40% linear` | **`~$26.40`** | `~$3.60` |
+| **Totale `EXP09`** | **`$90.00`** | **13 run taggate** (`7` `mini_200m` + `6` `3B`) | **`~$80.40`** | **`~$9.60`** |
