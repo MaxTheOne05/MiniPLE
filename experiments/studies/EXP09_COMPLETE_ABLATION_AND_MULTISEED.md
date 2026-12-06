@@ -107,3 +107,4 @@ Seguendo il piano bin-packed su 3 account Modal ([`../ABLATION_MASTER_PLAN.md`](
 ## 7. Come Incorporarlo negli Esperimenti Futuri
 1. **Default architetturale pulito (`A2M32-VRX0-BS`):** `A2M32 + VR + X0 + --branch-scale` (senza `VR-per-head` né `U-Net`), `pr360` (`--sampled-softmax pr360`, `-14%` costo senza perdita), e `40%–45% linear` disaccoppiato.
 2. **Regola metodologica obbligatoria:** eseguire sempre ablation *leave-one-out* su `mini_200m` (`~$1.4` cad.) prima di promuovere pacchetti multi-feature a `3B`.
+3. **Piano operativo immediato:** vedi [`../PROPOSAL_EXP10_FOLLOWUP_PILOTS.md`](../PROPOSAL_EXP10_FOLLOWUP_PILOTS.md) per i 4 pilot di screening sui `$6.64` crediti residui e il gate per eventuale conferma 2-seed `3B`.
