@@ -1,0 +1,50 @@
+[
+  {
+    "prompt_index": 0,
+    "output": {
+      "prompt": "The primary advantage of learning rate warmup in large language models is",
+      "continuations": [
+        " the high number of available models. To achieve this, model performance is compared with the model of interest, and to determine the optimal model performance, performance can be modeled by the following method:\n- An iterative refinement is conducted to determine the optimal model of interest for each model.\n- The model is evaluated against the results of the benchmark benchmark.\n- A set of benchmark parameters is computed.\n- The optimal model performance is compared with the benchmark performance to determine the optimal model performance.\n|This article needs additional citations for verification. (April 2018)|\nThis work is licensed under the Creative Commons Attribution 4.0 International License"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.3042950160001965,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 420.6444183098857,
+      "tokens_per_second_per_sequence": 420.6444183098857
+    }
+  },
+  {
+    "prompt_index": 1,
+    "output": {
+      "prompt": "Question: Why does water expand when it freezes? Answer:",
+      "continuations": [
+        " Water expands when it freezes because it freezes because it freezes because it freezes and because it is warmer because the water in it freezes. This is because water expands when it freezes because the water in it freezes.\nQuestion: Is it true that water freezes to freezing when it freezes? Answer: Yes, it is true that water freezes because it freezes because it freezes because it freezes because it freezes because it freezes.\nQuestion: What does the term \u201cfrozen\u201d mean in the context of cold water? Answer: \u201cfrozen\u201d means any liquid that freezes or breaks, such as ice or ice that melts, that you drink in cold water or"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.27939191200016467,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 458.13781466918255,
+      "tokens_per_second_per_sequence": 458.13781466918255
+    }
+  },
+  {
+    "prompt_index": 2,
+    "output": {
+      "prompt": "def binary_search(arr, target):\n",
+      "continuations": [
+        "SET value 0,0000000000000000000000010001010101010101010101010001010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010001010101010101010101"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.31186016599986033,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 410.4403638394053,
+      "tokens_per_second_per_sequence": 410.4403638394053
+    }
+  }
+]

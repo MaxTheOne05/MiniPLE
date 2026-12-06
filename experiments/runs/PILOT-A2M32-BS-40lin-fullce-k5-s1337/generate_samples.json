@@ -1,0 +1,50 @@
+[
+  {
+    "prompt_index": 0,
+    "output": {
+      "prompt": "The primary advantage of learning rate warmup in large language models is",
+      "continuations": [
+        " the fact that students learn faster and learn faster. In such models, there is a greater likelihood that the model will run faster than students who are trained to learn from the teacher. One reason for this may be that instructors might not be able to focus only on a single language model because the model requires more time to model the language than students who are not trained to learn. In such models, learners can learn the same way as teachers, and as a result, the model will evolve into a more accurate representation of the teacher's work. This is important because, in addition to being able to teach the model from the teacher, many learners"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.29709797999998955,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 430.834299176334,
+      "tokens_per_second_per_sequence": 430.834299176334
+    }
+  },
+  {
+    "prompt_index": 1,
+    "output": {
+      "prompt": "Question: Why does water expand when it freezes? Answer:",
+      "continuations": [
+        " Water expands when it freezes because it cools because it is colder due to gravity, which is the main cause of this expansion. Water expands because it melts when it freezes, which is why ice is still frozen due to its density. When ice melts, the water inside the ice melts, which is why it is still in the air.\nQuestion: What happens if water freezes at a temperature that is lower than it should be in the air?\nAnswer: If you have a hot air source, you don\u2019t get cold air because the pressure inside the air doesn\u2019t get cold. This causes a very low temperature and will cause your air to freeze"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.2770139659999131,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 462.07056578526493,
+      "tokens_per_second_per_sequence": 462.07056578526493
+    }
+  },
+  {
+    "prompt_index": 2,
+    "output": {
+      "prompt": "def binary_search(arr, target):\n",
+      "continuations": [
+        "def binary_search(arr, target):\ndef binary_search(arr, target)\ndef binary_search(arr, target);\ndef binary_search(arr, target);\ndef binary_search(arr, target);\ndef binary_search(arr, target);\ndef binary_search(arr, target):;\ndef binary_search(arr, target):;\ndef binary_search(arr, target):;\ndef binary_search(arr, target):;\ndef binary_search(arr, target):;\ndef binary_search(arr, target):;\ndef binary_search(arr):;\ndef binary_search("
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.2760909989999618,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 463.61525896763374,
+      "tokens_per_second_per_sequence": 463.61525896763374
+    }
+  }
+]

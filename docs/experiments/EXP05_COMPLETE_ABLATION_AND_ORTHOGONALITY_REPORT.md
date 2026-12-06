@@ -79,6 +79,10 @@ Con la chiusura di `EXP09` (`13` run completate su `3` account Modal, `$83.36` m
 1. **Potatura `branch_scale`-only + `45% linear` + `pr360`:** eliminare `VR-per-head` e `U-Net` (che su `200M` danneggiano `v1`) mantenendo `--branch-scale` (`+54` scalari) + `45% linear` può recuperare `~0.001–0.003` nats portando la media verso `~2.907–2.909` (`-0.100` nats rispetto alla media `C0` `3.007463` richiederebbe `CE ≤ 2.907463`).
 2. **Realtà statistica & budget:** con uno spread inter-seed di `±0.000487` (e `±0.001784` sul controllo), una conferma solida richiede 2 seed (`~$24` con `pr360`). I `$6.64` residui sui 3 account permettono solo pilot `200M`; per run `3B` aggiuntive occorre 1 nuovo account Modal (`$30`).
 
+### 6.1 Addendum `EXP10` — Esito Screening `Pruned-v2` (4 Pilot, `$5.38`)
+- Lo screening `EXP10` (`4` pilot `mini_200m`, `$5.3805`, `$0.00` out-of-pocket; vedi [`EXP10_PRUNED_V2_SCREENING.md`](../../experiments/studies/EXP10_PRUNED_V2_SCREENING.md)) ha falsificato la potatura `BS-only` a `k=5, 40%–45%` (`3.424635` / `3.426061`, `+0.002108` / `+0.003720` peggio di `full A2M32-v2` `3.422527` / `3.422341`), rivelando una **sinergia condizionale di ordine superiore**: `branch_scale` sblocca il guadagno di `vr_per_head + unet_skip` in regime di LR alto e cooldown lungo (**NO-GO `BS-only` 3B**, risparmiati `~$24`).
+- Confermato **`pr360` lossless** (`+0.000292` nats vs `fullce`, `154.9k` vs `150.2k tok/s`) e scoperto un nuovo guadagno gratuito da **`--weight-decay 0.15`** (`-0.001723` nats, `3.422912` vs `3.424635`), rendendo **`full A2M32-v2 + 40% lin + wd=0.15`** il prossimo pilot naturale dentro i `$1.53` residui di `modalspam2`.
+
 ---
 
 ## 7. Artifact Index

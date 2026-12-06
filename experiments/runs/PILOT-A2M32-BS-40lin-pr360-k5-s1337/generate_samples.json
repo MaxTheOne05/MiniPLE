@@ -1,0 +1,50 @@
+[
+  {
+    "prompt_index": 0,
+    "output": {
+      "prompt": "The primary advantage of learning rate warmup in large language models is",
+      "continuations": [
+        " that it can be used in a single language. The most notable advantage is that it is possible for the model to be used in many different languages or for different tasks. The advantages of warmup are also supported by many other models. This is true if you can use the model in a single language, but you have to understand its strengths and limitations.\nThis is a useful feature of the warmup tool. A model with a single language can be used for many tasks with several types of language. One such model is the model in which the model learns about two languages at the same time and uses the model to learn about the same."
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.2910839030000716,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 439.7357555012876,
+      "tokens_per_second_per_sequence": 439.7357555012876
+    }
+  },
+  {
+    "prompt_index": 1,
+    "output": {
+      "prompt": "Question: Why does water expand when it freezes? Answer:",
+      "continuations": [
+        " Because of the flow of water, water expands when it freezes when it expands, creating an open space where water may be available for expansion. This expands water, so it expands when it reaches the limit.\nQuestion: Where does the water in the river form when it is exposed to the sun? Answer: The water forms when the earth's crust becomes saturated with water, as the earth cools when it expands to provide water to the moon. This form is also known as the water circle.\nQuestion: How long does the river form when it is exposed to the sun? Answer: The river forms when the sun begins to cool when it begins"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.27348142300024847,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 468.0391033356723,
+      "tokens_per_second_per_sequence": 468.0391033356723
+    }
+  },
+  {
+    "prompt_index": 2,
+    "output": {
+      "prompt": "def binary_search(arr, target):\n",
+      "continuations": [
+        "def binary_search(arr, target):\ndef binary_search(arr, target):\ndef binary_search(arr, target):\ndef binary_search(arr, target):\ndef binary_search(arr, target):\ndef binary_search(arr, target):\ndef binary_search(arr, target):\ndef binary_search(arr, target):\ndef binary_search(arr, target):\ndef binary_search(arr):\ndef binary_search(arr, target):\ndef binary_search(arr):\ndef binary_search(arr):\ndef binary_search(arr, target):\ndef binary_search(arr):\ndef"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.2865772260001904,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 446.65098405242765,
+      "tokens_per_second_per_sequence": 446.65098405242765
+    }
+  }
+]
