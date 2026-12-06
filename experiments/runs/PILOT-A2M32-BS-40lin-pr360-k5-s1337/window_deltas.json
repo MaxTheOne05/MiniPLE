@@ -1,0 +1,18 @@
+{
+  "run_id": "PILOT-A2M32-BS-40lin-pr360-k5-s1337",
+  "data_subdir": "mini_200m",
+  "benchmarks_skipped": true,
+  "ce_12750": null,
+  "ce_13750": null,
+  "delta_early_12750_to_13750": null,
+  "ce_17250": null,
+  "ce_18310": null,
+  "delta_tail_17250_to_18310": null,
+  "scheduled_validation_points": {
+    "250": 4.276167094707489,
+    "500": 3.888701520860195,
+    "750": 3.7056442573666573,
+    "1000": 3.5203994065523148,
+    "1220": 3.424926280975342
+  }
+}

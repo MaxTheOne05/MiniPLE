@@ -47,3 +47,19 @@ Utilizzando esclusivamente i **`$6.64`** di crediti residui sui 3 account Modal 
 
 - **Gate di promozione:** promuovere la ricetta vincente potata (`A2M32-VRX0-BS`) a una **conferma `3B` a 2 seed (`s1337 + s1338`)** **SOLO SE** lo screening su `mini_200m` mostra un miglioramento netto rispetto all'ancora `PILOT-A2M32v2-40lin-k5-s1337` (`3.422527`).
 - **Budget per la conferma `3B`:** utilizzando `pr360` (`~$12.20` per run `3B`), entrambi i seed (`~$12.20 × 2 = ~$24.40`) rientrano comodamente in **1 solo nuovo account Modal (`$30.00`)**.
+
+---
+
+## 4. Risultati & Decisione Gate (`2026-12-06`)
+
+Tutti e **4 i pilot** sono completati (`$5.3805` totali, `$0.00` out-of-pocket; dettagli completi in [`studies/EXP10_PRUNED_V2_SCREENING.md`](studies/EXP10_PRUNED_V2_SCREENING.md)):
+
+| Run ID | **CE `bs=20`** | Δ vs Ancora `full v2 40lin` (`3.422527`) | Cost $ | Esito |
+|---|---:|---:|---:|---|
+| `PILOT-A2M32-BS-40lin-fullce-k5-s1337` | `3.424635` | `+0.002108` | `$1.2515` | Potare `vr_per_head+unet_skip` peggiora a `k=5, 40%` |
+| `PILOT-A2M32-BS-45lin-fullce-k5-s1337` | `3.426061` | `+0.003534` | `$1.3231` | `45%` peggiora su `BS-only` (`+0.001426` vs `BS-40lin`) |
+| `PILOT-A2M32-BS-40lin-pr360-k5-s1337` | `3.424926` | `+0.002400` (`+0.000292` vs `BS-fullce`) | `$1.4751` | `pr360` confermato lossless (`154.9k` vs `150.2k tok/s`) |
+| `PILOT-A2M32-BS-40lin-fullce-wd015-k5-s1337` | **`3.422912`** | `+0.000385` (**`-0.001723` vs `BS-40lin`**) | `$1.3308` | **`wd=0.15` guadagna `-0.001723` nats gratis** |
+
+- **Verdetto Gate:** **NO-GO per promuovere `BS-only` a `3B`** (risparmiati `~$24`). `full A2M32-v2 + 40% lin` resta strettamente superiore per sinergia condizionale con `branch_scale` a `k=5, 40%`.
+- **Prossimo pilot azionabile (dentro i `$1.53` residui di `modalspam2`):** testare **`full A2M32-v2 + 40% lin + wd=0.15`** (`~$1.33`).

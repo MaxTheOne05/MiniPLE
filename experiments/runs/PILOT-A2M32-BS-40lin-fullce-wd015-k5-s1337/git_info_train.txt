@@ -1,0 +1,4 @@
+requested_ref=run/PILOT-A2M32-BS-40lin-fullce-wd015-k5-s1337
+resolved_sha=384476e9a504168a10e4edddcee3683f04a6ced9
+utc=2026-12-06T00:56:41.266397+00:00
+run/PILOT-A2M32-BS-40lin-fullce-k5-s1337
