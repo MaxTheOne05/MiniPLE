@@ -83,6 +83,7 @@ Con la chiusura di `EXP09` (`13` run completate su `3` account Modal, `$83.36` m
 
 ## 7. Artifact Index
 - Dossier completo `EXP09`: [`EXP09_COMPLETE_ABLATION_AND_MULTISEED.md`](../../experiments/studies/EXP09_COMPLETE_ABLATION_AND_MULTISEED.md)
+- Proposta follow-up `EXP10`: [`PROPOSAL_EXP10_FOLLOWUP_PILOTS.md`](../../experiments/PROPOSAL_EXP10_FOLLOWUP_PILOTS.md)
 - Piano eseguito: [`ABLATION_MASTER_PLAN.md`](../../experiments/ABLATION_MASTER_PLAN.md)
 - Ledger & Indice: [`LEDGER.md`](../../experiments/LEDGER.md), [`README.md`](../../experiments/README.md)
 - Report precedenti: [`EXP01`](EXP01_CURVE_SHAPE_REPORT.md), [`EXP02`](EXP02_HYBRID_PLE_LRK3_REPORT.md), [`EXP03`](EXP03_NEXTGEN_A2M32_VRX0_REPORT.md), [`EXP04`](EXP04_ROAD_TO_0099_NATS_FINAL_REPORT.md)

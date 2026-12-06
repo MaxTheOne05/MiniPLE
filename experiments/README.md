@@ -25,6 +25,7 @@ Ogni dossier in `experiments/studies/` segue una struttura fissa (**YAML frontma
 | **EXP08B** | Flagship 3B (`A2M32-v2`, `40% lin`, `fullce`, `k=4`) | Promosso da `EXP08A` | **`A2M32v2-40lin-fullce-LRk4-s1337`** | **`2.909934`** | **`-0.099312`** | **Nuovo record assoluto** (PPL `18.356`, `acc_norm 44.20%`) | [`studies/EXP08B_A2M32V2_3B.md`](studies/EXP08B_A2M32V2_3B.md) |
 | **EXP08C** | Cooldown Branch (`linear-tail-sqrt`, `frac>0.75`) | Branch da `EXP08B` | `A2M32v2-40lintail-fullce-LRk4-s1337` | `2.911086` | `-0.098160` | **Negativo (`+0.001152` vs `40lin`)**: `40lin` resta record | [`studies/EXP08B_A2M32V2_3B.md#8-exp08c--cooldown-branch-control-linear-tail-sqrt-a2m32v2-40lintail-fullce-lrk4-s1337`](studies/EXP08B_A2M32V2_3B.md#8-exp08c--cooldown-branch-control-linear-tail-sqrt-a2m32v2-40lintail-fullce-lrk4-s1337) |
 | **EXP09** | Chiusura Causale & Multi-Seed (`6` 3B + `7` 200M) | Pre-reg (`ABLATION_MASTER_PLAN`) | **`A2M32v2-40lin-fullce-LRk4` (2-seed)** | **`2.910421 ± 0.000487`** | **`-0.097042`** *(2-seed)* | **Catena causale chiusa**: `VR+X0` `-0.0275`, `40% lin` `-0.0083`, `branch_scale` = `102.4%` di `v2` | [`studies/EXP09_COMPLETE_ABLATION_AND_MULTISEED.md`](studies/EXP09_COMPLETE_ABLATION_AND_MULTISEED.md) |
+| **EXP10** | Proposta Follow-Up Screening (`BS-only`, `pr360`, `45% lin`, `wd=0.15`) | Proposta (`$6.64` crediti residui) | — | — | — | 4 pilot `mini_200m` → eventuale 2-seed `3B` (`~$24.40`) | [`PROPOSAL_EXP10_FOLLOWUP_PILOTS.md`](PROPOSAL_EXP10_FOLLOWUP_PILOTS.md) |
 | **NEXT** | Proposta `k=4/5`, `ple_dim=16`, Optuna & Piano Ablation | Bozza per revisione | — | — | — | Tier 1–2 in attesa di approvazione budget | [`NEXT_STUDY_LR45_REBALANCE_HPO.md`](NEXT_STUDY_LR45_REBALANCE_HPO.md) |
 
 ---
@@ -51,6 +52,7 @@ experiments/
 ├── PROPOSAL_EXP4_TIER3.md             # Pre-registrazione Tier 3 frontier pilots (mini_200m)
 ├── PROPOSAL_EXP6_NEXTGEN_ARCH.md      # Pre-registrazione EXP06 next-gen arch pilots (mini_200m)
 ├── PROPOSAL_EXP8_ROAD_TO_010_NATS.md  # Proposta formale EXP08 (A2M32-v2 + cooldown intelligente, ≥0.10 nats)
+├── PROPOSAL_EXP10_FOLLOWUP_PILOTS.md  # Proposta EXP10: screening BS-only/pr360/45%lin/wd0.15 sui $6.64 residui
 ├── ABLATION_MASTER_PLAN.md            # Piano completo di ablation a 3 Tier (multi-seed + causale 3B + micro 200M)
 ├── runs/<Run ID>/                     # Evidenze leggere grezze per ogni run (25 file: json, log, plot, hash; ZERO .pt/.bin)
 ├── analysis/                          # Dati diagnostici grezzi (es. token_freq_3b.json)
