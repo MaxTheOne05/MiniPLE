@@ -158,12 +158,26 @@ The authoritative values are the environment variables that the launcher passed 
 | **Final: A2M32-v2 + 40% lin + full CE + LR ×4** | 160.43M | 2,999,910,400 | 1337 | **2.9099342** | yes | **2.580B**: 3.00121 (2.540B: 3.01043) | 5.90 | 25.41 GiB |
 | | | | 1338 | **2.9109076** | yes | **2.580B**: 3.00229 (2.540B: 3.01068) | 5.90 | 25.41 GiB |
 
-**Seed means:**
-| | CE | Δ vs C0 |
-|---|---:|---:|
-| C0 | 3.00746 (±0.00178) | — |
-| LR ×3 | 2.98759 | −0.01987 |
-| Final | 2.91042 (±0.00049) | −0.09704 |
+**All 3B configurations vs the control.**
+- Two-seed rows give the seed mean, ± half the seed difference, and the paired Δ against C0 on the same seeds.
+- Single-seed rows are compared with C0 seed 1337 (3.00925).
+- Δ values below about 0.002–0.004 nats are within the measured noise (see *Interpretation*).
+
+| Configuration | Params | Seeds | Final CE | Δ vs C0 |
+|---|---:|---:|---:|---:|
+| C0 (control) | 146.50M | 2 | 3.00746 (±0.00178) | — |
+| C0, cooldown floor 0.1 (CD-T2, branch) | 146.50M | 1 | 3.01340 | +0.00416 |
+| C0, cooldown 1−√ (CD-T1, branch) | 146.50M | 1 | 3.00785 | −0.00140 |
+| C0 + LR ×3 | 146.50M | 2 | 2.98759 (±0.00217) | −0.01987 |
+| A2H (d_ff 3584) | 158.29M | 1 | 2.98808 | −0.02117 |
+| A2W (PLE 32, d_ff 4096) | 150.11M | 1 | 2.97992 | −0.02933 |
+| A2W + LR ×3 | 150.11M | 1 | 2.96570 | −0.04355 |
+| A2M32 (d_model 768, PLE 32) + LR ×3.5 | 160.43M | 1 | 2.94749 | −0.06176 |
+| A2M32 + VR + X0 + LR ×3.5 | 160.43M | 1 | 2.91995 | −0.08930 |
+| A2M32-v1 + 40% lin + full CE + LR ×4 | 160.43M | 1 | 2.91231 | −0.09693 |
+| A2M32-v2 + 30% lin + full CE + LR ×4 | 160.43M | 1 | 2.91823 | −0.09102 |
+| A2M32-v2 + 40% lin, tail 1−√ (branch) | 160.43M | 1 | 2.91109 | −0.09816 |
+| **Final: A2M32-v2 + 40% lin + full CE + LR ×4** | 160.43M | 2 | **2.91042 (±0.00049)** | **−0.09704** |
 
 ### Ablations at 3B (single seed 1337 unless noted; Δ = row minus reference row)
 | Run | Change isolated | Params | Final CE | Δ | Reading |
