@@ -26,7 +26,7 @@ It reaches the historical reference 3.0081612 at the scheduled evaluation of **2
 
 Differences smaller than the measured run-to-run and seed noise are reported as inconclusive.
 
-**Was the target met?** Track A has no pass/fail threshold. The final configuration (and, on the unchanged architecture, LR ×3) beats the control by far more than the measured seed and run-to-run variability (see *Interpretation*). Both also fall below the historical reference, which was obtained on different training slices and is reported for context only.
+**Was the target met?** Track A has no pass/fail threshold. The final configuration (and, on the unchanged architecture, LR ×3) beats the control by far more than the measured seed and run-to-run variability (see *Interpretation*). Both also fall below the **historical reference CE 3.0081612**: the final CE of the course's original 3B baseline run (`baselines/3b/metrics.jsonl`). That run used the same recipe on the historical training data, whose slices differ from the corpus reconstructed with `prepare_data.py`, so our control C0 does not reproduce it exactly (3.00925 / 3.00568). As `docs/TRACKS.md` requires, we report it for context only; the causal comparison is always against C0 on the same reconstructed corpus.
 
 ---
 
