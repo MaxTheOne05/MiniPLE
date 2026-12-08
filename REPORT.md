@@ -225,9 +225,8 @@ Following `docs/TRACKS.md` (*"a smaller loss difference than run-to-run variabil
 ## Cost and limitations
 
 ### Compute (`experiments/LEDGER.md`)
-- **About 103 GPU-h (A100-40GB) + about 17 CPU-h** across all attempts, pilots and failed launches.
-- **$228.99 metered**, fully covered by Modal promotional credits (**$0 out of pocket**).
-- The credits came from **several Modal workspaces** opened by team members; the ledger lists the cost per workspace.
+- **About 103 GPU-h (A100-40GB) + about 17 CPU-h** across all attempts: about 50 `mini_200m` pilots, 17 full-size or branch runs, smoke tests and failed launches.
+- Per-run GPU-hours, hardware and status are in `experiments/LEDGER.md`.
 
 ### Limitations
 - **Seeds:** two seeds (1337, 1338), not three. Ablations are mostly single-seed. Pilots used one seed on a 200M-token proxy.
@@ -235,7 +234,7 @@ Following `docs/TRACKS.md` (*"a smaller loss difference than run-to-run variabil
 - **Parameters:** the final model is at +9.5% parameters, close to the band edge, so some gain may come from capacity. A2W/A2H show that re-balancing alone helps at fewer parameters.
 - **Hardware:** results are on A100-40GB, not the course's RTX 3090; the token budget and accounting are unchanged. Wall-clock numbers do not transfer.
 - **Historical reference:** 3.0081612 comes from different data slices and is reported only as context.
-- **Run identity:** two executions share the run ID `CD-LRk3-s1337` (30/11 on one workspace, 01/12 on another). Both are in the evidence (`CD-LRk3-s1337` and `CD-LRk3-s1337-rep-massimo`) and the ledger.
+- **Run identity:** two executions share the run ID `CD-LRk3-s1337` (30/11 and 01/12, on different hosts). Both are in the evidence (`CD-LRk3-s1337` and `CD-LRk3-s1337-rep-massimo`) and the ledger.
 
 ### Next experiment
 The largest open question is **how much of the −0.097 is architecture vs LR, given the unequal tuning**. A matched experiment would close it: tune C0's LR on the same 3B grid (k = 4, 5) and run the final architecture at LR ×3. Both would need 2 seeds.

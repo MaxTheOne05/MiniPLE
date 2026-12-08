@@ -54,7 +54,7 @@
     "optimizer_and_schedule": "Muon (peak 3.2e-3, decoupled wd 0.1) + AdamW (peak 2.4e-3, wd 0); 62 warmup updates; constant; linear decay to 0 from update 10,986 (40%) to 18,310; data mixture switch at 12,817 unchanged; full softmax throughout",
     "precision": "bf16",
     "eval_grid_tokens": 40960000,
-    "all_attempts_gpu_hours": "~102.9 A100-40GB GPU-h + ~16.9 CPU-h (experiments/LEDGER.md; $228.99 metered, $0 out of pocket)"
+    "all_attempts_gpu_hours": "~102.9 A100-40GB GPU-h + ~16.9 CPU-h, all attempts including pilots and failed launches (experiments/LEDGER.md)"
   },
   "evaluation": {
     "final_ce": {
@@ -123,7 +123,7 @@
     "gpu_power_clock_policy": "provider default",
     "driver_cuda_pytorch": "driver 620.70.06, torch 2.8.0+cu128, flash-attn 2.8.3.post1, liger-kernel 0.8.4",
     "package_versions_file": "experiments/runs/A2M32v2-40lin-fullce-LRk4-s1337/env_freeze_train.txt",
-    "cpu_ram_storage": "Modal container; volume miniple-workspace",
+    "cpu_ram_storage": "Modal containers; Modal volume for data, runs and artifacts",
     "compile_and_thread_settings": "see train.log and launch_env.json"
   },
   "correctness_checks": [
