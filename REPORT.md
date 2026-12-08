@@ -22,9 +22,9 @@ It reaches the historical reference 3.0081612 at the scheduled evaluation of **2
 - PLE/FFN re-balancing (A2W, −0.029 vs C0);
 - value residual + x0 (−0.028);
 - a 40% instead of 30% cooldown (−0.008);
-- a higher peak LR.
+- a higher peak LR (×3 on the unchanged C0 architecture: −0.0199, two seeds).
 
-The LR step is the only one tested on the unchanged architecture with a rule fixed in advance (`proposal-v2`, `experiments/PLAN.md` §3.5) and two seeds: ×3 lowers CE by −0.0199 (−0.0195 / −0.0203), **confirmed**. The other steps are single-seed but well above the measured noise; smaller differences are reported as inconclusive.
+Differences smaller than the measured run-to-run and seed noise are reported as inconclusive.
 
 **Was the target met?** Track A has no pass/fail threshold. The final configuration (and, on the unchanged architecture, LR ×3) beats the control by far more than the measured seed and run-to-run variability (see *Interpretation*). Both also fall below the historical reference, which was obtained on different training slices and is reported for context only.
 
@@ -58,6 +58,13 @@ The LR step is the only one tested on the unchanged architecture with a rule fix
 - Value residual: Zhou et al. 2024 (ResFormer).
 - x0 residual, U-Net skips and Muon: Jordan et al., modded-nanogpt.
 - Branch scaling: Touvron et al.
+
+### Experimental procedure (common to all studies)
+- **Written plan before any run.** Every study (EXP01–EXP10) has a proposal committed to the repository before its first run, with hypothesis, control, metric and decision rule. Commit timestamps precede the run start times in `metrics.jsonl`. The LR study is also tagged (`proposal-v2`) with numeric decision thresholds; changes to a plan are recorded as dated amendments (`experiments/PLAN.md`).
+- **Short pilots, then a full run.** Cheap pilots on a separate 200M-token corpus (`mini_200m`) select candidates. Pilot CEs are never compared with 3B runs. Promising candidates then get a full-budget run.
+- **One factor at a time, against an explicit reference.** At 3B each ablation changes one factor relative to a named reference run, with the same corpus, evaluator, token budget, batch and hardware type. Branch comparisons (cooldown shape) share the same `stage1_end.pt` trunk.
+- **Seeds and noise.** Headline comparisons (C0, LR ×3 and the final configuration) are repeated on seeds 1337 and 1338. Effects are judged against measured noise: same-trunk ε, the repeat of an identical run on another host, and seed spread. Smaller differences are labelled inconclusive.
+- **Everything is logged.** All attempts, including failed launches and negative pilots, are in `experiments/LEDGER.md`, with tag/commit, command, data hash, hardware, GPU-hours and result.
 
 ### Parameter inventory
 Computed from `model.py` with the logged `model_config` of each run. Tied embeddings are counted once.
