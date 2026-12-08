@@ -11,7 +11,7 @@ control_ce: 3.0092464611
 best_run: CD-LRk3-s1337
 best_ce: 2.9897610620
 delta_ce_vs_c0: -0.0194853991
-cost_usd_metered: 15.68
+cost_usd_metered: 25.26  # 15.68 + 9.58 della prima esecuzione di LR-2 (CD-LRk3-s1337-rep-massimo)
 verdict: triggers_lr3_seed1338_confirmation
 raw_runs:
   - experiments/runs/PILOT-LR-k0.5-s1337/
@@ -20,6 +20,7 @@ raw_runs:
   - experiments/runs/PILOT-LR-k2-s1337/
   - experiments/runs/PILOT-LR-k3-s1337/
   - experiments/runs/CD-LRk3-s1337/
+  - experiments/runs/CD-LRk3-s1337-rep-massimo/
 full_report: docs/experiments/EXP02_HYBRID_PLE_LRK3_REPORT.md
 ---
 
@@ -63,6 +64,18 @@ La ricetta di riferimento da 3B usa esattamente gli stessi peak LR della run da 
 ## 5. Esito dell'Esperimento
 - **SUCCESSO PIENO su singolo seed (`1337`):** `CD-LRk3-s1337` guadagna **`-0.019485` nats** (`-0.018400` sotto il target storico `3.008161`) a **zero overhead di parametri, FLOPs e tempo GPU**.
 - **Attivazione formale di `LR-3`:** la soglia `-0.0025` nats è superata di **7.8×**. Per la conferma definitiva (`PLAN.md` §3.5) manca solo la coppia con seed `1338` (`CD-C0-s1338` + `CD-LRk3-s1338`).
+
+## 5b. Prima esecuzione di LR-2 e rumore tra esecuzioni (aggiunto l'08/12)
+- `run/CD-LRk3-s1337` (`28f7771`) è stato eseguito **due volte**, con stessa configurazione e stesso seed 1337:
+  - **30/11**, account di Massimo: CE **2.9914887**;
+  - **01/12**, account `logozzi-2109096`: CE **2.9897611**.
+- La prima esecuzione è la LR-2 pre-registrata. Evidenze in [`../runs/CD-LRk3-s1337-rep-massimo/`](../runs/CD-LRk3-s1337-rep-massimo/) e riga nel registro.
+- **Rumore tra esecuzioni identiche:** |Δ| = **0.001728 nats**, dovuto solo a host e GPU diversi (non-determinismo dei kernel su 18.310 update). È circa 19 volte ε (0.0000897, stesso tronco) e circa metà dello scarto tra i due seed di C0 (0.003568).
+- **Conseguenza:** differenze tra singole run da 3B sotto circa 0.002 nats non sono risolvibili (`docs/TRACKS.md`: *"A smaller loss difference than run-to-run variability is inconclusive"*).
+- **Il verdetto di LR-3 non cambia** con nessuna delle due esecuzioni:
+  - con il 01/12: Δ_1337 = −0.019485, media −0.019874;
+  - con il 30/11: Δ_1337 = −0.017758, media −0.019010;
+  - in entrambi i casi la media è ≤ −δ₂ = −0.007135, e Δ_1338 = −0.020262 è negativo → **confermato** (`PLAN.md` §3.5).
 
 ## 6. Cosa Abbiamo Imparato
 1. **Il proxy `mini_200m` (`~$1.15/run`) predice correttamente la direzione dell'ottimo LR a 3B**, evitando rischi alla cieca su run da `$10`.
