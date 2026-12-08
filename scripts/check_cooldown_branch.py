@@ -111,12 +111,42 @@ def main() -> int:
                    help="max allowed |CE_A - CE_B| (default 0 on CPU, 1e-2 on GPU)")
     p.add_argument("--ple-dim", type=int, default=64, help="PLE embedding dimension (default 64)")
     p.add_argument("--d-ff", type=int, default=3072, help="FFN hidden dimension (default 3072)")
+    p.add_argument("--d-model", type=int, default=640, help="Model width (default 640)")
+    p.add_argument("--n-heads", type=int, default=8, help="Query head count (default 8)")
+    p.add_argument("--n-kv-heads", type=int, default=2, help="KV head count (default 2)")
+    p.add_argument("--n-layers", type=int, default=18, help="Decoder layer count (default 18)")
+    p.add_argument("--attention-pattern", default="", help="L/G layout (empty uses default)")
+    p.add_argument("--value-residual", action="store_true", help="Enable layer-0 V residual mixing")
+    p.add_argument("--value-residual-per-head", action="store_true", help="Per-KV-head alpha for V residual")
+    p.add_argument("--x0-residual", action="store_true", help="Enable x0 embedding residual mixing")
+    p.add_argument("--unet-skip", action="store_true", help="Enable U-Net encoder-to-decoder skips")
+    p.add_argument("--branch-scale", action="store_true", help="Enable per-layer branch residual scales")
     args = p.parse_args()
     arch_args: list[str] = []
     if args.ple_dim != 64:
         arch_args.extend(["--ple-dim", str(args.ple_dim)])
     if args.d_ff != 3072:
         arch_args.extend(["--d-ff", str(args.d_ff)])
+    if args.d_model != 640:
+        arch_args.extend(["--d-model", str(args.d_model)])
+    if args.n_heads != 8:
+        arch_args.extend(["--n-heads", str(args.n_heads)])
+    if args.n_kv_heads != 2:
+        arch_args.extend(["--n-kv-heads", str(args.n_kv_heads)])
+    if args.n_layers != 18:
+        arch_args.extend(["--n-layers", str(args.n_layers)])
+    if args.attention_pattern:
+        arch_args.extend(["--attention-pattern", args.attention_pattern])
+    if args.value_residual:
+        arch_args.append("--value-residual")
+    if args.value_residual_per_head:
+        arch_args.append("--value-residual-per-head")
+    if args.x0_residual:
+        arch_args.append("--x0-residual")
+    if args.unet_skip:
+        arch_args.append("--unet-skip")
+    if args.branch_scale:
+        arch_args.append("--branch-scale")
     backend = (["--device", "cuda", "--dtype", "bf16", "--attn", "flash", "--loss-backend", "liger"]
                if args.gpu else
                ["--device", "cpu", "--dtype", "fp32", "--attn", "sdpa", "--loss-backend", "auto"])

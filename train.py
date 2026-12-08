@@ -22,6 +22,7 @@ from model import (
     TRACK_A_MAX_PARAMETERS,
     TRACK_A_MIN_PARAMETERS,
     check_track_a_parameter_band,
+    default_attention_pattern,
 )
 from muon import MuonAdamW
 from sampled_softmax import CandidateBuilder, pr360_candidate_count, schedule_transitions
@@ -167,6 +168,22 @@ def parse_args():
     p.add_argument("--seq-len", type=int, default=2048)
     p.add_argument("--d-ff", type=int, default=3072)
     p.add_argument("--ple-dim", type=int, default=64)
+    p.add_argument("--d-model", type=int, default=640)
+    p.add_argument("--n-heads", type=int, default=8)
+    p.add_argument("--n-kv-heads", type=int, default=2)
+    p.add_argument("--n-layers", type=int, default=18)
+    p.add_argument("--attention-pattern", default="",
+                   help="Layer layout of L/G; empty uses default_attention_pattern(n_layers)")
+    p.add_argument("--value-residual", action="store_true",
+                   help="Mix layer-0 V into subsequent layers (ResFormer value residual)")
+    p.add_argument("--value-residual-per-head", action="store_true",
+                   help="Use per-KV-head alpha for value residual mixing")
+    p.add_argument("--x0-residual", action="store_true",
+                   help="Mix scaled initial embedding x0 into each block entry")
+    p.add_argument("--unet-skip", action="store_true",
+                   help="Add U-Net encoder-to-decoder residual skips on top 25% layers")
+    p.add_argument("--branch-scale", action="store_true",
+                   help="Add learnable per-layer attn/mlp/ple branch residual scales")
 
     # Muon hidden matrices and auxiliary AdamW use independent peak rates.
     p.add_argument("--lr", type=float, default=6e-4)
@@ -182,9 +199,9 @@ def parse_args():
     )
     p.add_argument(
         "--decay-shape",
-        choices=("linear", "1-sqrt"),  # keep in sync with DECAY_SHAPES
+        choices=("linear", "1-sqrt", "cosine", "pow-1.5", "pow-2", "linear-tail-sqrt"),  # keep in sync with DECAY_SHAPES
         default="linear",
-        help="Shape of the WSD cooldown multiplier: linear (reference) or 1-sqrt (Hagele et al. 2024)",
+        help="Shape of the WSD cooldown multiplier",
     )
     p.add_argument(
         "--decay-floor",
@@ -192,6 +209,18 @@ def parse_args():
         default=0.0,
         help="Final cooldown LR as a fraction of the peak, in [0, 1); 0 is the reference",
     )
+    p.add_argument(
+        "--lr-decay-start-step",
+        type=int,
+        default=-1,
+        help="Optional step to start LR cooldown (-1 uses stage1_steps without changing data schedule)",
+    )
+    p.add_argument("--ema-decay", type=float, default=0.0,
+                   help="CPU FP32 EMA decay in [0, 1); 0 disables EMA")
+    p.add_argument("--ema-start-frac", type=float, default=0.85,
+                   help="Fraction of total_steps to begin CPU FP32 EMA")
+    p.add_argument("--ema-update-every", type=int, default=10,
+                   help="Update CPU FP32 EMA every N optimizer steps")
     p.add_argument("--weight-decay", type=float, default=0.1)
     p.add_argument("--beta1", type=float, default=0.9)
     p.add_argument("--beta2", type=float, default=0.95)
@@ -288,7 +317,7 @@ def make_optimizer(model: nn.Module, args, device: torch.device):
     return opt
 
 
-DECAY_SHAPES = ("linear", "1-sqrt")
+DECAY_SHAPES = ("linear", "1-sqrt", "cosine", "pow-1.5", "pow-2", "linear-tail-sqrt")
 
 
 def wsd_lr(
@@ -325,8 +354,33 @@ def wsd_lr(
     frac = min(1.0, decay_index / (decay_steps - 1))
     if decay_shape == "linear" and decay_floor == 0.0:
         return base_lr * (1.0 - frac)  # v1.0.2 reference, unchanged arithmetic
-    shape = 1.0 - frac if decay_shape == "linear" else 1.0 - math.sqrt(frac)
+    if decay_shape == "linear":
+        shape = 1.0 - frac
+    elif decay_shape == "1-sqrt":
+        shape = 1.0 - math.sqrt(frac)
+    elif decay_shape == "cosine":
+        shape = 0.5 * (1.0 + math.cos(math.pi * frac))
+    elif decay_shape == "pow-1.5":
+        shape = (1.0 - frac) ** 1.5
+    elif decay_shape == "linear-tail-sqrt":
+        if frac <= 0.75:
+            shape = 1.0 - frac
+        else:
+            shape = 0.25 * (1.0 - math.sqrt((frac - 0.75) / 0.25))
+    else:
+        shape = (1.0 - frac) ** 2.0
     return base_lr * (decay_floor + (1.0 - decay_floor) * shape)
+
+
+def update_cpu_ema(
+    shadow: dict[str, torch.Tensor],
+    state_dict: dict[str, torch.Tensor],
+    decay: float,
+) -> None:
+    """Update CPU FP32 EMA shadow weights in place from `state_dict`."""
+    for key, val in state_dict.items():
+        src = val.detach().to(device="cpu", dtype=torch.float32)
+        shadow[key].mul_(decay).add_(src, alpha=1.0 - decay)
 
 
 def check_decay_branch(ckpt_schedule: dict[str, Any], schedule: dict[str, Any],
@@ -344,6 +398,15 @@ def check_decay_branch(ckpt_schedule: dict[str, Any], schedule: dict[str, Any],
     if previous == current:
         return False
     if start_step > stage1_steps:
+        # linear and linear-tail-sqrt are bit-exact identical for frac <= 0.75 (same decay_floor).
+        if (
+            previous[1] == current[1]
+            and {previous[0], current[0]} == {"linear", "linear-tail-sqrt"}
+            and "total_steps" in schedule
+        ):
+            decay_steps = max(1, int(schedule["total_steps"]) - stage1_steps)
+            if decay_steps > 1 and (start_step - stage1_steps) / (decay_steps - 1) <= 0.75:
+                return True
         raise ValueError(
             f"Resume cooldown mismatch: checkpoint={previous}, current={current} at step "
             f"{start_step} after the cooldown began at step {stage1_steps}. A different "
@@ -534,9 +597,17 @@ def main():
         print(f"Prepared data and frozen validation/tokenizer verified: {args.data_dir}")
         return
     for name in ("micro_batch", "grad_accum", "seq_len", "eval_sequences",
-                 "log_interval", "ce_chunk_size", "d_ff", "ple_dim"):
+                 "log_interval", "ce_chunk_size", "d_ff", "ple_dim",
+                 "d_model", "n_heads", "n_kv_heads", "n_layers"):
         if getattr(args, name) <= 0:
             raise ValueError(f"--{name.replace('_', '-')} must be positive")
+    if not 0.0 <= args.ema_decay < 1.0:
+        raise ValueError("--ema-decay must be in [0, 1)")
+    if not 0.0 <= args.ema_start_frac < 1.0:
+        raise ValueError("--ema-start-frac must be in [0, 1)")
+    if args.ema_update_every < 1:
+        raise ValueError("--ema-update-every must be >= 1")
+    attention_pattern = args.attention_pattern or default_attention_pattern(args.n_layers)
     args.out_dir.mkdir(parents=True, exist_ok=True)
 
     random.seed(args.seed)
@@ -571,18 +642,45 @@ def main():
         cfg = MiniPLEConfig.from_checkpoint(ckpt["model_config"])
         if cfg.vocab_size != vocab_size or cfg.max_seq_len != args.seq_len:
             raise ValueError("Resume vocabulary/context mismatch; keep data and --seq-len unchanged")
-        for attr, flag in (("d_ff", "--d-ff"), ("ple_dim", "--ple-dim")):
+        for attr, flag in (
+            ("d_ff", "--d-ff"),
+            ("ple_dim", "--ple-dim"),
+            ("d_model", "--d-model"),
+            ("n_heads", "--n-heads"),
+            ("n_kv_heads", "--n-kv-heads"),
+            ("n_layers", "--n-layers"),
+            ("value_residual", "--value-residual"),
+            ("value_residual_per_head", "--value-residual-per-head"),
+            ("x0_residual", "--x0-residual"),
+            ("unet_skip", "--unet-skip"),
+            ("branch_scale", "--branch-scale"),
+        ):
             if getattr(cfg, attr) != getattr(args, attr):
                 raise ValueError(
                     f"Resume architecture mismatch for {flag}: "
                     f"checkpoint={getattr(cfg, attr)!r}, current={getattr(args, attr)!r}"
                 )
+        if cfg.attention_pattern != attention_pattern:
+            raise ValueError(
+                f"Resume architecture mismatch for --attention-pattern: "
+                f"checkpoint={cfg.attention_pattern!r}, current={attention_pattern!r}"
+            )
     else:
         cfg = MiniPLEConfig(
             vocab_size=vocab_size,
             max_seq_len=args.seq_len,
+            n_layers=args.n_layers,
+            d_model=args.d_model,
             d_ff=args.d_ff,
+            n_heads=args.n_heads,
+            n_kv_heads=args.n_kv_heads,
+            attention_pattern=attention_pattern,
             ple_dim=args.ple_dim,
+            value_residual=args.value_residual,
+            value_residual_per_head=args.value_residual_per_head,
+            x0_residual=args.x0_residual,
+            unet_skip=args.unet_skip,
+            branch_scale=args.branch_scale,
         )
     cfg.attn_backend = args.attn
     cfg.loss_backend = args.loss_backend
@@ -693,6 +791,12 @@ def main():
             f"Warmup ({warmup_steps:,} steps / {warmup_scheduled_tokens:,} tokens) must finish before "
             f"the stable stage ends ({stage1_steps:,} steps). Reduce --warmup-tokens."
         )
+    lr_decay_start_step = stage1_steps if args.lr_decay_start_step < 0 else args.lr_decay_start_step
+    if not warmup_steps <= lr_decay_start_step < total_steps:
+        raise ValueError(
+            f"--lr-decay-start-step ({lr_decay_start_step}) must be in "
+            f"[warmup_steps={warmup_steps}, total_steps={total_steps})"
+        )
 
     schedule = {
         "data_fingerprint": data_fingerprint,
@@ -701,6 +805,7 @@ def main():
         "seq_len": args.seq_len,
         "tokens_per_step": tokens_per_step,
         "stage1_steps": stage1_steps,
+        "lr_decay_start_step": lr_decay_start_step,
         "decay_steps": decay_steps,
         "mix_start_steps": mix_start_steps,
         "mix_start_scheduled_tokens": mix_start_scheduled_tokens,
@@ -740,7 +845,8 @@ def main():
         f"warmup:  {warmup_steps:,} steps ({warmup_scheduled_tokens:,} predicted tokens; "
         f"requested {args.warmup_tokens:,}) -> peak LR {args.lr:.2e}"
     )
-    print(f"cooldown: {args.decay_shape} to {args.decay_floor:g} x peak LR")
+    print(f"cooldown: {args.decay_shape} to {args.decay_floor:g} x peak LR"
+          + (f" (LR decay starts at step {lr_decay_start_step:,})" if lr_decay_start_step != stage1_steps else ""))
     print(f"uniform-prediction NLL baseline: log(V)={math.log(vocab_size):.4f}")
     if sampled_builder is not None:
         transitions = schedule_transitions(
@@ -812,7 +918,7 @@ def main():
                     "Keep --lr unchanged when resuming/branching."
                 )
         start_step = int(ckpt["step"]) + 1
-        if check_decay_branch(ckpt_schedule or {}, schedule, start_step, stage1_steps):
+        if check_decay_branch(ckpt_schedule or {}, schedule, start_step, lr_decay_start_step):
             print(
                 f"cooldown branch: checkpoint used "
                 f"{(ckpt_schedule or {}).get('decay_shape', 'linear')}/"
@@ -850,6 +956,13 @@ def main():
 
     raw_model.train()
     optimizer.zero_grad(set_to_none=True)
+    ema_shadow: dict[str, torch.Tensor] | None = None
+    ema_start_step = max(start_step, int(args.ema_start_frac * total_steps))
+    if args.ema_decay > 0.0:
+        print(
+            f"CPU FP32 EMA enabled: decay={args.ema_decay}, "
+            f"start_step={ema_start_step:,}, update_every={args.ema_update_every}"
+        )
     # Keep loss accumulation on-device; calling .item() per microbatch would
     # force a CUDA synchronization and materially reduce single-GPU throughput.
     recent_loss = torch.zeros((), device=device, dtype=torch.float32)
@@ -862,7 +975,7 @@ def main():
                 model_config=asdict(cfg), schedule=schedule)
 
     for step in range(start_step, total_steps):
-        lr_stage = "stable" if step < stage1_steps else "decay"
+        lr_stage = "stable" if step < lr_decay_start_step else "decay"
         if step < mix_start_steps:
             data_stage = "L2"
         elif step < stage1_steps:
@@ -879,7 +992,7 @@ def main():
         lr_factor = wsd_lr(
             step,
             total_steps,
-            stage1_steps,
+            lr_decay_start_step,
             1.0,
             warmup_steps,
             args.decay_shape,
@@ -937,6 +1050,15 @@ def main():
         scaler.step(optimizer)
         scaler.update()
         optimizer.zero_grad(set_to_none=True)
+
+        if args.ema_decay > 0.0 and step >= ema_start_step:
+            if ema_shadow is None:
+                ema_shadow = {
+                    k: v.detach().to(device="cpu", dtype=torch.float32).clone()
+                    for k, v in raw_model.state_dict().items()
+                }
+            elif (step - ema_start_step) % args.ema_update_every == 0 or step + 1 == total_steps:
+                update_cpu_ema(ema_shadow, raw_model.state_dict(), args.ema_decay)
 
         recent_loss.add_(loss_accum)
         recent_steps += 1
@@ -1020,6 +1142,22 @@ def main():
     final_path = args.out_dir / "final_l3_mix.pt"
     save_checkpoint(final_path, raw_model, optimizer, total_steps - 1, states, args, schedule, scaler)
     print(f"saved {final_path}")
+    if ema_shadow is not None:
+        with torch.no_grad():
+            for key, param in raw_model.state_dict().items():
+                param.copy_(ema_shadow[key].to(device=param.device, dtype=param.dtype))
+        ema_val_loss = evaluate(raw_model, val_loader, args.eval_sequences, device, dtype)
+        print(f"  validation L2 loss (EMA): {ema_val_loss:.4f} | ppl {math.exp(min(ema_val_loss, 20)):.2f}")
+        log_metrics(
+            args.out_dir, "validation_ema", step=total_steps,
+            tokens=total_steps * tokens_per_step, loss=ema_val_loss,
+            perplexity=math.exp(min(ema_val_loss, 20)),
+            sequences=args.eval_sequences, full_vocabulary=True,
+            ema_decay=args.ema_decay, ema_start_step=ema_start_step,
+        )
+        ema_path = args.out_dir / "final_l3_mix_ema.pt"
+        save_checkpoint(ema_path, raw_model, optimizer, total_steps - 1, states, args, schedule, scaler)
+        print(f"saved {ema_path}")
     log_metrics(args.out_dir, "complete", step=total_steps,
                 tokens=total_steps * tokens_per_step, checkpoint=str(final_path))
 

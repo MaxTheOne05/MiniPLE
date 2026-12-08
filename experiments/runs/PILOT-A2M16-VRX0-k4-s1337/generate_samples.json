@@ -1,0 +1,50 @@
+[
+  {
+    "prompt_index": 0,
+    "output": {
+      "prompt": "The primary advantage of learning rate warmup in large language models is",
+      "continuations": [
+        " the ability to store and retrieve data for later retrieval and later transfer to another language. The goal of the study was to determine the best method for this process. The method was used to retrieve data from large language models and a set of different models that have been successfully used in the study. The research team used a mixed population design with the use of the random sampling method in order to estimate the probability that the models were appropriate for the task. The research team used the random sampling methods to estimate the probability that the model would be most appropriate for the task. The results showed that the random sampling method was superior to the random sampling method,"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.3119090300001517,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 410.3760638155867,
+      "tokens_per_second_per_sequence": 410.3760638155867
+    }
+  },
+  {
+    "prompt_index": 1,
+    "output": {
+      "prompt": "Question: Why does water expand when it freezes? Answer:",
+      "continuations": [
+        " Water expands when it freezes because it's too cold, making it hard to survive and store. Water freezes when it freezes because it freezes when it freezes."
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.2797140689999651,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 457.6101604671733,
+      "tokens_per_second_per_sequence": 457.6101604671733
+    }
+  },
+  {
+    "prompt_index": 2,
+    "output": {
+      "prompt": "def binary_search(arr, target):\n",
+      "continuations": [
+        "Initialize : 1\nI am using this to write a test for the test for a test for the test for a test for a non-trivial test for the test for a test with a specified number of parameters. For example, it is the test for a test for a set of parameters.\nInitialize : 1\nInitialize : 1\nInitialize : 1\nThe test for the test for a set of parameters will be initialized to make a test for a test for a set of parameters. This test will then run to run the test again when the test is done,"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.30435026200029824,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 420.56806246440675,
+      "tokens_per_second_per_sequence": 420.56806246440675
+    }
+  }
+]

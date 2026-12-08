@@ -1,0 +1,50 @@
+[
+  {
+    "prompt_index": 0,
+    "output": {
+      "prompt": "The primary advantage of learning rate warmup in large language models is",
+      "continuations": [
+        " the significant increase in the number of people who are proficient in language learning by the time a person reaches a certain age. This increase can be attributed to several factors, including the difficulty in identifying the precise time limit between words and the difficulty in identifying when an individual may be using the language. Although these challenges are not universally observed in most languages, they are significant in the way that they are applied in many languages today.\n\nAnother significant advantage of learning rate warmup is the substantial increase in the number of people who are proficient in language learning by the time they reach age 17. This is particularly significant in areas such as education, theology"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.30419173999985105,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 420.78723110648133,
+      "tokens_per_second_per_sequence": 420.78723110648133
+    }
+  },
+  {
+    "prompt_index": 1,
+    "output": {
+      "prompt": "Question: Why does water expand when it freezes? Answer:",
+      "continuations": [
+        " Water expands when it freezes, which increases the melting temperature of water, thus increasing the temperature of water."
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.5431329410000671,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 235.66974185788553,
+      "tokens_per_second_per_sequence": 235.66974185788553
+    }
+  },
+  {
+    "prompt_index": 2,
+    "output": {
+      "prompt": "def binary_search(arr, target):\n",
+      "continuations": [
+        "credential.def 1;\ncredential.def 2;\ncredential.def 3;\ncredential.def 3;\ncredential.def 4;\n- a first or second\n- b first or second\n- credential.def 5; b first or second\n- a first or second\n- a first or second\n- b second or third\n- a first or second\n- credential.def 6; a second or third\n- credential.def 7; a second or second; credential.\n- credential.def"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.5120701600001212,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 249.96574688118852,
+      "tokens_per_second_per_sequence": 249.96574688118852
+    }
+  }
+]

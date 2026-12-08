@@ -1,0 +1,27 @@
+{
+  "run_id": "PILOT-A2W-k3-s1337",
+  "git_ref": "run/PILOT-A2W-k3-s1337",
+  "commit_sha": "354e9e783994cfb9958827e95b276aa45e24fa66",
+  "data_subdir": "mini_200m",
+  "resume_checkpoint": "",
+  "resume_sha256": "",
+  "gpu_type_requested": "A100-40GB",
+  "env": {
+    "PYTHON": "/usr/local/bin/python3",
+    "GPU_ID": "0",
+    "DATA_DIR": "/workspace/data/mini_200m",
+    "OUT_DIR": "/workspace/runs/PILOT-A2W-k3-s1337",
+    "STAGE1_TOKENS": "140000000",
+    "DECAY_TOKENS": "60000000",
+    "MIX_START_TOKENS": "100000000",
+    "WARMUP_TOKENS": "10000000",
+    "LR": "1.8e-3",
+    "MUON_LR": "2.4e-3",
+    "WEIGHT_DECAY": "0.1",
+    "DECAY_SHAPE": "linear",
+    "DECAY_FLOOR": "0.0",
+    "SEED": "1337",
+    "PLE_DIM": "32",
+    "D_FF": "4096"
+  }
+}

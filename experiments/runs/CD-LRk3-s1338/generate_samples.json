@@ -1,0 +1,50 @@
+[
+  {
+    "prompt_index": 0,
+    "output": {
+      "prompt": "The primary advantage of learning rate warmup in large language models is",
+      "continuations": [
+        " that it allows developers to focus on high-level language structure while simultaneously learning how to handle language variations and idioms. This approach enables more efficient and expressive use of language models, as it reduces the overall size of the language model and the number of available vocabulary. As a result, the model can become a more general-purpose language model for applications such as translation, text generation, and speech recognition.\n\nA significant advantage of learning rate warmup in large language models is that it provides a flexible and scalable language modeling language for applications. By adjusting the language model dynamically, developers can align its syntax and grammar with the needs of the language model, which"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.3883483209992846,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 329.60101300460053,
+      "tokens_per_second_per_sequence": 329.60101300460053
+    }
+  },
+  {
+    "prompt_index": 1,
+    "output": {
+      "prompt": "Question: Why does water expand when it freezes? Answer:",
+      "continuations": [
+        " Water expands when it freezes because it loses its ability to hold the liquid at a consistent level, causing the water to expand and become less dense.\n\nQuestion: Is it true that water expands when it freezes because it gains heat? Answer: Yes, it is true that water expands when it freezes because it gains heat.\n\nQuestion: What does water do to the water it freezes? Answer: Water changes the state of the water, causing it to become less dense, which allows it to remain at a consistent temperature for longer.\n\nQuestion: Which of the following best explains why water expands when freezing?  \nA) It loses its ability to freeze"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.28405642399957287,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 450.6146990014648,
+      "tokens_per_second_per_sequence": 450.6146990014648
+    }
+  },
+  {
+    "prompt_index": 2,
+    "output": {
+      "prompt": "def binary_search(arr, target):\n",
+      "continuations": [
+        "[arr, target] = 0\n[arr, target] <- (array[arr[arr[arr[arr[arr[arr]]]]])\n[arr, target] = array[arr[arr[arr[arr]]]][arr[arr[arr[arr]]]]]\n[arr, target] <- (array[arr[arr[arr]]]][arr[arr[arr]]]]\n[arr, target] <- (array[arr[arr[arr]]]][arr[arr[arr]]]]\n[arr, target] = array[arr[arr[arr]]"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.34715639499881945,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 368.7099009091717,
+      "tokens_per_second_per_sequence": 368.7099009091717
+    }
+  }
+]

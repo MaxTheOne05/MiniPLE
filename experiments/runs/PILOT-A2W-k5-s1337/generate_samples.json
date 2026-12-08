@@ -1,0 +1,50 @@
+[
+  {
+    "prompt_index": 0,
+    "output": {
+      "prompt": "The primary advantage of learning rate warmup in large language models is",
+      "continuations": [
+        " that it is the most effective method for learning in the first generation. As a result of this method, the language model is the only one that offers an effective strategy for learning. With the help of an advanced training strategy, the model can be customized, tailored, and integrated into the training system. This approach is also available in other language models.\nIn general, the choice of training strategy depends on how the model is designed and delivered, as well as how the model is designed and delivered. Some learning strategies can be adapted for other language models, including the choice of teaching method and learning objectives.\nThe learning outcomes of a model with learning"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.3382212650001293,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 378.4504797471888,
+      "tokens_per_second_per_sequence": 378.4504797471888
+    }
+  },
+  {
+    "prompt_index": 1,
+    "output": {
+      "prompt": "Question: Why does water expand when it freezes? Answer:",
+      "continuations": [
+        " Water expands when it freezes, which makes it a prime location for water vapor to expand.\n\nQuestion: Is it true that water expands when it freezes? Answer: Yes, water expands when it freezes.\n\nQuestion: What does the text suggest about the impact of water on water vapor? Answer: The text suggests that water has a warming impact, as it has an increasing warming effect on water vapor.\n\nQuestion: Which of the following best describes the water level in water?  \nA) 15 to 40 inches  \nB) 40 to 60 inches  \nC) 60 to 100 inches  \nD)"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.28781982100008463,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 444.7226725221345,
+      "tokens_per_second_per_sequence": 444.7226725221345
+    }
+  },
+  {
+    "prompt_index": 2,
+    "output": {
+      "prompt": "def binary_search(arr, target):\n",
+      "continuations": [
+        "pb_messages(, target, target_list, target_list, target, target_number)\npb_messages (, target, target_number)\npb_messages(, target, target_number)\npb_messages(, target, target_number)\npb_messages(, target_number)\npb_messages() (, target, target_number)\npb_messages(, target_number)\npb_messages() (, target_number)\npb_messages(, target_"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.3185255070000039,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 401.85164825747665,
+      "tokens_per_second_per_sequence": 401.85164825747665
+    }
+  }
+]

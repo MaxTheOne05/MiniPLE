@@ -1,0 +1,50 @@
+[
+  {
+    "prompt_index": 0,
+    "output": {
+      "prompt": "The primary advantage of learning rate warmup in large language models is",
+      "continuations": [
+        " the ability to accurately model the behavior of the model, with all the relevant parameters being the same as the model being used. The model is then automatically updated to reflect the model\u2019s response based on each new parameter. For example, the model may only return the response to the model by adjusting the model parameters to reflect that response. In this case, the model may return the response to the model with a response in the model, which may also be affected by the model response. To ensure accuracy, each model is trained on the correct response, and its behavior is automatically verified using a single test run. This helps ensure that the model\u2019s"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.3240366069999254,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 395.0170975590713,
+      "tokens_per_second_per_sequence": 395.0170975590713
+    }
+  },
+  {
+    "prompt_index": 1,
+    "output": {
+      "prompt": "Question: Why does water expand when it freezes? Answer:",
+      "continuations": [
+        " Water expands when it freezes, which results in a rapid, water-stored water molecule, known as the \"pull,\" which expands when it freezes.\n\nQuestion: What is the name of the system described in the text that uses the freezing process? Answer: The system described is called the \"pull.\"\n\nQuestion: What is the main purpose of using an ice cube in the system? Answer: The main purpose of an ice cube is to make the cube \"pull\" into a rectangular shape using ice cubes to create a square-shaped structure.\n\nQuestion: Is the freezing process used to freeze the cube in the system? Answer: Yes"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.2775212100000317,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 461.22600863546745,
+      "tokens_per_second_per_sequence": 461.22600863546745
+    }
+  },
+  {
+    "prompt_index": 2,
+    "output": {
+      "prompt": "def binary_search(arr, target):\n",
+      "continuations": [
+        "s1, the target is the target of the list (and the text of the list is not a list)\ndef binary_search(arr, target):\ndef binary_search(arr, target): list;\ndef binary_search(arr, target): list;\ndef binary_search(arr, target): list;\ndef binary_search(arr, target): list;\ndef binary_search(arr, target): list;\ndef binary_search(arr, target): list;\ndef binary_search(arr, target): list;\ndef binary_search(arr, target): list;\ndef binary_search(arr, target"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.28930167900034576,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 442.4447187527281,
+      "tokens_per_second_per_sequence": 442.4447187527281
+    }
+  }
+]

@@ -1,0 +1,50 @@
+[
+  {
+    "prompt_index": 0,
+    "output": {
+      "prompt": "The primary advantage of learning rate warmup in large language models is",
+      "continuations": [
+        " its ability to train models with a limited number of inputs. Unlike traditional language models, where a large number of variables are required to model a large range of input data, learning rate warmup models do not require much training data. This results in more precise and realistic models, which may lead to improved accuracy and more accurate results. As a result, the performance of learning rate warmup models is enhanced.\n\nTo enhance model training efficiency, the text highlights several practical strategies. First, users are encouraged to input a model\u2019s input parameters before training it, such as a model\u2019s size and input format, to reduce processing time. Second, setting"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.4293318139989424,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 298.13770101908943,
+      "tokens_per_second_per_sequence": 298.13770101908943
+    }
+  },
+  {
+    "prompt_index": 1,
+    "output": {
+      "prompt": "Question: Why does water expand when it freezes? Answer:",
+      "continuations": [
+        " Water expands when it freezes because it's denser than air, but it remains in a solid state due to the heat it receives from the surrounding environment.\n\nQuestion: Is it true that water will expand when its temperature drops to its freezing point? Answer: No, it is false. Water will expand when it freezes because the expansion is a product of heat and does not occur as a result of heat.\n\nQuestion: Which of the following best describes why water expands when it freezes?  \nA) It evaporates completely  \nB) It absorbs heat from the surrounding environment  \nC) It expands as it cools down  \nD) It"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.2740001399997709,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 467.15304598058606,
+      "tokens_per_second_per_sequence": 467.15304598058606
+    }
+  },
+  {
+    "prompt_index": 2,
+    "output": {
+      "prompt": "def binary_search(arr, target):\n",
+      "continuations": [
+        "sig_list(arr, target):\nsig_detail(\"arr.exec.log\");\nsig_list(arr, target):\nsig_detail(\"arr.exec.log\");\nsig_detail(\"arr.exec.log\");\nsig_detail(\"arr.exec.log\");\nsig_detail(\"arr.exec.log\");\nsig_detail(\"arr.exec.log\");\nsig_detail(\"arr.exec.log\");\nsig_detail(arr, target):\nsig"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.2979522410005302,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 429.5990510766866,
+      "tokens_per_second_per_sequence": 429.5990510766866
+    }
+  }
+]

@@ -1,0 +1,4 @@
+requested_ref=run/PILOT-A2M32v2-cos-k5-s1337
+resolved_sha=a82251ce17dcfe975714be191e6e343b035ea1f7
+utc=2026-12-04T14:46:37.106850+00:00
+run/PILOT-A2M32v2-40lin-k5-s1337

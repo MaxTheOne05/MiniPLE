@@ -1,0 +1,18 @@
+{
+  "run_id": "PILOT-A2W-k3p5-s1337",
+  "data_subdir": "mini_200m",
+  "benchmarks_skipped": true,
+  "ce_12750": null,
+  "ce_13750": null,
+  "delta_early_12750_to_13750": null,
+  "ce_17250": null,
+  "ce_18310": null,
+  "delta_tail_17250_to_18310": null,
+  "scheduled_validation_points": {
+    "250": 4.5235190242528915,
+    "500": 4.001026973128319,
+    "750": 3.7986956760287285,
+    "1000": 3.6188186332583427,
+    "1220": 3.4965974241495132
+  }
+}

@@ -74,7 +74,7 @@ class ScheduleTests(unittest.TestCase):
 
     def test_invalid_options_are_rejected(self):
         with self.assertRaises(ValueError):
-            lr(STAGE1, "cosine")
+            lr(STAGE1, "unknown")
         for floor in (-0.1, 1.0):
             with self.assertRaises(ValueError):
                 lr(STAGE1, "linear", floor)

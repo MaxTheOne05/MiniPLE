@@ -1,0 +1,50 @@
+[
+  {
+    "prompt_index": 0,
+    "output": {
+      "prompt": "The primary advantage of learning rate warmup in large language models is",
+      "continuations": [
+        " that learners are less likely to use it in their language tasks. This leads to a significant reduction in learning time by approximately 30%. However, for learners who are currently developing language skills for the first year, using a more advanced method can lead to faster and more effective language learning. This article discusses some of the key advantages of this method, including the development of a structured approach to language learning in language education. It concludes with some practical advice for those seeking to learn language in language education.\n\nUnderstanding Language Learners\n\nLanguage learners often struggle with the process of learning. To effectively manage language proficiency, learners should consider several key factors. These"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.38465925300010895,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 332.7620458930277,
+      "tokens_per_second_per_sequence": 332.7620458930277
+    }
+  },
+  {
+    "prompt_index": 1,
+    "output": {
+      "prompt": "Question: Why does water expand when it freezes? Answer:",
+      "continuations": [
+        " Water expands when it freezes because it expands when it freezes because it is a liquid and it has no liquid, leaving the water in contact with the outside."
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.2926406849999239,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 437.3964611244444,
+      "tokens_per_second_per_sequence": 437.3964611244444
+    }
+  },
+  {
+    "prompt_index": 2,
+    "output": {
+      "prompt": "def binary_search(arr, target):\n",
+      "continuations": [
+        "(0) < 1. The following command creates a program that stores the program in the database. The program then returns a value that is a list of results in the database and is then populated into the new file. The program then returns a string of the result that is a list of results. The program is then declared in a new file. A file named \"programs\" is generated, and this file can be modified by executing the program with the new file. For example, if a user creates a program named \"programs\" for a particular user, a file named \"programs\" and a new file named \""
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.2924548319999758,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 437.67442351580155,
+      "tokens_per_second_per_sequence": 437.67442351580155
+    }
+  }
+]

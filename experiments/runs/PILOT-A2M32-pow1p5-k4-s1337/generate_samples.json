@@ -1,0 +1,50 @@
+[
+  {
+    "prompt_index": 0,
+    "output": {
+      "prompt": "The primary advantage of learning rate warmup in large language models is",
+      "continuations": [
+        " that it allows a large language model to be built quickly and to be built quickly. However, the advantage of warmup is that it allows a large language model to be built quickly, even when only the best and worst possible models are available. A well-known example is the model of the world's oceans, where a few marine life can be easily understood without having to build a model with a good fit. Similarly, in the world where a large language model is built, the warmup model can be built quickly, even when both models are available.\n\nDespite this, the advantages of warmup remain significant in practical applications. It allows users"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.3075833050002075,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 416.1474238659139,
+      "tokens_per_second_per_sequence": 416.1474238659139
+    }
+  },
+  {
+    "prompt_index": 1,
+    "output": {
+      "prompt": "Question: Why does water expand when it freezes? Answer:",
+      "continuations": [
+        " Water expands when it freezes because it expands when it freezes because it freezes.\nQuestion: How does the text describe the relationship between water flow and temperature? Answer: Water expands when it freezes because it freezes, indicating that it is not a physical phenomenon or part of an ecosystem.\nQuestion: What is the relationship between water and temperature? Answer: Water flows through an ecosystem, meaning it has a temperature equal to that of a person or an object.\nQuestion: How does the text describe the relationship between water flow and temperature? Answer: The text describes the relationship as an \"outdoor,\" indicating the temperature of the water being cooled.\nQuestion:"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.302385164000043,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 423.3011907951337,
+      "tokens_per_second_per_sequence": 423.3011907951337
+    }
+  },
+  {
+    "prompt_index": 2,
+    "output": {
+      "prompt": "def binary_search(arr, target):\n",
+      "continuations": [
+        "<binary search> [binary search] [binary search] [binary search]\nThis page has been modified to display the full sequence of results. For example, see our previous example of a system with a sequence of values 122 and 124. These values are in sequence, but are not defined.\nThis page was created with the help of the help of the help of the help of the help of the help of the help of the help of the help of the help of the help of the help of the help of the help of the help of the help of the help of the help of the help"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.3501792529996237,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 365.52708049821996,
+      "tokens_per_second_per_sequence": 365.52708049821996
+    }
+  }
+]

@@ -1,0 +1,18 @@
+{
+  "run_id": "PILOT-A2M32-BS-40lin-fullce-k5-s1337",
+  "data_subdir": "mini_200m",
+  "benchmarks_skipped": true,
+  "ce_12750": null,
+  "ce_13750": null,
+  "delta_early_12750_to_13750": null,
+  "ce_17250": null,
+  "ce_18310": null,
+  "delta_tail_17250_to_18310": null,
+  "scheduled_validation_points": {
+    "250": 4.176700159907341,
+    "500": 3.8228664100170135,
+    "750": 3.6802270859479904,
+    "1000": 3.5211875066161156,
+    "1220": 3.4246347472071648
+  }
+}

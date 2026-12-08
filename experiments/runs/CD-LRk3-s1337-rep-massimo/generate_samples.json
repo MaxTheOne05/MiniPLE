@@ -1,0 +1,50 @@
+[
+  {
+    "prompt_index": 0,
+    "output": {
+      "prompt": "The primary advantage of learning rate warmup in large language models is",
+      "continuations": [
+        " the ability to compare the output of multiple models within the same context. The performance of a model is directly influenced by the number of distinct instances it uses to generate a prediction. In the context of image processing, achieving optimal performance requires a range of different types of features, including image data, audio and video content, image data, image features, and video data. These features can be grouped into various types such as texture and color, which may involve different combinations of attributes such as image, audio, or video data.\n\nThe goal of the training phase is to create a model that performs as accurately as possible, ensuring that the model learns as"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.3040102399991156,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 421.03844923240865,
+      "tokens_per_second_per_sequence": 421.03844923240865
+    }
+  },
+  {
+    "prompt_index": 1,
+    "output": {
+      "prompt": "Question: Why does water expand when it freezes? Answer:",
+      "continuations": [
+        " Water expands when it freezes because it absorbs heat from the freezing surface and loses heat when the liquid is frozen.\nHow does water expand?\nWater expands when the temperature reaches a certain threshold (or the freezing point) but drops below the freezing point (which indicates that the liquid is at its liquid state). The water that has not frozen has no energy remaining, but it is still at the freezing point. As the water freezes, it will lose heat in the liquid and expand as it becomes more liquid.\nThis means that the water will remain at the freezing point (it is at its freezing temperature). When the temperature exceeds the freezing point, this"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.2999346369997511,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 426.75964763651564,
+      "tokens_per_second_per_sequence": 426.75964763651564
+    }
+  },
+  {
+    "prompt_index": 2,
+    "output": {
+      "prompt": "def binary_search(arr, target):\n",
+      "continuations": [
+        "if target == None:\nprint \"Success!\";\ndef try(args, targets, targets, targets):\nif target == None:\nprint \"Failure!\";\nif target == None:\nprint \"Failure!\";\nif target == None:\nprint \"Failure!\";\nif target == None:\nprint \"Success!\";\ndef try(arr, targets, targets):\nif target == None:\nprint \"Success!\";\ndef try(args, targets, targets, targets, targets, targets):\nif target == None:\nprint \"Failure!\";\nif target == None:\nprint \"Success!\";\nif target =="
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.30894597199949203,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 414.31192376966953,
+      "tokens_per_second_per_sequence": 414.31192376966953
+    }
+  }
+]
