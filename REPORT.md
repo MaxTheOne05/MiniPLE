@@ -18,9 +18,15 @@ Every number below is read from those files. Validation CE is the frozen full-vo
 
 It reaches the historical reference 3.0081612 at the scheduled evaluation of **2.58B tokens** (step 15,750) on both seeds. On HellaSwag it improves acc_norm by +2.5 points (resolved). It costs about +38% GPU time at equal tokens and has 9.5% more parameters, still inside the ±10% band.
 
-**Pre-registered secondary claim (2 seeds).** On the unchanged C0 architecture, multiplying both peak LRs by 3 lowers CE by **−0.0199 nats** (−0.0195 / −0.0203), at zero parameter or compute overhead. This passes the rule fixed before the run (`proposal-v2`, `experiments/PLAN.md` §3.5): **confirmed**.
+**Where the gain comes from (3B ablations, see *Results*).** The −0.097 builds up over several single-factor steps, each measured against its own reference (so the steps are not additive):
+- PLE/FFN re-balancing (A2W, −0.029 vs C0);
+- value residual + x0 (−0.028);
+- a 40% instead of 30% cooldown (−0.008);
+- a higher peak LR.
 
-**Was the target met?** Track A has no pass/fail threshold. Both claims beat the unchanged control by far more than the measured seed and run-to-run variability (see *Interpretation*). Both also fall below the historical reference, which was obtained on different training slices and is reported for context only.
+The LR step is the only one tested on the unchanged architecture with a rule fixed in advance (`proposal-v2`, `experiments/PLAN.md` §3.5) and two seeds: ×3 lowers CE by −0.0199 (−0.0195 / −0.0203), **confirmed**. The other steps are single-seed but well above the measured noise; smaller differences are reported as inconclusive.
+
+**Was the target met?** Track A has no pass/fail threshold. The final configuration (and, on the unchanged architecture, LR ×3) beats the control by far more than the measured seed and run-to-run variability (see *Interpretation*). Both also fall below the historical reference, which was obtained on different training slices and is reported for context only.
 
 ---
 
