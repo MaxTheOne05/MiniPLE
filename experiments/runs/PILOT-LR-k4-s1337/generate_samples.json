@@ -1,0 +1,50 @@
+[
+  {
+    "prompt_index": 0,
+    "output": {
+      "prompt": "The primary advantage of learning rate warmup in large language models is",
+      "continuations": [
+        " the ability to provide a comprehensive and detailed overview of language development without the limitations of traditional teaching methods. The model emphasizes that learners are naturally inclined to be taught in a more structured, non-directed manner, with less difficulty and less time spent learning. However, the model emphasizes that learners are naturally inclined to learn in a structured, non-directed manner, with no learning curve. In contrast, learners are naturally inclined to have more frequent and sustained practice in spoken language and are less motivated to achieve fluency in English, particularly in their native language acquisition and vocabulary acquisition methods. These learners are naturally inclined to have fewer opportunities for instruction, as they are often"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.2723576729999877,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 469.97023652792694,
+      "tokens_per_second_per_sequence": 469.97023652792694
+    }
+  },
+  {
+    "prompt_index": 1,
+    "output": {
+      "prompt": "Question: Why does water expand when it freezes? Answer:",
+      "continuations": [
+        " Because of the large amount of water, the water is denser at the same rate as water. The amount of water in the container decreases as the freezing process begins.\n\nQuestion: What happens when the water expands when it freezes? Answer: When the water expands when it freezes, the water expands because the water freezes. When the water does, the water freezes because the water freezes. When the water freezes, the water expands, causing the container to dry out, which causes the container to dry out.\n\nQuestion: True or False: Water is completely free of water in the container. Answer: False. Water does not evaporate, so the freezing"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.2790022090000548,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 458.7777296056278,
+      "tokens_per_second_per_sequence": 458.7777296056278
+    }
+  },
+  {
+    "prompt_index": 2,
+    "output": {
+      "prompt": "def binary_search(arr, target):\n",
+      "continuations": [
+        "send(int, \"send(int\")\" 'send(int)\")\nsend(int, \"send(int\")\" 'send(int)\n- If any\nsend(int, \"send(int\")\")\nsend(int, \"send(int)\")\nsend(int, \"send(int\")\")\nsend(int, \"send(int)\")\n- If a\nsend(int, \"send(int\")\")\nsend(int, \"send(int)\")\n- If the\nsend(int, \"s"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.2857539320000342,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 447.9378432489415,
+      "tokens_per_second_per_sequence": 447.9378432489415
+    }
+  }
+]

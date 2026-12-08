@@ -1,0 +1,50 @@
+[
+  {
+    "prompt_index": 0,
+    "output": {
+      "prompt": "The primary advantage of learning rate warmup in large language models is",
+      "continuations": [
+        " the ability to tune the model to different language input streams. Since the models are trained to a single input stream, they can learn a wide range of different input streams, including English, Russian, German, and Arabic. This allows the model to accurately reflect the language input it is exposed to, improving the accuracy of the language model and its predictions. The use of a warmup can also help prevent model performance degradation, which can occur if the model is exposed to too many input streams or if the output of the model is not sufficient to capture the required input data. Therefore, the warmup strategy should be chosen carefully based on the nature"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.2548573620006209,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 502.2417206048305,
+      "tokens_per_second_per_sequence": 502.2417206048305
+    }
+  },
+  {
+    "prompt_index": 1,
+    "output": {
+      "prompt": "Question: Why does water expand when it freezes? Answer:",
+      "continuations": [
+        " Water expands when it freezes because it absorbs heat from the surrounding air, making it feel colder and colder than it actually is. This phenomenon is known as expansion of ice.\n\nQuestion: True or false: The expansion of ice occurs when water freezes. Answer: True\n\nQuestion: What happens to the freezing temperature of water when it freezes? Answer: The freezing temperature of water changes from cold to warm.\n\nQuestion: Which of the following best describes the function of air in freezing water?  \nA) To cool the ice completely  \nB) To expand the ice and cause it to freeze  \nC) To increase the density of the"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.22864350300005754,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 559.823473313247,
+      "tokens_per_second_per_sequence": 559.823473313247
+    }
+  },
+  {
+    "prompt_index": 2,
+    "output": {
+      "prompt": "def binary_search(arr, target):\n",
+      "continuations": [
+        "if target == \"my_search:\":\nfor (false):\nif target != target\nif target == \"my_search:0\":\nif target == \"my_search:100\":\nif target == \"my_search:110\":\nif target == \"my_search:200\":\nif target == \"my_search:100\":\nif target == \"my_search:100\":\nif target == \"my_search:100\":\nif target == \"my_search:200\":\nif target == \"my_search:100\":\n"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.23341422100020282,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 548.3813259171076,
+      "tokens_per_second_per_sequence": 548.3813259171076
+    }
+  }
+]

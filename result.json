@@ -54,7 +54,7 @@
     "optimizer_and_schedule": "Muon (peak 3.2e-3, decoupled wd 0.1) + AdamW (peak 2.4e-3, wd 0); 62 warmup updates; constant; linear decay to 0 from update 10,986 (40%) to 18,310; data mixture switch at 12,817 unchanged; full softmax throughout",
     "precision": "bf16",
     "eval_grid_tokens": 40960000,
-    "all_attempts_gpu_hours": "~102.9 A100-40GB GPU-h + ~16.9 CPU-h, all attempts including pilots and failed launches (experiments/LEDGER.md)"
+    "all_attempts_gpu_hours": "~108.2 A100-40GB GPU-h + ~16.9 CPU-h, all attempts including pilots and failed launches (experiments/LEDGER.md)"
   },
   "evaluation": {
     "final_ce": {
@@ -64,7 +64,9 @@
       "control_seed_1337": 3.0092464610934258,
       "control_seed_1338": 3.0056789368391037,
       "control_mean": 3.0074626989662647,
-      "paired_delta_mean": -0.0970417745411396
+      "paired_delta_mean": -0.0970417745411396,
+      "best_tuned_control_mean": 2.98758907616,
+      "paired_delta_vs_best_tuned_control_mean": -0.07716815173487479
     },
     "target_ce": 3.0081611946225166,
     "target_reached": true,
@@ -136,7 +138,7 @@
   ],
   "limitations": [
     "2 seeds (not 3); most ablations single seed",
-    "unequal tuning budget: final configuration selected after ~50 pilots and 11 full runs, control untuned",
+    "partly unequal tuning budget: control LR tuned on the same grid (EXP11, k=4 not better than k=3 at 3B); final architecture selected after ~50 pilots and 11 full runs, its own LR not compared at 3B",
     "final model +9.5% parameters and ~+38% GPU time per token vs control",
     "A100-40GB instead of RTX 3090 (approved); wall-clock not transferable",
     "differences below ~0.002-0.004 nats (run-to-run 0.0017, seed 0.0036) treated as inconclusive",
