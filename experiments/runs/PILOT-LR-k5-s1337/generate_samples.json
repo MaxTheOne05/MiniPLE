@@ -1,0 +1,50 @@
+[
+  {
+    "prompt_index": 0,
+    "output": {
+      "prompt": "The primary advantage of learning rate warmup in large language models is",
+      "continuations": [
+        " its ability to make predictions with the aid of a small group of students to answer questions and solve a problem. A student can learn the answer to two or three questions simultaneously, one per day, without needing to be the only one to answer the answer or to make a decision. With this kind of learning, students learn to see, understand, and apply concepts in a manner that is more efficient and accurate, without having to be the only one to answer a question.\nLearning rate is a good tool to use for students who have the most difficulty in a specific subject area. This kind of learning helps students learn to think creatively and critically.\n"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.30499446900012117,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 419.6797417986919,
+      "tokens_per_second_per_sequence": 419.6797417986919
+    }
+  },
+  {
+    "prompt_index": 1,
+    "output": {
+      "prompt": "Question: Why does water expand when it freezes? Answer:",
+      "continuations": [
+        " Because of the cooling effect, water expands when it freezes to keep it cold and cool, and when the water evaporates, it expands to keep it warm, which slows its evaporation. Since the water heats quickly, it freezes again, causing it to turn cooler.\n\nQuestion: What is the main reason water expands when it is submerged? Answer: The main reason water expands when it freezes is because the water is so large and thick that it freezes more quickly.\n\nQuestion: How does the size of a water droplet compare to a typical liquid droplet? Answer: A typical droplet is 2,000 pixels in size, with about"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.3089678029998595,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 414.28264938032464,
+      "tokens_per_second_per_sequence": 414.28264938032464
+    }
+  },
+  {
+    "prompt_index": 2,
+    "output": {
+      "prompt": "def binary_search(arr, target):\n",
+      "continuations": [
+        "focus_log(1, target);\nfocus_log(2, target);\nfocus_log(2, target);\nfocus_log(2, target);\nfocus_log(2, target);\nfocus_log(2, target);\nfocus_log(2, target);\nfocus_log(2, target);\nfocus_log(2, target);\nfocus_log(2, target);\nfocus_log(2, target);\nfocus_log(2, target);\nfocus_log(2, target);\nfocus_log(2, target);\nfocus"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.3087237259999256,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 414.6101812726595,
+      "tokens_per_second_per_sequence": 414.6101812726595
+    }
+  }
+]

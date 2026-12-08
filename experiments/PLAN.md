@@ -124,6 +124,12 @@ C0 si è fermato a k = 3, che era l'estremo della griglia di LR-1. Per avvicinar
    Un seed, quindi preliminare. Nel report si riporta come C0 "tarato", accanto a C0 originale, senza sostituirlo.
 4. **Budget** (approvato dal gruppo l'08/12): circa 3.5 $ per le prove brevi; circa 9.6 $ per l'eventuale run da 3B, se i crediti residui lo consentono. Ogni run viene registrata in `LEDGER.md`, anche se fallisce.
 
+**Esito (08/12; regole sopra applicate senza modifiche).**
+- **Prove brevi:** k = 3 → 3.5174, k = 3.5 → 3.5110, **k = 4 → 3.5065**, k = 5 → 3.5078. k\*_C0 = 4, cioè −0.0109 rispetto a k = 3, oltre la soglia di 0.005: si lancia la run da 3B.
+- **Run da 3B:** `CD-LRk4-s1337` → **2.9945882**. Rispetto a `CD-LRk3-s1337` (media 2.9906249): **Δ = +0.0040 → inconcludente** (\|Δ\| < 0.005), con il segno di un leggero peggioramento.
+- **Lettura:** l'ottimo della prova breve (k = 4) **non si trasferisce** a 3B. È coerente con la dipendenza dell'LR ottimale dall'orizzonte (Bjorck et al. 2025). Il miglior C0 noto a 3B resta k = 3.
+- Evidenze in `runs/{PILOT-LR-k3.5,PILOT-LR-k4,PILOT-LR-k5,CD-LRk4}-s1337/`; costi in `LEDGER.md`.
+
 ## 4. Analisi Parametri & Rischi per Esperimento 2 (`A2-Width`) — accantonato il 28/11
 
 Conteggi verificati istanziando `model.py` (banda Traccia A ±10%: `131,846,415 – 161,145,617`):

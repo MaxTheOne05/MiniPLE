@@ -14,7 +14,8 @@ Every number below is read from those files. Validation CE is the frozen full-vo
 **Primary claim (2 seeds, paired).** The final configuration is a re-balanced MiniPLE (A2M32-v2), trained with a 40% linear LR cooldown, full softmax and peak LR ×4. It reaches:
 - **CE 2.91042**, mean of seeds 1337 and 1338 (2.90993 / 2.91091);
 - against **3.00746** for C0 (3.00925 / 3.00568);
-- a paired difference of **−0.0970 nats** (−0.0993 / −0.0948).
+- a paired difference of **−0.0970 nats** (−0.0993 / −0.0948);
+- and **−0.0772 nats** (−0.0798 / −0.0745) against the best LR-tuned control (C0 + LR ×3, 2 seeds). C0 was re-tuned on the same LR grid as the new architectures (EXP11).
 
 It reaches the historical reference 3.0081612 at the scheduled evaluation of **2.58B tokens** (step 15,750) on both seeds. On HellaSwag it improves acc_norm by +2.5 points (resolved). It costs about +38% GPU time at equal tokens and has 9.5% more parameters, still inside the ±10% band.
 
@@ -60,7 +61,7 @@ Differences smaller than the measured run-to-run and seed noise are reported as 
 - Branch scaling: Touvron et al.
 
 ### Experimental procedure (common to all studies)
-- **Written plan before any run.** Every study (EXP01–EXP10) has a proposal committed to the repository before its first run, with hypothesis, control, metric and decision rule. Commit timestamps precede the run start times in `metrics.jsonl`. The LR study is also tagged (`proposal-v2`) with numeric decision thresholds; changes to a plan are recorded as dated amendments (`experiments/PLAN.md`).
+- **Written plan before any run.** Every study (EXP01–EXP11) has a proposal committed to the repository before its first run, with hypothesis, control, metric and decision rule. Commit timestamps precede the run start times in `metrics.jsonl`. The LR study is also tagged (`proposal-v2`) with numeric decision thresholds; changes to a plan are recorded as dated amendments (`experiments/PLAN.md`).
 - **Short pilots, then a full run.** Cheap pilots on a separate 200M-token corpus (`mini_200m`) select candidates. Pilot CEs are never compared with 3B runs. Promising candidates then get a full-budget run.
 - **One factor at a time, against an explicit reference.** At 3B each ablation changes one factor relative to a named reference run, with the same corpus, evaluator, token budget, batch and hardware type. Branch comparisons (cooldown shape) share the same `stage1_end.pt` trunk.
 - **Seeds and noise.** Headline comparisons (C0, LR ×3 and the final configuration) are repeated on seeds 1337 and 1338. Effects are judged against measured noise: same-trunk ε, the repeat of an identical run on another host, and seed spread. Smaller differences are labelled inconclusive.
@@ -155,6 +156,7 @@ The authoritative values are the environment variables that the launcher passed 
 | **C0 + LR ×3** (pre-registered) | 146.50M | 2,999,910,400 | 1337 | 2.9897611 | yes | 2.908B: 3.00469 (2.867B: 3.01372) | 4.22 | 19.25 GiB |
 | | | | 1337 (repeat, other host) | 2.9914887 | yes | 2.908B: 3.00679 (2.867B: 3.01608) | 4.25 | 19.24 GiB |
 | | | | 1338 | 2.9854171 | yes | 2.908B: 3.00129 (2.867B: 3.01020) | 4.24 | 19.25 GiB |
+| **C0 + LR ×4** (EXP11) | 146.50M | 2,999,910,400 | 1337 | 2.9945882 | yes | 2.949B: 3.00246 (2.908B: 3.01224) | 3.89 | 19.25 GiB |
 | **Final: A2M32-v2 + 40% lin + full CE + LR ×4** | 160.43M | 2,999,910,400 | 1337 | **2.9099342** | yes | **2.580B**: 3.00121 (2.540B: 3.01043) | 5.90 | 25.41 GiB |
 | | | | 1338 | **2.9109076** | yes | **2.580B**: 3.00229 (2.540B: 3.01068) | 5.90 | 25.41 GiB |
 
@@ -169,6 +171,7 @@ The authoritative values are the environment variables that the launcher passed 
 | C0, cooldown floor 0.1 (CD-T2, branch) | 146.50M | 1 | 3.01340 | +0.00416 |
 | C0, cooldown 1−√ (CD-T1, branch) | 146.50M | 1 | 3.00785 | −0.00140 |
 | C0 + LR ×3 | 146.50M | 2 | 2.98759 (±0.00217) | −0.01987 |
+| C0 + LR ×4 (EXP11) | 146.50M | 1 | 2.99459 | −0.01466 |
 | A2H (d_ff 3584) | 158.29M | 1 | 2.98808 | −0.02117 |
 | A2W (PLE 32, d_ff 4096) | 150.11M | 1 | 2.97992 | −0.02933 |
 | A2W + LR ×3 | 150.11M | 1 | 2.96570 | −0.04355 |
@@ -185,6 +188,7 @@ The authoritative values are the environment variables that the launcher passed 
 | CD-C1 | linear branch from C0 `stage1_end` (ε) | 146.50M | 3.0093361 | +0.00009 vs C0 | same-trunk non-determinism ε |
 | CD-T1 | cooldown 1−√ (branch) | 146.50M | 3.0078457 | −0.0014 vs C0 | inconclusive |
 | CD-T2 | cooldown floor 0.1 (branch) | 146.50M | 3.0134017 | +0.0042 vs C0 | inconclusive |
+| CD-LRk4 (EXP11) | C0 at LR ×4 instead of ×3 | 146.50M | 2.9945882 | +0.0040 vs CD-LRk3 (mean of 2 executions) | inconclusive; pilot optimum k = 4 does not carry over to 3B |
 | A2H | d_ff 3584 | 158.29M | 2.9880806 | −0.0212 vs C0 | width helps |
 | A2W | PLE 32, d_ff 4096 | 150.11M | 2.9799156 | −0.0293 vs C0 | re-balance helps |
 | A2W-LRk3 | A2W + LR ×3 | 150.11M | 2.9656953 | −0.0142 vs A2W | LR gain also on A2W |
@@ -238,7 +242,9 @@ Following `docs/TRACKS.md` (*"a smaller loss difference than run-to-run variabil
 ### Could something else explain the result?
 - **Data and measurement:** identical corpus fingerprint, tokenizer, validation bytes, evaluator and batch in every run, so no.
 - **Precision and hardware:** same type everywhere, with host-to-host non-determinism measured at 0.0017 (far below the main effects).
-- **Tuning budget:** **unequal, and this is the main caveat.** The final configuration was selected after about 50 `mini_200m` pilots and 11 full-size runs. C0 received no tuning. The second seed protects against seed luck, not against selection among many configurations. A fair comparison would also tune C0's LR. Our pre-registered LR ×3 run is partly that: about 20% of the total gain is available to the unchanged architecture.
+- **Tuning budget: partly matched.** The final configuration was selected after about 50 `mini_200m` pilots and 11 full-size runs.
+  - **What C0 received:** the same peak-LR grid on `mini_200m` (k = 0.5…5: LR-1 and EXP11, pre-registered in `proposal-v2` and `proposal-v3`) and two full-size LR settings. k = 3 (2 seeds) gives −0.0199. k = 4, the pilot optimum for C0 as for the A2 architectures, gives +0.0040 relative to k = 3 at 3B, which is inconclusive. The best tuned control is therefore C0 + LR ×3, and the final configuration still beats it by **−0.077 nats on both seeds**.
+  - **What C0 did not receive:** cooldown length, softmax and architecture search. The second seed protects against seed luck, not against selection among many configurations.
 - **Compute per token:** the final model is wider and uses full softmax. It runs at about 145k tokens/s vs about 190k (**+38% GPU time**) and peaks at 25.4 vs 19.3 GiB. Track A fixes tokens, not FLOPs, so the comparison is valid for the track question, but the gain is not free.
 
 ### Negative and failed experiments (kept in the ledger)
@@ -252,19 +258,21 @@ Following `docs/TRACKS.md` (*"a smaller loss difference than run-to-run variabil
 ## Cost and limitations
 
 ### Compute (`experiments/LEDGER.md`)
-- **About 103 GPU-h (A100-40GB) + about 17 CPU-h** across all attempts: about 50 `mini_200m` pilots, 17 full-size or branch runs, smoke tests and failed launches.
+- **About 108 GPU-h (A100-40GB) + about 17 CPU-h** across all attempts: about 53 `mini_200m` pilots, 18 full-size or branch runs, smoke tests and failed launches.
 - Per-run GPU-hours, hardware and status are in `experiments/LEDGER.md`.
 
 ### Limitations
 - **Seeds:** two seeds (1337, 1338), not three. Ablations are mostly single-seed. Pilots used one seed on a 200M-token proxy.
-- **Unequal tuning budget** (see above).
+- **Partly unequal tuning budget** (see above):
+  - the control's LR was tuned on the same grid as the new architectures;
+  - the final architecture's LR (k = 4) was chosen from pilots and never compared with k = 3 at 3B. EXP11 shows that the pilot optimum can be too high for the 3B horizon.
 - **Parameters:** the final model is at +9.5% parameters, close to the band edge, so some gain may come from capacity. A2W/A2H show that re-balancing alone helps at fewer parameters.
 - **Hardware:** results are on A100-40GB, not the course's RTX 3090; the token budget and accounting are unchanged. Wall-clock numbers do not transfer.
 - **Historical reference:** 3.0081612 comes from different data slices and is reported only as context.
 - **Run identity:** two executions share the run ID `CD-LRk3-s1337` (30/11 and 01/12, on different hosts). Both are in the evidence (`CD-LRk3-s1337` and `CD-LRk3-s1337-rep-massimo`) and the ledger.
 
 ### Next experiment
-The largest open question is **how much of the −0.097 is architecture vs LR, given the unequal tuning**. A matched experiment would close it: tune C0's LR on the same 3B grid (k = 4, 5) and run the final architecture at LR ×3. Both would need 2 seeds.
+The control's LR is now tuned on the same grid (EXP11: k = 4 is not better than k = 3 at 3B). The largest open question is therefore whether **the final architecture's own LR is optimal at 3B**: EXP11 shows that the pilot optimum (k = 4) can overshoot at the full horizon. The next run is the final configuration at LR ×3, with 2 seeds and the same comparison rule.
 
 ---
 
