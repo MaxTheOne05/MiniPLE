@@ -92,7 +92,7 @@ There are no auxiliary heads, experts or frozen parameters.
 ## Reproduction
 
 **Code.**
-- Final configuration: `run/A2M32v2-40lin-fullce-LRk4-s1337` → `5ee95e7`, and `…-s1338` → `6a7d039`. The two commits differ only by an added, unused schedule option in `train.py`.
+- Final configuration: `run/A2M32v2-40lin-fullce-LRk4-s1337` → `5ee95e7`, and `…-s1338` → `6a7d039`. In code, the two commits differ only by an added cooldown option (`linear-tail-sqrt`) in `train.py`, not used by these runs, and its test.
 - LR study: `run/CD-LRk3-s1337` → `28f7771`. Controls: `run/CD-C0-s1337` = `v1.0.2` (`ab78ea3`) and `run/CD-C0-s1338` → `6a7d039`.
 
 **Environment.** Modal A100-SXM4-40GB; driver 620.70.06; torch 2.8.0+cu128; flash-attn 2.8.3.post1; liger-kernel 0.8.4. Full freezes are in `env_freeze_train.txt` and `env_freeze_eval.txt`; GPU UUIDs are in `gpu_info_*.txt`.
@@ -151,7 +151,7 @@ The authoritative values are the environment variables that the launcher passed 
 
 | Configuration | Params | Tokens | Seed | Final CE | Target reached? | First crossing (preceding) | GPU-h | Peak VRAM |
 |---|---:|---:|---:|---:|---|---|---:|---:|
-| **Control C0** | 146.50M | 2,999,910,400 | 1337 | 3.0092465 | no | — | 4.29 | 19.25 GiB |
+| **Control C0** | 146.50M | 2,999,910,400 | 1337 | 3.0092465 | no | — | 4.28 | 19.25 GiB |
 | | | | 1338 | 3.0056789 | yes | 2.990B: 3.00593 (2.949B: 3.00962) | 4.29 | 19.25 GiB |
 | **C0 + LR ×3** (pre-registered) | 146.50M | 2,999,910,400 | 1337 | 2.9897611 | yes | 2.908B: 3.00469 (2.867B: 3.01372) | 4.22 | 19.25 GiB |
 | | | | 1337 (repeat, other host) | 2.9914887 | yes | 2.908B: 3.00679 (2.867B: 3.01608) | 4.25 | 19.24 GiB |
@@ -242,8 +242,8 @@ Following `docs/TRACKS.md` (*"a smaller loss difference than run-to-run variabil
 ### Could something else explain the result?
 - **Data and measurement:** identical corpus fingerprint, tokenizer, validation bytes, evaluator and batch in every run, so no.
 - **Precision and hardware:** same type everywhere, with host-to-host non-determinism measured at 0.0017 (far below the main effects).
-- **Tuning budget: partly matched.** The final configuration was selected after about 50 `mini_200m` pilots and 11 full-size runs.
-  - **What C0 received:** the same peak-LR grid on `mini_200m` (k = 0.5…5: LR-1 and EXP11, pre-registered in `proposal-v2` and `proposal-v3`) and two full-size LR settings. k = 3 (2 seeds) gives −0.0199. k = 4, the pilot optimum for C0 as for the A2 architectures, gives +0.0040 relative to k = 3 at 3B, which is inconclusive. The best tuned control is therefore C0 + LR ×3, and the final configuration still beats it by **−0.077 nats on both seeds**.
+- **Tuning budget: partly matched.** The final configuration came out of a search of 32 `mini_200m` pilots and 10 full-size runs on modified architectures (`experiments/LEDGER.md`).
+  - **What C0 received:** 9 `mini_200m` pilots on the same peak-LR grid (k = 0.5…5, plus one weight-decay check; LR-1 and EXP11, pre-registered in `proposal-v2` and `proposal-v3`) and two full-size LR settings (k = 3 and k = 4). k = 3 (2 seeds) gives −0.0199. k = 4, the pilot optimum for C0 as for the A2 architectures, gives +0.0040 relative to k = 3 at 3B, which is inconclusive. The best tuned control is therefore C0 + LR ×3, and the final configuration still beats it by **−0.077 nats on both seeds**.
   - **What C0 did not receive:** cooldown length, softmax and architecture search. The second seed protects against seed luck, not against selection among many configurations.
 - **Compute per token:** the final model is wider and uses full softmax. It runs at about 145k tokens/s vs about 190k (**+38% GPU time**) and peaks at 25.4 vs 19.3 GiB. Track A fixes tokens, not FLOPs, so the comparison is valid for the track question, but the gain is not free.
 
@@ -258,7 +258,7 @@ Following `docs/TRACKS.md` (*"a smaller loss difference than run-to-run variabil
 ## Cost and limitations
 
 ### Compute (`experiments/LEDGER.md`)
-- **About 108 GPU-h (A100-40GB) + about 17 CPU-h** across all attempts: about 53 `mini_200m` pilots, 18 full-size or branch runs, smoke tests and failed launches.
+- **About 108 GPU-h (A100-40GB) + about 17 CPU-h** across all attempts: 41 `mini_200m` pilots, 19 full-size executions (4 of them cooldown branches from a shared trunk), 8 smoke tests and failed launches.
 - Per-run GPU-hours, hardware and status are in `experiments/LEDGER.md`.
 
 ### Limitations
@@ -281,8 +281,8 @@ The control's LR is now tuned on the same grid (EXP11: k = 4 is not better than 
 **Artifacts.**
 - **Runs:** `experiments/runs/<RUN_ID>/`, containing `metrics.jsonl`, `train.log`, `validation_bs20.json`, `validation_bs4.json`, `evaluation.json`, `launch_env.json`, `checkpoint_hashes.txt`, `data_hashes.txt`, `env_freeze_*.txt`, `gpu_info_*.txt`, `window_deltas.json` and `losses.png/svg`.
 - **Launch logs:** `experiments/runs/_launch_*/`.
-- **Ledger and plan:** `experiments/LEDGER.md`, `experiments/PLAN.md` (pre-registration `proposal-v1`, `proposal-v2`).
-- **Study dossiers:** `experiments/studies/EXP01…EXP10`.
+- **Ledger and plan:** `experiments/LEDGER.md`, `experiments/PLAN.md` (pre-registration tags `proposal-v1`, `proposal-v2`, `proposal-v3`).
+- **Study dossiers:** `experiments/studies/EXP01…EXP11`.
 - **Technical reports:** `docs/experiments/EXP0x_*.md`.
 - **Figure and data:** `docs/figures/final_ce_vs_tokens.*`.
 - **Checkpoints:** team Drive `Big_Files_MiniPLE` (SHA256 above).
