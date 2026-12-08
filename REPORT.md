@@ -1,0 +1,265 @@
+# MiniPLE, Track A: lower validation CE at the same 2,999,910,400-token budget
+
+FDS exam project, Sapienza, December 2026. Group report.
+
+Repository: `MaxTheOne05/MiniPLE`. Evidence lives in `experiments/runs/<RUN_ID>/`, the full ledger in `experiments/LEDGER.md`, and per-study dossiers in `experiments/studies/`.
+Every number below is read from those files. Validation CE is the frozen full-vocabulary protocol: 128×2048 tokens, validation SHA256 `cd9b0e5c…`, tokenizer `78025606…`, batch 20 unless noted.
+
+---
+
+## Question and claim
+
+**Track A.** We start from random initialisation and train on exactly **2,999,910,400 predicted tokens** of the supplied reconstructed corpus. Data fingerprint `2d5d8beb…` is identical in every run reported here. We compare the final full-vocabulary validation CE against an **unchanged control (C0) trained on the same corpus**.
+
+**Primary claim (2 seeds, paired).** The final configuration is a re-balanced MiniPLE (A2M32-v2), trained with a 40% linear LR cooldown, full softmax and peak LR ×4. It reaches:
+- **CE 2.91042**, mean of seeds 1337 and 1338 (2.90993 / 2.91091);
+- against **3.00746** for C0 (3.00925 / 3.00568);
+- a paired difference of **−0.0970 nats** (−0.0993 / −0.0948).
+
+It reaches the historical reference 3.0081612 at the scheduled evaluation of **2.58B tokens** (step 15,750) on both seeds. On HellaSwag it improves acc_norm by +2.5 points (resolved). It costs about +38% GPU time at equal tokens and has 9.5% more parameters, still inside the ±10% band.
+
+**Pre-registered secondary claim (2 seeds).** On the unchanged C0 architecture, multiplying both peak LRs by 3 lowers CE by **−0.0199 nats** (−0.0195 / −0.0203), at zero parameter or compute overhead. This passes the rule fixed before the run (`proposal-v2`, `experiments/PLAN.md` §3.5): **confirmed**.
+
+**Was the target met?** Track A has no pass/fail threshold. Both claims beat the unchanged control by far more than the measured seed and run-to-run variability (see *Interpretation*). Both also fall below the historical reference, which was obtained on different training slices and is reported for context only.
+
+---
+
+## Method
+
+### Control and controlled variables
+**C0** is the supplied recipe, unchanged:
+- **Model:** MiniPLE, 146,496,016 parameters: 18 layers, d_model 640, 8/2 GQA heads, d_ff 3072, PLE 64, attention sinks, tied embeddings, vocabulary 32,768, context 2048.
+- **Optimisers:** Muon (peak LR 8e-4, decoupled wd 0.1) for the matrices, AdamW (peak LR 6e-4, wd 0) for the rest.
+- **Schedule:** WSD with 62 warmup updates and a linear cooldown to 0 over the last 30% (5,493 of 18,310 updates).
+- **Data and softmax:** fixed L2 → L3 data-mixture schedule; sampled softmax `pr360` until the cooldown, full softmax during it.
+- **Batch:** 20×2048×4 = 163,840 tokens per update.
+
+**Held fixed in every run:** corpus bytes and mixture schedule, tokenizer, context, token budget and accounting, effective batch, validation protocol and evaluator (`scripts/evaluate_loss.py`), benchmark harness (`scripts/evaluate.py`, full sets, no `--limit`), precision (BF16) and hardware type (A100-SXM4-40GB on Modal; use of the A100 approved by the instructor on 23/11).
+
+### Modifications (final configuration)
+| Factor | C0 | Final |
+|---|---|---|
+| Width / heads | d_model 640, 8 Q / 2 KV | **d_model 768, 12 Q / 3 KV** (head_dim 64) |
+| FFN / PLE | d_ff 3072, PLE 64 | **d_ff 3200, PLE 32** |
+| Residual primitives | — | **value residual** (per KV head), **x0 residual**, **U-Net skips** (L13..17 ← L4..0), **per-branch scales** |
+| Peak LR | AdamW 6e-4 / Muon 8e-4 | **×4: 2.4e-3 / 3.2e-3** (wd 0.1) |
+| Cooldown | linear to 0 from step 12,817 (30%) | **linear to 0 from step 10,986 (40%)**; data mixture switch still at 12,817 |
+| Softmax during training | `pr360` sampled, full in cooldown | **full softmax throughout** |
+
+**Sources** (details and exact links in `experiments/PROPOSAL_EXP6_NEXTGEN_ARCH.md` and `experiments/PROPOSAL_EXP8_ROAD_TO_010_NATS.md`):
+- WSD and cooldown length: Hägele et al. 2024; Hu et al. 2024.
+- LR versus training horizon: Bjorck et al. 2025, arXiv:2409.19913.
+- Value residual: Zhou et al. 2024 (ResFormer).
+- x0 residual, U-Net skips and Muon: Jordan et al., modded-nanogpt.
+- Branch scaling: Touvron et al.
+
+### Parameter inventory
+Computed from `model.py` with the logged `model_config` of each run. Tied embeddings are counted once.
+
+| Group | C0 | Final |
+|---|---:|---:|
+| Token embedding (tied output) | 20,971,520 | 25,165,824 |
+| PLE table + context projection/norm | 38,486,656 | 19,317,504 |
+| Attention (QKV + out, 18 layers) | 14,745,600 | 26,542,080 |
+| MLP (fc1 + fc2, 18 layers) | 70,778,880 | 88,473,600 |
+| Per-block PLE gate/out | 1,474,560 | 884,736 |
+| Norms, sinks | 38,800 | 45,336 |
+| New scalars (resid/x0/attn/mlp/PLE λ, VR logits, U-Net λ) | — | 146 |
+| **Total = trainable = active per token** | **146,496,016** | **160,429,226** (+9.51%; Track A band 131,846,415–161,145,617) |
+
+There are no auxiliary heads, experts or frozen parameters.
+
+### Token accounting and evaluation
+- **Tokens:** every run consumes exactly 2,999,910,400 next-token targets (18,310 × 163,840). There are no repeats, no replay, and no auxiliary targets. Branch runs resume from a verified `stage1_end.pt` (SHA256 checked by the launcher), and the trunk tokens are counted once.
+- **Evaluation:** every 250 updates (40,960,000 tokens) and at the end, with full-vocabulary CE. The four zero-shot benchmarks (HellaSwag, PIQA, ARC-Easy, ARC-Challenge) run on the final checkpoint.
+
+---
+
+## Reproduction
+
+**Code.**
+- Final configuration: `run/A2M32v2-40lin-fullce-LRk4-s1337` → `5ee95e7`, and `…-s1338` → `6a7d039`. The two commits differ only by an added, unused schedule option in `train.py`.
+- LR study: `run/CD-LRk3-s1337` → `28f7771`. Controls: `run/CD-C0-s1337` = `v1.0.2` (`ab78ea3`) and `run/CD-C0-s1338` → `6a7d039`.
+
+**Environment.** Modal A100-SXM4-40GB; driver 620.70.06; torch 2.8.0+cu128; flash-attn 2.8.3.post1; liger-kernel 0.8.4. Full freezes are in `env_freeze_train.txt` and `env_freeze_eval.txt`; GPU UUIDs are in `gpu_info_*.txt`.
+
+**Data.**
+- One-off CPU preparation: `scripts/modal_miniple.py::prepare_data_cpu` → `data/ultrafineweb_3b`, `metadata.json` SHA256 `72b2c7cd…`. Hashes of every `.bin` are in `experiments/runs/*/data_hashes.txt`.
+- The corpus was **never regenerated**. To run on a second account it was copied and SHA256-verified (`experiments/DRIVE_AND_MODAL_MIGRATION.md`).
+
+**Train and evaluate** (one command per run; training, CE at batch 20 and 4, benchmarks and plots):
+```bash
+# control
+MINIPLE_GPU=A100-40GB modal run --detach scripts/modal_miniple.py::run_and_harvest_gpu \
+  --run-id CD-C0-s1338 --git-ref run/CD-C0-s1338 --seed 1338 --trunk-run-id CD-C0-s1338
+# pre-registered LR study (k = 3)
+MINIPLE_GPU=A100-40GB modal run --detach scripts/modal_miniple.py::run_and_harvest_gpu \
+  --run-id CD-LRk3-s1338 --git-ref run/CD-LRk3-s1338 --seed 1338 --trunk-run-id CD-LRk3-s1338 \
+  --lr 1.8e-3 --muon-lr 2.4e-3
+# final configuration (flags as recorded in experiments/runs/A2M32v2-40lin-fullce-LRk4-s1337/launch_env.json)
+MINIPLE_GPU=A100-40GB modal run --detach scripts/modal_miniple.py::run_and_harvest_gpu \
+  --run-id A2M32v2-40lin-fullce-LRk4-s1338 --git-ref run/A2M32v2-40lin-fullce-LRk4-s1338 \
+  --seed 1338 --trunk-run-id A2M32v2-40lin-fullce-LRk4-s1338 --lr 2.4e-3 --muon-lr 3.2e-3 \
+  --d-model 768 --n-heads 12 --n-kv-heads 3 --d-ff 3200 --ple-dim 32 \
+  --value-residual --value-residual-per-head --x0-residual --unet-skip --branch-scale \
+  --sampled-softmax off --lr-decay-start-step 10986
+```
+The authoritative values are the environment variables that the launcher passed to `scripts/train.sh`, recorded in `launch_env.json` of each run: `D_MODEL=768`, `N_HEADS=12`, `N_KV_HEADS=3`, `D_FF=3200`, `PLE_DIM=32`, `VALUE_RESIDUAL=1`, `VALUE_RESIDUAL_PER_HEAD=1`, `X0_RESIDUAL=1`, `UNET_SKIP=1`, `BRANCH_SCALE=1`, `SAMPLED_SOFTMAX=off`, `LR_DECAY_START_STEP=10986`. The flag names match the parameters of `run_and_harvest_gpu` in `scripts/modal_miniple.py`.
+
+**Correctness checks** (outputs in the PRs):
+- `scripts/check_starter.py` PASS; `scripts/verify_artifacts.py --checkpoints none` PASS.
+- `python -m unittest discover -s tests`: **83/83 OK**. The suite covers schedule shapes, branch/resume compatibility, the parameter band, the Modal launcher guards, the new architecture flags, and the decoupled cooldown.
+- `scripts/check_cooldown_branch.py` (CPU and `--gpu`).
+- At launch, `train.py --validate-data-only` checks data sizes and frozen references.
+- Each run records `data_fingerprint`, SHA256 of the validation and tokenizer files, and the checkpoint SHA256.
+
+**Plot:** `python analysis/plot_final_ce.py` → `docs/figures/final_ce_vs_tokens.{png,svg,csv}`.
+
+**Checkpoints:** `final_l3_mix.pt` of every run lives on the course/team Drive (`Big_Files_MiniPLE`). Hashes:
+
+| Run | SHA256 |
+|---|---|
+| A2M32v2-40lin-fullce-LRk4-s1337 | `5c7c88d813d3ad69a054e4845ddad5592ced2471ecd20b81b122e639f735cc45` |
+| A2M32v2-40lin-fullce-LRk4-s1338 | `bd2769b272d6410a25df5dd592755677dd19588ec084f461e02a00323f341c3a` |
+| CD-LRk3-s1337 / -s1338 | `6cf597ce0aa8deb96fc3a94a3b5293321f1fa9ad7cd7666cb47b2008a1ef711d` / `de2c00abab5152573255901d39fd7c012dc8b930ecbb9b31b6368887f0e9dc47` |
+| CD-C0-s1337 / -s1338 | `e2a570f34dc05556f616cd6fa9bbe131f66ca2e6aa76098020efbed0b9fd0a58` / `1a668fc5a27fb2fa82429c8661c7a5f9f03325e221008bc5f5ccfba16cdcb426` |
+
+---
+
+## Results
+
+![Validation CE vs tokens](docs/figures/final_ce_vs_tokens.png)
+
+*Full-vocabulary validation CE against consumed tokens for C0, C0 + LR ×3 and the final configuration. Solid lines are seed 1337, dashed lines seed 1338. Underlying data: `docs/figures/final_ce_vs_tokens.csv`.*
+
+### Main comparison (3B, all seeds)
+"Target" is the historical reference 3.0081612. "First crossing" is the first scheduled evaluation at or below it, with the preceding evaluation in brackets. GPU-h is training only (`start` → `complete`). Peak VRAM is the training peak allocated.
+
+| Configuration | Params | Tokens | Seed | Final CE | Target reached? | First crossing (preceding) | GPU-h | Peak VRAM |
+|---|---:|---:|---:|---:|---|---|---:|---:|
+| **Control C0** | 146.50M | 2,999,910,400 | 1337 | 3.0092465 | no | — | 4.29 | 19.25 GiB |
+| | | | 1338 | 3.0056789 | yes | 2.990B: 3.00593 (2.949B: 3.00962) | 4.29 | 19.25 GiB |
+| **C0 + LR ×3** (pre-registered) | 146.50M | 2,999,910,400 | 1337 | 2.9897611 | yes | 2.908B: 3.00469 (2.867B: 3.01372) | 4.22 | 19.25 GiB |
+| | | | 1337 (repeat, other host) | 2.9914887 | yes | 2.908B: 3.00679 (2.867B: 3.01608) | 4.25 | 19.24 GiB |
+| | | | 1338 | 2.9854171 | yes | 2.908B: 3.00129 (2.867B: 3.01020) | 4.24 | 19.25 GiB |
+| **Final: A2M32-v2 + 40% lin + full CE + LR ×4** | 160.43M | 2,999,910,400 | 1337 | **2.9099342** | yes | **2.580B**: 3.00121 (2.540B: 3.01043) | 5.90 | 25.41 GiB |
+| | | | 1338 | **2.9109076** | yes | **2.580B**: 3.00229 (2.540B: 3.01068) | 5.90 | 25.41 GiB |
+
+**Seed means:**
+| | CE | Δ vs C0 |
+|---|---:|---:|
+| C0 | 3.00746 (±0.00178) | — |
+| LR ×3 | 2.98759 | −0.01987 |
+| Final | 2.91042 (±0.00049) | −0.09704 |
+
+### Ablations at 3B (single seed 1337 unless noted; Δ = row minus reference row)
+| Run | Change isolated | Params | Final CE | Δ | Reading |
+|---|---|---:|---:|---:|---|
+| CD-C1 | linear branch from C0 `stage1_end` (ε) | 146.50M | 3.0093361 | +0.00009 vs C0 | same-trunk non-determinism ε |
+| CD-T1 | cooldown 1−√ (branch) | 146.50M | 3.0078457 | −0.0014 vs C0 | inconclusive |
+| CD-T2 | cooldown floor 0.1 (branch) | 146.50M | 3.0134017 | +0.0042 vs C0 | inconclusive |
+| A2H | d_ff 3584 | 158.29M | 2.9880806 | −0.0212 vs C0 | width helps |
+| A2W | PLE 32, d_ff 4096 | 150.11M | 2.9799156 | −0.0293 vs C0 | re-balance helps |
+| A2W-LRk3 | A2W + LR ×3 | 150.11M | 2.9656953 | −0.0142 vs A2W | LR gain also on A2W |
+| A2M32-noVRX0-LRk3.5 | d_model 768, PLE 32, LR ×3.5 | 160.43M | 2.9474870 | −0.0182 vs A2W-LRk3 | width + LR (two factors) |
+| A2M32-VRX0-LRk3.5 | + value residual + x0 (+53 scalars) | 160.43M | 2.9199505 | **−0.0275** vs previous | VR + X0 |
+| A2M32-VRX0-40lin-fullce-LRk4 (v1) | + 40% cooldown, full CE, LR ×4 | 160.43M | 2.9123119 | −0.0076 vs previous | three factors |
+| A2M32v2-30lin-fullce-LRk4 | v2, 30% cooldown | 160.43M | 2.9182265 | +0.0083 vs final | **cooldown 30% → 40% = −0.0083** |
+| Final, v1 → v2 | + U-Net, branch scale, VR per head | 160.43M | 2.9099342 | −0.0024 vs v1 | **inconclusive** (< run-to-run noise) |
+| A2M32v2-40lintail (branch) | tail 1−√ in the last 25% | 160.43M | 2.9110861 | +0.0012 vs final | inconclusive |
+
+### Benchmarks (acc_norm %, full sets; seed mean; one-run stderr in brackets)
+| | C0 | LR ×3 | Final | Final − C0 |
+|---|---:|---:|---:|---:|
+| HellaSwag | 33.18 | 33.68 | 35.70 | **+2.52** (±0.47) |
+| PIQA | 63.87 | 64.55 | 63.74 | −0.14 (±1.12) |
+| ARC-Easy | 46.76 | 47.27 | 49.28 | +2.53 (±1.02) |
+| ARC-Challenge | 25.09 | 25.47 | 26.88 | +1.79 (±1.27) |
+| Mean of 4 | 42.23 | 42.74 | 43.90 | +1.67 |
+
+Full outputs are in `experiments/runs/<ID>/evaluation.json`.
+
+---
+
+## Interpretation
+
+### How large are the effects compared with the noise? (measured, not assumed)
+| Source | Size (nats) |
+|---|---:|
+| Same trunk, linear branch vs trunk (ε, C1 vs C0) | 0.00009 |
+| **Same commit, config and seed, different host/GPU** (`CD-LRk3-s1337`, two executions) | **0.00173** |
+| Seed 1337 vs 1338 (C0 / LR ×3 / final) | 0.00357 / 0.00434 / 0.00097 |
+
+Following `docs/TRACKS.md` (*"a smaller loss difference than run-to-run variability is inconclusive"*), we treat single-run differences below about **0.002–0.004 nats** as unresolved.
+
+### What is established
+- **Final configuration, −0.097 (2 seeds).** The paired differences (−0.0993 and −0.0948) are more than 20 times the largest seed spread. This is the main result. HellaSwag (+2.5, about 3.8 standard errors of the difference) confirms that the CE gain carries over to a downstream metric. ARC-E is borderline; PIQA and ARC-C are not resolved.
+- **Peak LR ×3 on C0, −0.020 (2 seeds), pre-registered.**
+  - A short pilot on a separate 200M-token corpus (`mini_200m`) picked k\* = 3 from k ∈ {0.5, 1, 1.5, 2, 3}. The pilot CEs are never compared with 3B runs.
+  - The full run passed the activation threshold (≤ 3.0067465), and the seed-1338 pair confirmed it with the rule §3.5 (δ₂ = 0.0071; mean −0.0199; both seeds negative).
+  - The verdict also holds with the repeat execution (mean −0.0190).
+  - Mechanism, consistent with WSD dynamics: the higher LR raises the stable-phase plateau (+0.026 at the start of the cooldown) and gains more during the cooldown (tail 17,250 → 18,310: −0.035 vs −0.022 on seed 1337).
+  - The `mini_200m` weight-decay ablation (`PILOT-CD-LRk3-wd033`) does **not** resolve whether the gain comes from the step size or from the larger lr·wd. It changes the pilot CE by only +0.0021 (3.5195 vs 3.5174, one seed), too little to separate the two explanations without a seed estimate at pilot scale.
+- **Single-seed but clearly above noise:** value residual + x0 (−0.0275), 30% → 40% cooldown (−0.0083), PLE/FFN re-balancing A2W (−0.029 vs C0).
+- **Not established:**
+  - v1 → v2 (−0.0024);
+  - full softmax vs `pr360` (+0.0007 in the closed-rectangle comparison of the EXP09 dossier);
+  - the tail-1−√ branch (+0.0012);
+  - cooldown shapes T1/T2;
+  - percentage decompositions built on these differences (e.g. "super-additivity").
+
+### Could something else explain the result?
+- **Data and measurement:** identical corpus fingerprint, tokenizer, validation bytes, evaluator and batch in every run, so no.
+- **Precision and hardware:** same type everywhere, with host-to-host non-determinism measured at 0.0017 (far below the main effects).
+- **Tuning budget:** **unequal, and this is the main caveat.** The final configuration was selected after about 50 `mini_200m` pilots and 11 full-size runs. C0 received no tuning. The second seed protects against seed luck, not against selection among many configurations. A fair comparison would also tune C0's LR. Our pre-registered LR ×3 run is partly that: about 20% of the total gain is available to the unchanged architecture.
+- **Compute per token:** the final model is wider and uses full softmax. It runs at about 145k tokens/s vs about 190k (**+38% GPU time**) and peaks at 25.4 vs 19.3 GiB. Track A fixes tokens, not FLOPs, so the comparison is valid for the track question, but the gain is not free.
+
+### Negative and failed experiments (kept in the ledger)
+- Cooldown shapes 1−√ and floor 0.1 (EXP01): inconclusive or worse.
+- The original PLE-frequency hypothesis for A2 was refuted by token counts: only 1.94% of rows are rare.
+- Pruned v2 variants (EXP10) and several pilot schedules (cosine, pow-1.5, 45–50% cooldown) were not better.
+- Two launches failed on Windows (path separators, console encoding) before any compute ran; they were fixed in PR #9.
+
+---
+
+## Cost and limitations
+
+### Compute (`experiments/LEDGER.md`)
+- **About 103 GPU-h (A100-40GB) + about 17 CPU-h** across all attempts, pilots and failed launches.
+- **$228.99 metered**, fully covered by Modal promotional credits (**$0 out of pocket**).
+- The credits came from **several Modal workspaces** opened by team members; the ledger lists the cost per workspace.
+
+### Limitations
+- **Seeds:** two seeds (1337, 1338), not three. Ablations are mostly single-seed. Pilots used one seed on a 200M-token proxy.
+- **Unequal tuning budget** (see above).
+- **Parameters:** the final model is at +9.5% parameters, close to the band edge, so some gain may come from capacity. A2W/A2H show that re-balancing alone helps at fewer parameters.
+- **Hardware:** results are on A100-40GB, not the course's RTX 3090; the token budget and accounting are unchanged. Wall-clock numbers do not transfer.
+- **Historical reference:** 3.0081612 comes from different data slices and is reported only as context.
+- **Run identity:** two executions share the run ID `CD-LRk3-s1337` (30/11 on one workspace, 01/12 on another). Both are in the evidence (`CD-LRk3-s1337` and `CD-LRk3-s1337-rep-massimo`) and the ledger.
+
+### Next experiment
+The largest open question is **how much of the −0.097 is architecture vs LR, given the unequal tuning**. A matched experiment would close it: tune C0's LR on the same 3B grid (k = 4, 5) and run the final architecture at LR ×3. Both would need 2 seeds.
+
+---
+
+## Artifact index and references
+
+**Artifacts.**
+- **Runs:** `experiments/runs/<RUN_ID>/`, containing `metrics.jsonl`, `train.log`, `validation_bs20.json`, `validation_bs4.json`, `evaluation.json`, `launch_env.json`, `checkpoint_hashes.txt`, `data_hashes.txt`, `env_freeze_*.txt`, `gpu_info_*.txt`, `window_deltas.json` and `losses.png/svg`.
+- **Launch logs:** `experiments/runs/_launch_*/`.
+- **Ledger and plan:** `experiments/LEDGER.md`, `experiments/PLAN.md` (pre-registration `proposal-v1`, `proposal-v2`).
+- **Study dossiers:** `experiments/studies/EXP01…EXP10`.
+- **Technical reports:** `docs/experiments/EXP0x_*.md`.
+- **Figure and data:** `docs/figures/final_ce_vs_tokens.*`.
+- **Checkpoints:** team Drive `Big_Files_MiniPLE` (SHA256 above).
+
+**References.**
+- Hägele et al. (2024), *Scaling Laws and Compute-Optimal Training Beyond Fixed Training Durations*.
+- Hu et al. (2024), *MiniCPM*.
+- Bjorck et al. (2025), *Scaling Optimal LR Across Token Horizons*, arXiv:2409.19913.
+- Wang & Aitchison (2025), on the AdamW/Muon timescale 1/(ηλ).
+- Zhou et al. (2024), *Value Residual Learning* (ResFormer).
+- Jordan et al., *modded-nanogpt* and Muon.
+- Touvron et al.
+
+Exact links and revisions are in the proposal documents cited in *Method*.
