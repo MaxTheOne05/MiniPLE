@@ -141,6 +141,6 @@
     "A100-40GB instead of RTX 3090 (approved); wall-clock not transferable",
     "differences below ~0.002-0.004 nats (run-to-run 0.0017, seed 0.0036) treated as inconclusive",
     "historical reference 3.0081612 from different data slices, context only",
-    "run ID CD-LRk3-s1337 executed twice on different workspaces; both recorded"
+    "run ID CD-LRk3-s1337 executed twice on different hosts; both recorded"
   ]
 }
