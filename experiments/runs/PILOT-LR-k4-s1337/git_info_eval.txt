@@ -1,0 +1,4 @@
+requested_ref=run/PILOT-LR-k4-s1337
+resolved_sha=cc8e976e9a5f18c3c18eb07158081683568138e0
+utc=2026-12-08T11:21:40.802549+00:00
+proposal-v3
