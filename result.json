@@ -138,7 +138,7 @@
   ],
   "limitations": [
     "2 seeds (not 3); most ablations single seed",
-    "partly unequal tuning budget: control LR tuned on the same grid (EXP11, k=4 not better than k=3 at 3B); final architecture selected after ~50 pilots and 11 full runs, its own LR not compared at 3B",
+    "partly unequal tuning budget: control LR tuned on the same grid (EXP11, k=4 not better than k=3 at 3B); final architecture from a search of 32 mini_200m pilots and 10 full-size runs on modified architectures; its own LR (k=4) not compared with k=3 at 3B",
     "final model +9.5% parameters and ~+38% GPU time per token vs control",
     "A100-40GB instead of RTX 3090 (approved); wall-clock not transferable",
     "differences below ~0.002-0.004 nats (run-to-run 0.0017, seed 0.0036) treated as inconclusive",
