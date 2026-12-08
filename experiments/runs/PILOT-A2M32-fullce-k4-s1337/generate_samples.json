@@ -1,0 +1,50 @@
+[
+  {
+    "prompt_index": 0,
+    "output": {
+      "prompt": "The primary advantage of learning rate warmup in large language models is",
+      "continuations": [
+        " the ability to make predictions with a constant number of possible inputs. This makes it possible for models with constant number of inputs to predict their predictions with more complex inputs. This allows models to adjust their predicted values over time and predict their predictions based on feedback on the predictions. This allows models to adjust their predicted values over time and predict how they will adjust to changing input data. For instance, the 100K model predicts a 20K signal for 20K inputs and forecasts a 5K signal for 100K inputs. This makes it possible to generate models that are 50K and 100K predictions,"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.31089778999989903,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 411.7108712803702,
+      "tokens_per_second_per_sequence": 411.7108712803702
+    }
+  },
+  {
+    "prompt_index": 1,
+    "output": {
+      "prompt": "Question: Why does water expand when it freezes? Answer:",
+      "continuations": [
+        " Water expands when it freezes because it cools because it is less liquid, making it harder for the air to move freely, which helps keep the water running smoothly.\n\nQuestion: What happens to water when it melts? Answer: Water expands when it freezes because it cools because it is less liquid, which keeps it cooler and more resistant to the freezing process.\n\nQuestion: Which of the following best describes the primary purpose of groundwater in relation to water?  \nA) To store excess water directly  \nB) To absorb and retain water, which helps maintain it throughout the year  \nC) To generate electricity from waste heat  \nD)"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.29422363399999085,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 435.0432297359361,
+      "tokens_per_second_per_sequence": 435.0432297359361
+    }
+  },
+  {
+    "prompt_index": 2,
+    "output": {
+      "prompt": "def binary_search(arr, target):\n",
+      "continuations": [
+        "(argument, target) = new\ndef fgdir - a list\ndef ggdir - a list\ndef ggdir - a list\ndef ggdir - a list\ndef ggdir - a list\ndef ggdir - a list\ndef ggdir - a list\ndef ggdir - a list\ndef ggdir - a list\ndef ggdir - a list\ndef ggdir - a list\ndef ggdir - a list\ndef ggdir - a list\ndef g"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.32158650400015176,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 398.0266535063909,
+      "tokens_per_second_per_sequence": 398.0266535063909
+    }
+  }
+]

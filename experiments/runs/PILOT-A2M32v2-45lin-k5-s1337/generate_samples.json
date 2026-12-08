@@ -1,0 +1,50 @@
+[
+  {
+    "prompt_index": 0,
+    "output": {
+      "prompt": "The primary advantage of learning rate warmup in large language models is",
+      "continuations": [
+        " the ability to rapidly adjust the rate of warmup to accommodate an increasing degree of language complexity. The rate of warmup is measured by the average volume and the relative strength of the temperature difference between the average and the relative strength of the language. It measures the proportion of the language that is more stable and the relative strength of the differences in the average. A significant advantage of the rate of warmup is the ease with which language learning can be automated. In this paper, we discuss the advantages of using an online rate of warmup, in which students can rate the rate of language development using an online rate of warmup. We discuss"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.29035321300011674,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 440.8423749729559,
+      "tokens_per_second_per_sequence": 440.8423749729559
+    }
+  },
+  {
+    "prompt_index": 1,
+    "output": {
+      "prompt": "Question: Why does water expand when it freezes? Answer:",
+      "continuations": [
+        " Water expands when it freezes because it's denser than air, preventing it from expanding too far into space."
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.27147050000007766,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 471.506112082025,
+      "tokens_per_second_per_sequence": 471.506112082025
+    }
+  },
+  {
+    "prompt_index": 2,
+    "output": {
+      "prompt": "def binary_search(arr, target):\n",
+      "continuations": [
+        "select\nThe following code snippet snippet snippet snippet snippet snippet snippet snippet snippet snippet snippet snippet snippet snippet snippet snippet snippet snippet snippet snippet snippet snippet snippet snippet snippet snippet snippet snippet snippet snippet snippet snippet snippet snippet snippet snippet snippet snippet snippet snippet snippet snippet snippet snippet snippet snippet snippet snippet snippet snippet snippet snippet snippet snippet snippet snippet snippet snippet snippet snippet snippet"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.285246288000053,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 448.7350243799709,
+      "tokens_per_second_per_sequence": 448.7350243799709
+    }
+  }
+]

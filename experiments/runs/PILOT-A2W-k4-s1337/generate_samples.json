@@ -1,0 +1,50 @@
+[
+  {
+    "prompt_index": 0,
+    "output": {
+      "prompt": "The primary advantage of learning rate warmup in large language models is",
+      "continuations": [
+        " the ability to adapt to changing language demands. This approach, based on learning rate warmups, can help learners overcome learning challenges by allowing them to engage more effectively with the material and experience of the task, such as writing, listening, speaking, talking or speaking. This is particularly beneficial for learners who struggle with language skills at an intermediate or advanced level. This approach is particularly useful for those who struggle with language-related difficulties such as those related to academic work. The model\u2019s ability to adapt to changing expectations enables learners to adapt to change in different ways to achieve different learning outcomes, thereby enhancing their overall learning experience.\n\nThe learning rate warmup"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.27674274600008175,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 462.5234151574191,
+      "tokens_per_second_per_sequence": 462.5234151574191
+    }
+  },
+  {
+    "prompt_index": 1,
+    "output": {
+      "prompt": "Question: Why does water expand when it freezes? Answer:",
+      "continuations": [
+        " Water expands when it freezes because it freezes because it freezes because it freezes because it freezes due to freezing because it freezes because it freezes because it freezes because of freezing because it freezes because of freezing because it freezes because it freezes because it freezes because it freezes because it freezes because it freezes because it freezes because it freezes because of freezing because water freezes because it freezes because it freezes because it freezes because it freezes because the water freezes because it freezes because of freezing because the water freezes because it freezes because it freezes because water freezes because it freezes because of freezing because that water freezes because it freezes because of freezing because it freezes because it freezes because it freezes"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.28313084899991736,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 452.087790688034,
+      "tokens_per_second_per_sequence": 452.087790688034
+    }
+  },
+  {
+    "prompt_index": 2,
+    "output": {
+      "prompt": "def binary_search(arr, target):\n",
+      "continuations": [
+        "null(text, target, text, target) # \"sentence\" (in the context of\n\"sentence\" (in the context of\n\"sentence\" (in the context of\n\"sentence\" (in the context of\n\"sentence\" (in the context of\n\"sentence\" (in the context of\n\"sentence\" (in the context of\n\"sentence\" (in the context of\n\"sentence\" (in the context of\n\"sentence\" (in the context of the\n\"sentence\""
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.30127939199996945,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 424.8548138334433,
+      "tokens_per_second_per_sequence": 424.8548138334433
+    }
+  }
+]

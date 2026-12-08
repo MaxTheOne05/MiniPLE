@@ -1,0 +1,138 @@
+﻿[
+  {
+    "object_id": "ap-myfQDXYtPuIti4kRijALlh",
+    "description": "miniple-runner",
+    "environment": "main",
+    "interval_start": "2026-11-30T18:00:00",
+    "resource": "CPU",
+    "cost": "0.03072912"
+  },
+  {
+    "object_id": "ap-myfQDXYtPuIti4kRijALlh",
+    "description": "miniple-runner",
+    "environment": "main",
+    "interval_start": "2026-11-30T18:00:00",
+    "resource": "Network Egress",
+    "cost": "1E-8"
+  },
+  {
+    "object_id": "ap-myfQDXYtPuIti4kRijALlh",
+    "description": "miniple-runner",
+    "environment": "main",
+    "interval_start": "2026-11-30T18:00:00",
+    "resource": "Memory",
+    "cost": "0.01614728"
+  },
+  {
+    "object_id": "ap-myfQDXYtPuIti4kRijALlh",
+    "description": "miniple-runner",
+    "environment": "main",
+    "interval_start": "2026-11-30T18:00:00",
+    "resource": "A100-40GB",
+    "cost": "1.17833328"
+  },
+  {
+    "object_id": "ap-myfQDXYtPuIti4kRijALlh",
+    "description": "miniple-runner",
+    "environment": "main",
+    "interval_start": "2026-11-30T19:00:00",
+    "resource": "CPU",
+    "cost": "0.04937318"
+  },
+  {
+    "object_id": "ap-myfQDXYtPuIti4kRijALlh",
+    "description": "miniple-runner",
+    "environment": "main",
+    "interval_start": "2026-11-30T19:00:00",
+    "resource": "Memory",
+    "cost": "0.03041195"
+  },
+  {
+    "object_id": "ap-myfQDXYtPuIti4kRijALlh",
+    "description": "miniple-runner",
+    "environment": "main",
+    "interval_start": "2026-11-30T19:00:00",
+    "resource": "A100-40GB",
+    "cost": "2.09999985"
+  },
+  {
+    "object_id": "ap-myfQDXYtPuIti4kRijALlh",
+    "description": "miniple-runner",
+    "environment": "main",
+    "interval_start": "2026-11-30T20:00:00",
+    "resource": "CPU",
+    "cost": "0.04944622"
+  },
+  {
+    "object_id": "ap-myfQDXYtPuIti4kRijALlh",
+    "description": "miniple-runner",
+    "environment": "main",
+    "interval_start": "2026-11-30T20:00:00",
+    "resource": "Memory",
+    "cost": "0.03087610"
+  },
+  {
+    "object_id": "ap-myfQDXYtPuIti4kRijALlh",
+    "description": "miniple-runner",
+    "environment": "main",
+    "interval_start": "2026-11-30T20:00:00",
+    "resource": "A100-40GB",
+    "cost": "2.09999981"
+  },
+  {
+    "object_id": "ap-myfQDXYtPuIti4kRijALlh",
+    "description": "miniple-runner",
+    "environment": "main",
+    "interval_start": "2026-11-30T21:00:00",
+    "resource": "CPU",
+    "cost": "0.04972998"
+  },
+  {
+    "object_id": "ap-myfQDXYtPuIti4kRijALlh",
+    "description": "miniple-runner",
+    "environment": "main",
+    "interval_start": "2026-11-30T21:00:00",
+    "resource": "Memory",
+    "cost": "0.03478275"
+  },
+  {
+    "object_id": "ap-myfQDXYtPuIti4kRijALlh",
+    "description": "miniple-runner",
+    "environment": "main",
+    "interval_start": "2026-11-30T21:00:00",
+    "resource": "A100-40GB",
+    "cost": "2.10000008"
+  },
+  {
+    "object_id": "ap-myfQDXYtPuIti4kRijALlh",
+    "description": "miniple-runner",
+    "environment": "main",
+    "interval_start": "2026-11-30T22:00:00",
+    "resource": "CPU",
+    "cost": "0.04196583"
+  },
+  {
+    "object_id": "ap-myfQDXYtPuIti4kRijALlh",
+    "description": "miniple-runner",
+    "environment": "main",
+    "interval_start": "2026-11-30T22:00:00",
+    "resource": "Network Egress",
+    "cost": "0.00001479"
+  },
+  {
+    "object_id": "ap-myfQDXYtPuIti4kRijALlh",
+    "description": "miniple-runner",
+    "environment": "main",
+    "interval_start": "2026-11-30T22:00:00",
+    "resource": "Memory",
+    "cost": "0.02700868"
+  },
+  {
+    "object_id": "ap-myfQDXYtPuIti4kRijALlh",
+    "description": "miniple-runner",
+    "environment": "main",
+    "interval_start": "2026-11-30T22:00:00",
+    "resource": "A100-40GB",
+    "cost": "1.74183320"
+  }
+]

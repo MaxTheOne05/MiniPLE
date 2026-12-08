@@ -1,0 +1,4 @@
+requested_ref=run/PILOT-A2W-VRonly-k4-s1337
+resolved_sha=de6343c150658dd41809c58c404d7da9ad58d4a0
+utc=2026-12-04T11:04:40.003319+00:00
+run/PILOT-A2W-VRonly-k4-s1337

@@ -1,0 +1,18 @@
+{
+  "run_id": "PILOT-A2M32-v2-vrhead-only-k4-s1337",
+  "data_subdir": "mini_200m",
+  "benchmarks_skipped": true,
+  "ce_12750": null,
+  "ce_13750": null,
+  "delta_early_12750_to_13750": null,
+  "ce_17250": null,
+  "ce_18310": null,
+  "delta_tail_17250_to_18310": null,
+  "scheduled_validation_points": {
+    "250": 4.281654462218285,
+    "500": 3.9094002842903137,
+    "750": 3.7275212183594704,
+    "1000": 3.5620549023151398,
+    "1220": 3.4434801936149597
+  }
+}

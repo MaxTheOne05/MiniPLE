@@ -24,6 +24,17 @@ except Exception:
     _LIGER_AVAILABLE = False
 
 
+def default_attention_pattern(n_layers: int) -> str:
+    """Return the default G/L attention layout for `n_layers`."""
+    if n_layers == 18:
+        return "GGLLLGLLLGLLLGLLLG"
+    if n_layers < 2:
+        raise ValueError("n_layers must be >= 2")
+    repeats = (n_layers - 2 + 3) // 4
+    pat = ("GG" + ("LLLG" * repeats))[:n_layers]
+    return pat[:-1] + "G"
+
+
 @dataclass
 class MiniPLEConfig:
     """Configuration for the 146.5M MiniPLE model with learned attention sinks."""
@@ -45,6 +56,17 @@ class MiniPLEConfig:
 
     # Gemma-4-inspired per-layer token memory.
     ple_dim: int = 64
+
+    # Zero/tiny-param residual & value-mixing extensions (opt-in, default False).
+    value_residual: bool = False
+    value_residual_per_head: bool = False
+    x0_residual: bool = False
+    unet_skip: bool = False
+    branch_scale: bool = False
+
+    @property
+    def unet_skip_start(self) -> int:
+        return (self.n_layers * 3) // 4
 
     dropout: float = 0.0
     rope_base: float = 10_000.0
@@ -94,6 +116,18 @@ class MiniPLEConfig:
             raise ValueError("attention_pattern must contain one L or G per layer")
         if not isinstance(self.global_nope, bool):
             raise ValueError("global_nope must be a boolean")
+        if not isinstance(self.value_residual, bool):
+            raise ValueError("value_residual must be a boolean")
+        if not isinstance(self.value_residual_per_head, bool):
+            raise ValueError("value_residual_per_head must be a boolean")
+        if self.value_residual_per_head and not self.value_residual:
+            raise ValueError("value_residual_per_head requires value_residual=True")
+        if not isinstance(self.x0_residual, bool):
+            raise ValueError("x0_residual must be a boolean")
+        if not isinstance(self.unet_skip, bool):
+            raise ValueError("unet_skip must be a boolean")
+        if not isinstance(self.branch_scale, bool):
+            raise ValueError("branch_scale must be a boolean")
         if self.attn_backend not in {"auto", "flash", "sdpa"}:
             raise ValueError("attn_backend must be one of: auto, flash, sdpa")
         if self.loss_backend not in {"auto", "torch", "liger", "chunked"}:
@@ -139,10 +173,11 @@ class RotaryEmbedding(nn.Module):
 
 
 class GQAAttention(nn.Module):
-    def __init__(self, cfg: MiniPLEConfig, is_local: bool):
+    def __init__(self, cfg: MiniPLEConfig, is_local: bool, layer_idx: int = 0):
         super().__init__()
         self.cfg = cfg
         self.is_local = is_local
+        self.layer_idx = layer_idx
         self.kv_repeat = cfg.n_heads // cfg.n_kv_heads
 
         self.norm = nn.RMSNorm(cfg.d_model, eps=cfg.rms_eps)
@@ -163,6 +198,13 @@ class GQAAttention(nn.Module):
             if is_local or not cfg.global_nope else None
         )
         self.sink_logits = nn.Parameter(torch.zeros(cfg.n_heads))
+        self.v_res_logit = (
+            nn.Parameter(
+                torch.zeros(cfg.n_kv_heads if cfg.value_residual_per_head else 1)
+            )
+            if (cfg.value_residual and layer_idx > 0)
+            else None
+        )
 
         self.out_proj = nn.Linear(self.q_width, cfg.d_model, bias=False)
 
@@ -183,7 +225,8 @@ class GQAAttention(nn.Module):
                 and x.dtype in {torch.float16, torch.bfloat16})
 
     def forward(self, x: torch.Tensor, local_mask: Optional[torch.Tensor],
-                kv_cache=None, cache_lengths=None) -> torch.Tensor:
+                kv_cache=None, cache_lengths=None,
+                v0: Optional[torch.Tensor] = None):
         b, t, _ = x.shape
         h = self.norm(x)
 
@@ -194,7 +237,21 @@ class GQAAttention(nn.Module):
         )
         q = q.view(b, t, self.cfg.n_heads, self.cfg.head_dim)
         k = k.view(b, t, self.cfg.n_kv_heads, self.cfg.head_dim)
-        v = v.view(b, t, self.cfg.n_kv_heads, self.cfg.head_dim)
+        v_raw = v.view(b, t, self.cfg.n_kv_heads, self.cfg.head_dim)
+
+        if self.cfg.value_residual:
+            if self.layer_idx == 0:
+                v0_out = v_raw
+                v = v_raw
+            else:
+                if v0 is None:
+                    raise RuntimeError("value_residual requires v0 from layer 0")
+                alpha = torch.sigmoid(self.v_res_logit).view(1, 1, -1, 1).to(v_raw.dtype)
+                v = (1.0 - alpha) * v_raw + alpha * v0.to(v_raw.dtype)
+                v0_out = v0
+        else:
+            v = v_raw
+            v0_out = None
 
         # Older RMSNorm implementations can promote activations with FP32 weights.
         q = self.q_norm(q).to(v.dtype)
@@ -206,7 +263,8 @@ class GQAAttention(nn.Module):
                 rotary_cos=self.rope.cos if self.rope is not None else None,
                 rotary_sin=self.rope.sin if self.rope is not None else None,
             )
-            return self.out_proj(out.reshape(b, t, self.q_width))
+            proj = self.out_proj(out.reshape(b, t, self.q_width))
+            return (proj, v0_out) if self.cfg.value_residual else proj
 
         if self.rope is not None:
             q = self.rope(q)
@@ -234,7 +292,8 @@ class GQAAttention(nn.Module):
             )
             out = out.transpose(1, 2).contiguous().view(b, t, self.q_width)
 
-        return self.out_proj(out)
+        proj = self.out_proj(out)
+        return (proj, v0_out) if self.cfg.value_residual else proj
 
 
 class ReLU2MLP(nn.Module):
@@ -268,11 +327,32 @@ class PLEInjection(nn.Module):
 
 
 class MiniPLEBlock(nn.Module):
-    def __init__(self, cfg: MiniPLEConfig, is_local: bool):
+    def __init__(self, cfg: MiniPLEConfig, is_local: bool, layer_idx: int = 0):
         super().__init__()
-        self.attn = GQAAttention(cfg, is_local=is_local)
+        self.value_residual = cfg.value_residual
+        self.x0_residual = cfg.x0_residual
+        self.unet_skip = cfg.unet_skip and layer_idx >= cfg.unet_skip_start
+        self.branch_scale = cfg.branch_scale
+        self.attn = GQAAttention(cfg, is_local=is_local, layer_idx=layer_idx)
         self.mlp = ReLU2MLP(cfg)
         self.ple = PLEInjection(cfg)
+        if cfg.x0_residual:
+            self.resid_lambda = nn.Parameter(torch.ones(1))
+            self.x0_lambda = nn.Parameter(
+                torch.tensor([0.0 if layer_idx == 0 else 0.1])
+            )
+        else:
+            self.resid_lambda = None
+            self.x0_lambda = None
+        self.u_lambda = nn.Parameter(torch.zeros(1)) if self.unet_skip else None
+        if cfg.branch_scale:
+            self.attn_lambda = nn.Parameter(torch.ones(1))
+            self.mlp_lambda = nn.Parameter(torch.ones(1))
+            self.ple_lambda = nn.Parameter(torch.ones(1))
+        else:
+            self.attn_lambda = None
+            self.mlp_lambda = None
+            self.ple_lambda = None
 
     def forward(
         self,
@@ -281,11 +361,32 @@ class MiniPLEBlock(nn.Module):
         local_mask: Optional[torch.Tensor],
         kv_cache=None,
         cache_lengths=None,
-    ) -> torch.Tensor:
-        x = x + self.attn(x, local_mask, kv_cache, cache_lengths).to(x.dtype)
-        x = x + self.mlp(x).to(x.dtype)
-        x = x + self.ple(x, ple).to(x.dtype)
-        return x
+        x0: Optional[torch.Tensor] = None,
+        v0: Optional[torch.Tensor] = None,
+        u_skip: Optional[torch.Tensor] = None,
+    ):
+        if self.x0_residual:
+            if x0 is None:
+                raise RuntimeError("x0_residual requires x0")
+            x = self.resid_lambda.to(x.dtype) * x + self.x0_lambda.to(x.dtype) * x0.to(x.dtype)
+        if self.unet_skip:
+            if u_skip is None:
+                raise RuntimeError("unet_skip requires u_skip from encoder layer")
+            x = x + self.u_lambda.to(x.dtype) * u_skip.to(x.dtype)
+        attn_out = self.attn(x, local_mask, kv_cache, cache_lengths, v0=v0)
+        if self.value_residual:
+            attn_delta, v0_out = attn_out
+        else:
+            attn_delta, v0_out = attn_out, None
+        if self.branch_scale:
+            x = x + self.attn_lambda.to(x.dtype) * attn_delta.to(x.dtype)
+            x = x + self.mlp_lambda.to(x.dtype) * self.mlp(x).to(x.dtype)
+            x = x + self.ple_lambda.to(x.dtype) * self.ple(x, ple).to(x.dtype)
+        else:
+            x = x + attn_delta.to(x.dtype)
+            x = x + self.mlp(x).to(x.dtype)
+            x = x + self.ple(x, ple).to(x.dtype)
+        return (x, v0_out) if self.value_residual else x
 
 
 class MiniPLE(nn.Module):
@@ -315,8 +416,8 @@ class MiniPLE(nn.Module):
 
         self.blocks = nn.ModuleList(
             [
-                MiniPLEBlock(cfg, is_local=(kind == "L"))
-                for kind in cfg.attention_pattern
+                MiniPLEBlock(cfg, is_local=(kind == "L"), layer_idx=index)
+                for index, kind in enumerate(cfg.attention_pattern)
             ]
         )
         self.final_norm = nn.RMSNorm(cfg.d_model, eps=cfg.rms_eps)
@@ -382,16 +483,40 @@ class MiniPLE(nn.Module):
 
         token_emb = self._cast_embedding_activation(self.token_embedding(input_ids))
         x = token_emb * math.sqrt(self.cfg.d_model)
+        x0 = x if self.cfg.x0_residual else None
+        v0 = None
+        unet_skip_start = self.cfg.unet_skip_start
+        unet_save_limit = self.cfg.n_layers - unet_skip_start
+        unet_states: list[torch.Tensor] = []
         # Split once so backward assembles layer gradients together.
         layer_ples = self._build_ple(input_ids, token_emb).unbind(dim=2)
         mask = self.local_mask[:t, :t]
 
         for index, (block, layer_ple) in enumerate(zip(self.blocks, layer_ples)):
+            layer_cache = kv_cache[index] if kv_cache is not None else None
+            u_skip = (
+                unet_states[self.cfg.n_layers - 1 - index]
+                if (self.cfg.unet_skip and index >= unet_skip_start)
+                else None
+            )
             if self.cfg.gradient_checkpointing and self.training:
-                x = checkpoint(block, x, layer_ple, mask, use_reentrant=False)
+                out = checkpoint(
+                    block, x, layer_ple, mask, None, None, x0, v0, u_skip,
+                    use_reentrant=False,
+                )
             else:
-                x = block(x, layer_ple, mask,
-                          kv_cache[index] if kv_cache is not None else None, cache_lengths)
+                out = block(
+                    x, layer_ple, mask, layer_cache, cache_lengths,
+                    x0=x0, v0=v0, u_skip=u_skip,
+                )
+            if self.cfg.value_residual:
+                x, v0_layer = out
+                if index == 0:
+                    v0 = v0_layer
+            else:
+                x = out
+            if self.cfg.unet_skip and index < unet_save_limit:
+                unet_states.append(x)
 
         hidden = self.final_norm(x).to(x.dtype)
         if cache_lengths is not None:

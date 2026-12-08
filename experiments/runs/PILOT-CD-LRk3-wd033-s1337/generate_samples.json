@@ -1,0 +1,50 @@
+[
+  {
+    "prompt_index": 0,
+    "output": {
+      "prompt": "The primary advantage of learning rate warmup in large language models is",
+      "continuations": [
+        " the increase in sample size, which means that the model\u2019s power is less than the capacity of a large language model. This means that the model provides the same number of samples that each student can obtain at the same time. The model has the capability of producing an average sample size of 8.7 samples per second, depending on the model\u2019s size, and it\u2019s an excellent tool for measuring language performance over a larger sample size.\nAs long as a large language model is able to produce a smaller sample size, it can still provide the same value, even if the model\u2019s size is smaller. For example, in a large language"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.3524264330001188,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 363.1963667150837,
+      "tokens_per_second_per_sequence": 363.1963667150837
+    }
+  },
+  {
+    "prompt_index": 1,
+    "output": {
+      "prompt": "Question: Why does water expand when it freezes? Answer:",
+      "continuations": [
+        " Water expands when it freezes, so it does not evaporate because it freezes and becomes unstable. This causes the water to become unstable and can cause the water to become unstable.\nQuestion: Which of the following conditions can help in water expansion?  \nA) Water that is too hot  \nB) A cold water that may be freezing  \nC) Excess water that is too cold  \nD) Too warm Answer: B) A cold water that may be freezing\n\nQuestion: What is the name of the website that provides access to water information on water? Answer: Water information is on water.\n\nQuestion: How does water expand when"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.28705110399982914,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 445.91363076616557,
+      "tokens_per_second_per_sequence": 445.91363076616557
+    }
+  },
+  {
+    "prompt_index": 2,
+    "output": {
+      "prompt": "def binary_search(arr, target):\n",
+      "continuations": [
+        "# The output of the command is given by the line:\nIn the example above, we can find that the following is true:\nIn the example above we can find that the line for the line that follows is set to:\nIn the example above, the line in the line is set to:\nIn the example above the line is set to:\nIn the example above, the line in the line is set to:\nIn the example above the line is set to:\nIn the example above the line is set to:\nIn the example above the line is set to:\nIn the example below, the line is set to:\nIn the example above"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.28113335200009715,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 455.2999460553359,
+      "tokens_per_second_per_sequence": 455.2999460553359
+    }
+  }
+]

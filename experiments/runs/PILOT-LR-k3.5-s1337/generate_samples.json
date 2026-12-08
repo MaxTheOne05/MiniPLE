@@ -1,0 +1,50 @@
+[
+  {
+    "prompt_index": 0,
+    "output": {
+      "prompt": "The primary advantage of learning rate warmup in large language models is",
+      "continuations": [
+        " that it is based on a single sample of the target language population. As a result of the large sample size, it is possible to learn a relatively low rate of native language fluency when using a different target language and learning rate. This makes it very efficient to understand the target language while learning the target language. The advantage of learning rates in large language models is that it is based on a single sample of the target language population. For this reason, the use of a second sample from the target language population should be considered.\nIn other words, the difference between learning rate and the target language population can be expressed as a percentage of the average"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.27455075000011675,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 466.21617314811766,
+      "tokens_per_second_per_sequence": 466.21617314811766
+    }
+  },
+  {
+    "prompt_index": 1,
+    "output": {
+      "prompt": "Question: Why does water expand when it freezes? Answer:",
+      "continuations": [
+        " Water expands when it freezes to cool water, which cools the plant and the plant.\nQuestion: How does water react when it freezes? Answer: Water freezes when it freezes to cool the plant and the plant, preventing water from freezing the plant and ensuring plant health.\n\nQuestion: What is the main reason the plant needs more water? Answer: The plant needs more water because it has less water because the leaves of the plant die, so the plant doesn\u2019t need water to sustain its normal growth.\n\nQuestion: True or false: The plant can still survive due to a lack of water. Answer: True\n\nQuestion: Which of the following is"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.32105451000006724,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 398.6861919490656,
+      "tokens_per_second_per_sequence": 398.6861919490656
+    }
+  },
+  {
+    "prompt_index": 2,
+    "output": {
+      "prompt": "def binary_search(arr, target):\n",
+      "continuations": [
+        "if csf(text, target, target):\nif csf(text, target, target):\nif csf(text, target)\nif csf(text, target):\nf(x, target, target):\nif csf(text, target):\nif csf(text, target):\nif csf(text, target):\nif csf(text, target):\nif csf(text, target):\nif csf(text, target):\nif csf(text, target):\nif csf(text, target):\nif csf(text, target):\n"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.2895781560000614,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 442.02229121167846,
+      "tokens_per_second_per_sequence": 442.02229121167846
+    }
+  }
+]

@@ -1,0 +1,148 @@
+{
+  "schema_version": 1,
+  "status": "final_submitted_2026-12",
+  "track": "A",
+  "run_name": "A2M32v2-40lin-fullce-LRk4 (seeds 1337, 1338); control CD-C0 (seeds 1337, 1338); pre-registered LR study CD-LRk3 (seeds 1337, 1338)",
+  "hypothesis": "At the fixed 2,999,910,400-token budget, a re-balanced MiniPLE (d_model 768, PLE 32, value/x0 residuals, U-Net skips, branch scales) trained with a higher peak LR, a 40% linear cooldown and full softmax reaches lower full-vocabulary validation CE than the unchanged control; pre-registered secondary: peak LR x3 on the unchanged architecture lowers CE.",
+  "code_revision_or_patch": {
+    "final_s1337": "5ee95e7 (tag run/A2M32v2-40lin-fullce-LRk4-s1337)",
+    "final_s1338": "6a7d039 (tag run/A2M32v2-40lin-fullce-LRk4-s1338)",
+    "lr_study": "28f7771 (run/CD-LRk3-s1337), 6a7d039 (run/CD-LRk3-s1338)",
+    "control": "ab78ea3 = v1.0.2 (run/CD-C0-s1337), 6a7d039 (run/CD-C0-s1338)"
+  },
+  "command": "MINIPLE_GPU=A100-40GB modal run --detach scripts/modal_miniple.py::run_and_harvest_gpu --run-id A2M32v2-40lin-fullce-LRk4-s1338 --git-ref run/A2M32v2-40lin-fullce-LRk4-s1338 --seed 1338 --trunk-run-id A2M32v2-40lin-fullce-LRk4-s1338 --lr 2.4e-3 --muon-lr 3.2e-3 --d-model 768 --n-heads 12 --n-kv-heads 3 --d-ff 3200 --ple-dim 32 --value-residual --value-residual-per-head --x0-residual --unet-skip --branch-scale --sampled-softmax off --lr-decay-start-step 10986",
+  "seed": [
+    1337,
+    1338
+  ],
+  "starting_condition": "random initialization (scratch)",
+  "base_checkpoint_sha256": null,
+  "inherited_training_tokens": 0,
+  "parameters": {
+    "unique_total_during_training": 160429226,
+    "trainable": 160429226,
+    "active_per_token": 160429226,
+    "auxiliary": 0,
+    "deployed": 160429226,
+    "control_total": 146496016,
+    "track_a_band": [
+      131846415,
+      161145617
+    ]
+  },
+  "data": {
+    "manifest": "data/ultrafineweb_3b/metadata.json sha256 72b2c7cd7bffdf2010194fbcd37c95e100f7d08161a4437647b57fbf3d88c12a; data_fingerprint 2d5d8bebb022b2b7b1d29259c5c4b852140409f234f2c67b5bb5ac70982d57b3",
+    "tokenizer_sha256": "78025606dd6a505cd74f4b187866bf5540ee83239131aa2f1ddefdfd2e104272",
+    "validation_sha256": "cd9b0e5cbf20e45922905d249a1dfe397d66abe886aa622d2632eaeb604e81a8",
+    "sources_and_revisions": [
+      "Ultra-FineWeb L2/L3 via supplied prepare_data.py (unchanged); per-file hashes in experiments/runs/*/data_hashes.txt"
+    ],
+    "mixture_by_token_count": {
+      "stage1_l2.bin": 1499955200,
+      "decay_l2.bin": 899973120,
+      "decay_l3_qa.bin": 299991040,
+      "decay_l3_style.bin": 299991040
+    },
+    "nonpadding_token_exposures": 2999910400,
+    "replayed_tokens": 0,
+    "auxiliary_prediction_events": 0,
+    "sft_unmasked_response_tokens": null
+  },
+  "training": {
+    "effective_batch_tokens": 163840,
+    "context_length": 2048,
+    "optimizer_and_schedule": "Muon (peak 3.2e-3, decoupled wd 0.1) + AdamW (peak 2.4e-3, wd 0); 62 warmup updates; constant; linear decay to 0 from update 10,986 (40%) to 18,310; data mixture switch at 12,817 unchanged; full softmax throughout",
+    "precision": "bf16",
+    "eval_grid_tokens": 40960000,
+    "all_attempts_gpu_hours": "~108.2 A100-40GB GPU-h + ~16.9 CPU-h, all attempts including pilots and failed launches (experiments/LEDGER.md)"
+  },
+  "evaluation": {
+    "final_ce": {
+      "seed_1337": 2.9099342301487923,
+      "seed_1338": 2.910907618701458,
+      "mean": 2.910420924425125,
+      "control_seed_1337": 3.0092464610934258,
+      "control_seed_1338": 3.0056789368391037,
+      "control_mean": 3.0074626989662647,
+      "paired_delta_mean": -0.0970417745411396,
+      "best_tuned_control_mean": 2.98758907616,
+      "paired_delta_vs_best_tuned_control_mean": -0.07716815173487479
+    },
+    "target_ce": 3.0081611946225166,
+    "target_reached": true,
+    "preceding_evaluation": {
+      "seed_1337": {
+        "step": 15500,
+        "tokens": 2539520000,
+        "ce": 3.010434441268444
+      },
+      "seed_1338": {
+        "step": 15500,
+        "tokens": 2539520000,
+        "ce": 3.0106835439801216
+      }
+    },
+    "qualifying_evaluation": {
+      "seed_1337": {
+        "step": 15750,
+        "tokens": 2580480000,
+        "ce": 3.001214399933815
+      },
+      "seed_1338": {
+        "step": 15750,
+        "tokens": 2580480000,
+        "ce": 3.0022874921560287
+      }
+    },
+    "actual_evaluation_token_positions": "every 250 updates (40,960,000 tokens) plus final 2,999,910,400",
+    "checkpoint_sha256": {
+      "seed_1337": "5c7c88d813d3ad69a054e4845ddad5592ced2471ecd20b81b122e639f735cc45",
+      "seed_1338": "bd2769b272d6410a25df5dd592755677dd19588ec084f461e02a00323f341c3a"
+    },
+    "benchmark_outputs": [
+      "experiments/runs/A2M32v2-40lin-fullce-LRk4-s1337/evaluation.json",
+      "experiments/runs/A2M32v2-40lin-fullce-LRk4-s1338/evaluation.json",
+      "experiments/runs/CD-C0-s1337/evaluation.json",
+      "experiments/runs/CD-C0-s1338/evaluation.json"
+    ],
+    "task_specific_outputs": [],
+    "test_set_status": "no test set used; frozen validation only"
+  },
+  "timing": {
+    "definition": "training wall time start->complete from metrics.jsonl (excludes harvest/benchmarks)",
+    "process_to_target_seconds": null,
+    "training_start_to_target_seconds": null,
+    "training_seconds_seed_1337": 21247,
+    "control_training_seconds_seed_1337": 15426,
+    "compile_cache_policy": "torch.compile mode max-autotune-no-cudagraphs (train.log); cache policy not separately recorded",
+    "segments_and_interruptions": [],
+    "preprocessing_seconds": null,
+    "peak_allocated_gib": 25.41,
+    "peak_reserved_gib": null
+  },
+  "environment": {
+    "gpu_model_and_uuid": "NVIDIA A100-SXM4-40GB on Modal; UUIDs in experiments/runs/*/gpu_info_train.txt",
+    "gpu_power_clock_policy": "provider default",
+    "driver_cuda_pytorch": "driver 620.70.06, torch 2.8.0+cu128, flash-attn 2.8.3.post1, liger-kernel 0.8.4",
+    "package_versions_file": "experiments/runs/A2M32v2-40lin-fullce-LRk4-s1337/env_freeze_train.txt",
+    "cpu_ram_storage": "Modal containers; Modal volume for data, runs and artifacts",
+    "compile_and_thread_settings": "see train.log and launch_env.json"
+  },
+  "correctness_checks": [
+    "scripts/check_starter.py PASS",
+    "scripts/verify_artifacts.py --checkpoints none PASS",
+    "python -m unittest discover -s tests: 83/83 OK",
+    "scripts/check_cooldown_branch.py (CPU and --gpu)",
+    "train.py --validate-data-only at every launch",
+    "data_fingerprint, validation and tokenizer SHA256 recorded per run"
+  ],
+  "limitations": [
+    "2 seeds (not 3); most ablations single seed",
+    "partly unequal tuning budget: control LR tuned on the same grid (EXP11, k=4 not better than k=3 at 3B); final architecture from a search of 32 mini_200m pilots and 10 full-size runs on modified architectures; its own LR (k=4) not compared with k=3 at 3B",
+    "final model +9.5% parameters and ~+38% GPU time per token vs control",
+    "A100-40GB instead of RTX 3090 (approved); wall-clock not transferable",
+    "differences below ~0.002-0.004 nats (run-to-run 0.0017, seed 0.0036) treated as inconclusive",
+    "historical reference 3.0081612 from different data slices, context only",
+    "run ID CD-LRk3-s1337 executed twice on different hosts; both recorded"
+  ]
+}

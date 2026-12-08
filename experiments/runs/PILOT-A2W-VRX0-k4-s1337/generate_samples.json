@@ -1,0 +1,50 @@
+[
+  {
+    "prompt_index": 0,
+    "output": {
+      "prompt": "The primary advantage of learning rate warmup in large language models is",
+      "continuations": [
+        " the ability to reduce the amount of vocabulary required to accurately identify students. To achieve this goal, the researchers used a combination of a combination of a simple two-step algorithm and a combination of two methods. In the first, the researchers used a combination of three different strategies to match the match between the two models. The results show that using the two models effectively reduced the amount of vocabulary required to accurately identify and classify high school students. Furthermore, these results also showed that using the two techniques improved the accuracy of student comprehension. The results highlight the potential of a three-step approach to teaching high-level English language learners to develop fluency in English. In"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.30843888499998684,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 414.9930706694309,
+      "tokens_per_second_per_sequence": 414.9930706694309
+    }
+  },
+  {
+    "prompt_index": 1,
+    "output": {
+      "prompt": "Question: Why does water expand when it freezes? Answer:",
+      "continuations": [
+        " Water expands because it freezes when it freezes because it freezes because it freezes.\nQuestion: How does water change when it freezes? Answer: Water freezes because water freezes because it freezes because it freezes because it does not freeze."
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.26517134999994596,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 482.7067479198868,
+      "tokens_per_second_per_sequence": 482.7067479198868
+    }
+  },
+  {
+    "prompt_index": 2,
+    "output": {
+      "prompt": "def binary_search(arr, target):\n",
+      "continuations": [
+        "Definitions of v_cash, v_push, v_push_v, v_push_v, v_p_v, v_p_v, v_p_v, v_p_v.\ndefinitions of v_cash, v_p_cash, v_p_cash, v_p_v, v_p_v, v_p_v, v_p_v, v_p_v, v_p_v, v_p_v, v_p_v, v_p_v, v"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.2708908290001091,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 472.51507359058087,
+      "tokens_per_second_per_sequence": 472.51507359058087
+    }
+  }
+]

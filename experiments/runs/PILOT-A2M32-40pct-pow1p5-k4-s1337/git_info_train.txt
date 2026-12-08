@@ -1,0 +1,4 @@
+requested_ref=run/PILOT-A2M32-40pct-pow1p5-k4-s1337
+resolved_sha=a82251ce17dcfe975714be191e6e343b035ea1f7
+utc=2026-12-04T13:58:00.107656+00:00
+run/EXP8-PREFLIGHT

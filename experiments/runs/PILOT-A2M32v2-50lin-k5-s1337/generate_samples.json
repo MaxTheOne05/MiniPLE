@@ -1,0 +1,50 @@
+[
+  {
+    "prompt_index": 0,
+    "output": {
+      "prompt": "The primary advantage of learning rate warmup in large language models is",
+      "continuations": [
+        " that each language model is capable of being trained on its own for a long time. The learning rate model is not only a tool but also a practical way to develop it. This capability enables the modeling and modeling of model training data, enabling the analysis of model learning data in real time. The model training data is typically trained on data collected from different sources\u2014such as training data from various sources like books, lectures, lectures, and other instructional materials. In contrast, modeling training data is typically created for specific purposes such as model creation, evaluation, testing, and evaluation. These methods enable models to be trained in real time, with data"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.28852229700009957,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 443.63988964068113,
+      "tokens_per_second_per_sequence": 443.63988964068113
+    }
+  },
+  {
+    "prompt_index": 1,
+    "output": {
+      "prompt": "Question: Why does water expand when it freezes? Answer:",
+      "continuations": [
+        " Water expands when it freezes because it freezes because it has not increased the capacity of the system to absorb the water vapor from the water, which is then used to keep the system in its current state and not to store water as it freezes.\n\nQuestion: When does water begin to expand at a certain temperature? Answer: Water begins to expand at a certain temperature when it freezes because it has not increased the capacity of the system to absorb the water vapor.\n\nQuestion: What is the purpose of the water vapor used for cooling water? Answer: The purpose of the water vapor is to retain water as it freezes, helping to keep the system in its"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.26925263299995095,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 475.38996582448766,
+      "tokens_per_second_per_sequence": 475.38996582448766
+    }
+  },
+  {
+    "prompt_index": 2,
+    "output": {
+      "prompt": "def binary_search(arr, target):\n",
+      "continuations": [
+        "def binary_search(arr, target):\ndef binary_search(arr, target)\ndef binary_search(arr, target):\ndef binary_search(arr, target)\ndef binary_search(arr, target):\ndef binary_search(arr, target):\ndef binary_search(arr, target):\ndef binary_search(arr, target):\ndef binary_search(arr, target):\ndef binary_search(arr, target):\ndef binary_search(arr, target):\ndef binary_search(arr, target):\ndef binary_search(arr, target):\ndef binary_search(arr, target):\ndef binary"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.28119076799998766,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 455.20697891477585,
+      "tokens_per_second_per_sequence": 455.20697891477585
+    }
+  }
+]

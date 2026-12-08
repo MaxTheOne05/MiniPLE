@@ -1,0 +1,18 @@
+{
+  "run_id": "PILOT-A2M32-v2-branch-only-k4-s1337",
+  "data_subdir": "mini_200m",
+  "benchmarks_skipped": true,
+  "ce_12750": null,
+  "ce_13750": null,
+  "delta_early_12750_to_13750": null,
+  "ce_17250": null,
+  "ce_18310": null,
+  "delta_tail_17250_to_18310": null,
+  "scheduled_validation_points": {
+    "250": 4.272490039467812,
+    "500": 3.8924130499362946,
+    "750": 3.714156024158001,
+    "1000": 3.551481932401657,
+    "1220": 3.4334676265716553
+  }
+}

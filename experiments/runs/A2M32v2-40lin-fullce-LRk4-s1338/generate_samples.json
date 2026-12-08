@@ -1,0 +1,50 @@
+[
+  {
+    "prompt_index": 0,
+    "output": {
+      "prompt": "The primary advantage of learning rate warmup in large language models is",
+      "continuations": [
+        " that it enables them to automatically adjust their rate of learning as the model learns more data, which is beneficial for improving overall performance. While this feature improves efficiency, it also introduces potential pitfalls, such as a high barrier to entry for some language models or excessive computational complexity for others. Additionally, the method relies on a small sample size\u2014only a few hundred examples\u2014making it difficult to determine the overall accuracy of performance metrics, particularly regarding accuracy when fine-tuning the model."
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.3154443409985106,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 405.7768149995259,
+      "tokens_per_second_per_sequence": 405.7768149995259
+    }
+  },
+  {
+    "prompt_index": 1,
+    "output": {
+      "prompt": "Question: Why does water expand when it freezes? Answer:",
+      "continuations": [
+        " Water expands when it freezes because the ice crystals in the water hold the moisture, preventing the ice crystals from freezing on the surface. When water freezes, its molecules vibrate and expand, similar to how you expand when it is cold. This results in expansion due to the freezing of water molecules.\n\nQuestion: What causes water to expand when freezing? Answer: Water expands when freezing because ice crystals in the water hold the moisture, and when water freezes, its molecules vibrate and expand, similar to how ice expands when it is cold.\n\nQuestion: Which of the following best explains why water expands when freezing? A) Water freezes because it is denser in"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.3152169889981451,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 406.06948377631136,
+      "tokens_per_second_per_sequence": 406.06948377631136
+    }
+  },
+  {
+    "prompt_index": 2,
+    "output": {
+      "prompt": "def binary_search(arr, target):\n",
+      "continuations": [
+        "string input = 0; // return a string if\n(input != '1'); // return a string if\n(input != 2); // return a string if\n(input != 3); // return a string if\n(input != 4); // return a string if\n(input != 5); // return a string if\n(input != 6); // return a string if\n(input != 7); // return a string if\n(input != 8); // return a string if\n(input != 9); // return a string"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.28667365400178824,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 446.50074470813263,
+      "tokens_per_second_per_sequence": 446.50074470813263
+    }
+  }
+]

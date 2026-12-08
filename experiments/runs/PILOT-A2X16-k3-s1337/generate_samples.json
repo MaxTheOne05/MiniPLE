@@ -1,0 +1,50 @@
+[
+  {
+    "prompt_index": 0,
+    "output": {
+      "prompt": "The primary advantage of learning rate warmup in large language models is",
+      "continuations": [
+        " that each model can be understood as a set of 5 models. However, for many models that do not account for the variability and complexity of such a model, it is essential to recognize that all of these models can be understood as a set of 5 models. This is because the model tends to be more accurate, particularly if it is assumed that it is a set of 5 models. However, there is an important difference in how such models work. In fact, for many models, one is assumed to be a set of 5 models. The model\u2019s predictions, based on these predictions and observations, are based on observations"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.2614396509998187,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 489.596736801369,
+      "tokens_per_second_per_sequence": 489.596736801369
+    }
+  },
+  {
+    "prompt_index": 1,
+    "output": {
+      "prompt": "Question: Why does water expand when it freezes? Answer:",
+      "continuations": [
+        " Because of the change in temperature, as the water molecules change with temperature, so water expands, so it expands as the water expands."
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.5022695950001435,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 254.84321821225,
+      "tokens_per_second_per_sequence": 254.84321821225
+    }
+  },
+  {
+    "prompt_index": 2,
+    "output": {
+      "prompt": "def binary_search(arr, target):\n",
+      "continuations": [
+        "# src | src | src | src | src | src | src | src | src | src\ndef, as a result of the following problem."
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.4878004119996149,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 262.4024023991621,
+      "tokens_per_second_per_sequence": 262.4024023991621
+    }
+  }
+]

@@ -1,0 +1,50 @@
+[
+  {
+    "prompt_index": 0,
+    "output": {
+      "prompt": "The primary advantage of learning rate warmup in large language models is",
+      "continuations": [
+        " that it allows learners to quickly learn their own language and develop in a very short time, without having to worry about losing their own language. This learning is not about memorizing words but about learning the basic syntax of their language. The model is an open source platform that allows learners to learn their own language and develop a vocabulary-based approach. The system allows users to learn their own language using a single tool, but it also allows the learners to take up their own language as quickly as possible.\nThe advantage of this model is that it allows learners to develop their own language with no external intervention or language intervention, without having to worry about being"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.2928285949997189,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 437.11578099168514,
+      "tokens_per_second_per_sequence": 437.11578099168514
+    }
+  },
+  {
+    "prompt_index": 1,
+    "output": {
+      "prompt": "Question: Why does water expand when it freezes? Answer:",
+      "continuations": [
+        " Water expands when it freezes because it freezes because it freezes because it freezes and because it is forced into a liquid state when it freezes."
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.28994870299993636,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 441.4573980695754,
+      "tokens_per_second_per_sequence": 441.4573980695754
+    }
+  },
+  {
+    "prompt_index": 2,
+    "output": {
+      "prompt": "def binary_search(arr, target):\n",
+      "continuations": [
+        "c.v() returns a list of all the specified elements that are part of the specified list, such as \"Send a list of all members in the list that are part of the list...\"; c.v() returns a list of all all members of the list that are part of the list, such as \"Send a list of members of the list that are part of the list\"; f.v() returns the list of all member members of the list that are part of the list that are part of the list, such as \"Send a list of all members in the list that are part of the list"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.28592193300028157,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 447.674645511976,
+      "tokens_per_second_per_sequence": 447.674645511976
+    }
+  }
+]

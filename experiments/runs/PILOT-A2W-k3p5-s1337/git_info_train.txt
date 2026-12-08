@@ -1,0 +1,4 @@
+requested_ref=run/PILOT-A2W-k3p5-s1337
+resolved_sha=8c15900814fc9a26545accb5fd0bc7870d69c64c
+utc=2026-12-03T13:56:11.633573+00:00
+run/EXP6-NEXTGEN-PREFLIGHT
