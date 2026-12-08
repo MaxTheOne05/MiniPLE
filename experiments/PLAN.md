@@ -96,6 +96,34 @@ Criteri di stop di `proposal-v1` (NaN/inf, controlli falliti, divergenza `≥ 0.
 
 ---
 
+### 3.8 EXP11: stessa griglia di LR per il controllo C0 (08/12, da taggare `proposal-v3` prima delle run)
+**Motivo.** Le architetture A2 sono state tarate con prove brevi su `mini_200m` fino a k = 5:
+- A2W: k ∈ {3; 3.5; 4; 5};
+- A2M32-VRX0: k ∈ {3; 4; 5};
+- A2M32-v2: k ∈ {4; 5}.
+
+C0 si è fermato a k = 3, che era l'estremo della griglia di LR-1. Per avvicinare il budget di taratura del controllo a quello delle architetture (`docs/PROTOCOL.md`: *"Match the tuning budget when comparing methods"*), si estende a C0 la stessa griglia.
+
+**Run.** Tre prove brevi di C0, identiche a LR-1 (`mini_200m`, 140M / 60M / 100M, warmup 62, seed 1337, `--skip-benchmarks`), sull'account Modal di Massimo:
+
+| Run | `--lr` / `--muon-lr` |
+|---|---|
+| `PILOT-LR-k3.5-s1337` | 2.1e-3 / 2.8e-3 |
+| `PILOT-LR-k4-s1337` | 2.4e-3 / 3.2e-3 |
+| `PILOT-LR-k5-s1337` | 3.0e-3 / 4.0e-3 |
+
+**Regola di decisione** (fissata prima di vedere qualunque risultato):
+1. **Scelta di k\*_C0:** il k con la CE finale (bs 20) più bassa tra k = 3 (`PILOT-LR-k3-s1337`, già misurato: 3.5173922), 3.5, 4 e 5.
+2. **Quando lanciare la run da 3B:** una sola, `CD-LRk{k*}-s1337`, **solo se** k\*_C0 ≠ 3 **e** CE_pilota(k\*_C0) ≤ 3.5173922 − 0.005. La soglia di 0.005 assorbe il rumore delle prove brevi, che non è misurato.
+   - Altrimenti nessuna run da 3B. Nel report: "C0 tarato sulla stessa griglia delle architetture A2: ottimo a k = 3, o entro 0.005 da k = 3".
+3. **Confronto a 3B**, rispetto a `CD-LRk3-s1337` (due esecuzioni identiche: 2.9897611 e 2.9914887; media 2.9906249):
+   - **miglioramento** se Δ ≤ −0.005;
+   - **peggioramento** se Δ ≥ +0.005;
+   - **inconcludente** altrimenti (rumore tra esecuzioni misurato: 0.0017).
+
+   Un seed, quindi preliminare. Nel report si riporta come C0 "tarato", accanto a C0 originale, senza sostituirlo.
+4. **Budget** (approvato dal gruppo l'08/12): circa 3.5 $ per le prove brevi; circa 9.6 $ per l'eventuale run da 3B, se i crediti residui lo consentono. Ogni run viene registrata in `LEDGER.md`, anche se fallisce.
+
 ## 4. Analisi Parametri & Rischi per Esperimento 2 (`A2-Width`) — accantonato il 28/11
 
 Conteggi verificati istanziando `model.py` (banda Traccia A ±10%: `131,846,415 – 161,145,617`):
