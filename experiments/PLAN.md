@@ -130,6 +130,34 @@ C0 si è fermato a k = 3, che era l'estremo della griglia di LR-1. Per avvicinar
 - **Lettura:** l'ottimo della prova breve (k = 4) **non si trasferisce** a 3B. È coerente con la dipendenza dell'LR ottimale dall'orizzonte (Bjorck et al. 2025). Il miglior C0 noto a 3B resta k = 3.
 - Evidenze in `runs/{PILOT-LR-k3.5,PILOT-LR-k4,PILOT-LR-k5,CD-LRk4}-s1337/`; costi in `LEDGER.md`.
 
+### 3.9 EXP12: terzo seed per il confronto principale (14/12, da taggare `proposal-v4` prima delle run)
+**Motivo.** `docs/PROTOCOL.md` (sezione Seeds): se il budget lo permette, il confronto finale riferimento/candidato va ripetuto con due seed aggiuntivi (ad esempio 1338 e 1339), riportando tutte le run, la media e la dispersione. Il seed 1338 c'è già (EXP09). Manca il 1339.
+
+**Run.** Due run da 3B, identiche a quelle con seed 1338 tranne `--seed 1339` (flag da `runs/*-s1338/launch_env.json`). Corpus `ultrafineweb_3b` invariato, su un nuovo account Modal di Massimo:
+
+| Run | Configurazione | Riferimento con seed 1338 |
+|---|---|---|
+| `CD-C0-s1339` | C0 invariato (`146.50M`) | `CD-C0-s1338` |
+| `A2M32v2-40lin-fullce-LRk4-s1339` | modello finale (`160.43M`, `--lr-decay-start-step 10986`, `--sampled-softmax off`, k = 4) | `A2M32v2-40lin-fullce-LRk4-s1338` |
+
+**Dati sul nuovo account.** Prima delle run, il corpus va caricato dai file locali. Controlli richiesti:
+- SHA256 locale di tutti e 7 i file, confrontato con `runs/CD-C0-s1338/data_hashes.txt`;
+- dimensione sul volume uguale a quella locale;
+- SHA256 di `metadata.json`, `val_l2.bin` e `tokenizer.json` riscaricati dal volume.
+
+La verifica viene registrata in `LEDGER.md`. Il corpus non viene rigenerato.
+
+**Analisi** (fissata prima di vedere qualunque risultato):
+1. **Valori da riportare:** per ogni seed s ∈ {1337, 1338, 1339}, Δ_s = CE(finale, s) − CE(C0, s), con CE a batch 20. Si riportano i tre Δ_s, la loro media, la deviazione standard campionaria (n − 1) e il range. Lo stesso vale per le CE di C0 e del modello finale e per i 4 benchmark.
+2. **Regola**, con δ₂ = 0.007135 (sezione 3.5: 2 · |CE(C0-s1337) − CE(C0-s1338)|, fissato prima di vedere il seed 1339):
+   - **confermato su 3 seed** se Δ_1339 ≤ −δ₂;
+   - **stesso segno ma sotto soglia** se −δ₂ < Δ_1339 < 0: nel report, "2 seed su 3 oltre la soglia";
+   - **non robusto** se Δ_1339 ≥ 0: nel report va detto esplicitamente, senza escludere il seed.
+3. **Limiti dichiarati in anticipo:**
+   - il confronto con il controllo tarato (C0 + LR ×3, −0.077) resta su 2 seed, perché `CD-LRk3-s1339` è escluso per budget;
+   - l'ablation del cooldown 30% → 40% resta su un seed solo.
+4. **Budget:** circa 24 $ (≈10.1 $ + ≈13.8 $, dai costi registrati delle run con seed 1338), entro i 30 $ di crediti promozionali del nuovo account, con il limite di spesa del workspace impostato a 30 $. Se una run fallisce, non si rilancia senza l'approvazione del gruppo. Ogni tentativo va nel `LEDGER.md`.
+
 ## 4. Analisi Parametri & Rischi per Esperimento 2 (`A2-Width`) — accantonato il 28/11
 
 Conteggi verificati istanziando `model.py` (banda Traccia A ±10%: `131,846,415 – 161,145,617`):
