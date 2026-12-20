@@ -1,0 +1,50 @@
+[
+  {
+    "prompt_index": 0,
+    "output": {
+      "prompt": "The primary advantage of learning rate warmup in large language models is",
+      "continuations": [
+        " the ability to perform calculations in a very short time frame. While this method is useful in scenarios such as web application development, it does not provide as high accuracy as traditional warm-up for long-term or long-term analysis of large language models. In practice, however, it is often better to use rate warmup for large language models because the time needed for such calculations is typically much longer than the time needed for basic warm-up calculations. In some cases, it may be desirable to implement a fast warm-up that uses the same time scale for all of the computation, rather than just one, as was done for some of the earlier methods,"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.30596033799884026,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 418.35487840415834,
+      "tokens_per_second_per_sequence": 418.35487840415834
+    }
+  },
+  {
+    "prompt_index": 1,
+    "output": {
+      "prompt": "Question: Why does water expand when it freezes? Answer:",
+      "continuations": [
+        " Water expands when it freezes because it loses its volume as it freezes, creating a more dense, more viscous liquid.\nAnswer: Water expands when it freezes, because it loses its volume as it freezes. When it freezes, it expands, making it thinner and denser.\n\nQuestion: Is it true that water expands when it freezes? Answer: No, water expands when it freezes because it loses its volume as it freezes, which is denser and less dense than when it is solid.\n\nQuestion: What happens to the density of a liquid when it freezes? Answer: When the liquid freezes, its volume becomes thinner and more viscous, increasing its density as"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.29041744799906155,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 440.7448687463627,
+      "tokens_per_second_per_sequence": 440.7448687463627
+    }
+  },
+  {
+    "prompt_index": 2,
+    "output": {
+      "prompt": "def binary_search(arr, target):\n",
+      "continuations": [
+        "(where target_id = 0, target_id = 1, target_id = target_id, target_id = target_id)\nIf target_id, target_id, target_id is equal to 0\nfor target_id in target_id_range: Target_id in target_id_range\nif target_id in target_id_range is greater than target_id: target_id in target_id_range\ndef binary_search():\n(def binary_search_function(stddev, target_id) )\nfor target_id in target_id_range: target_id in target_id_range\nIf target_id is greater than target_id in"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.3116394440003205,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 410.7310626567167,
+      "tokens_per_second_per_sequence": 410.7310626567167
+    }
+  }
+]

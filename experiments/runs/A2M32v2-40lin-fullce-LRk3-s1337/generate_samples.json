@@ -1,0 +1,50 @@
+[
+  {
+    "prompt_index": 0,
+    "output": {
+      "prompt": "The primary advantage of learning rate warmup in large language models is",
+      "continuations": [
+        " that it provides a more accurate representation of the learner's performance when compared to traditional methods such as the standard method (SEM) in which the error rates are computed as the square root of the errors for each learner, but the learner errors are then calculated as the square root of the error for each learner. This method allows for greater accuracy in modeling language usage. However, it also has certain limitations, such as the fact that the model requires prior knowledge of the language structure to accurately represent the learner's errors. As a result, the model may exhibit incorrect predictions in cases where there are significant gaps in knowledge and the learner's errors cannot"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.27689026200096123,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 462.277001274807,
+      "tokens_per_second_per_sequence": 462.277001274807
+    }
+  },
+  {
+    "prompt_index": 1,
+    "output": {
+      "prompt": "Question: Why does water expand when it freezes? Answer:",
+      "continuations": [
+        " Water expands when it freezes because it contains a large volume of energy, causing it to contract. As a result, it expands when the temperature is equal or less than the freezing point.\n\nQuestion: How do frozen water droplets freeze? Answer: Frozen water droplets freeze because they are solid and do not mix, which prevents water from expanding and freezing.\n\nQuestion: When does water start to freeze, and why is this phase important? Answer: Water begins to freeze when it is solid and expands due to its small volume, which causes it to contract and expand to form a solid structure.\n\nQuestion: Is the statement \"Water expands when it freezes\""
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.2843231110018678,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 450.1920352129206,
+      "tokens_per_second_per_sequence": 450.1920352129206
+    }
+  },
+  {
+    "prompt_index": 2,
+    "output": {
+      "prompt": "def binary_search(arr, target):\n",
+      "continuations": [
+        "[0x2e6][0x2e9] (2)[0x2e3] (3)[0x2e8] (4)[0x2e11] (5)[0x2e2] (6)[0x2e12] (7)[0x2e13] (8)[0x2e7] (9)[0x2e8] (10)[0x2e10] (11)[0x2e11] (12)\ndef bcrypto(arr, target):\n-"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.2869959329982521,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 445.999351498753,
+      "tokens_per_second_per_sequence": 445.999351498753
+    }
+  }
+]
