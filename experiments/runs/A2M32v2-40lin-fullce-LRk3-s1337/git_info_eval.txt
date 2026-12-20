@@ -1,0 +1,4 @@
+requested_ref=run/A2M32v2-40lin-fullce-LRk3-s1337
+resolved_sha=8fbe215005a1e968cd2a32f48db87a7c4cd8f407
+utc=2026-12-20T22:19:37.524043+00:00
+proposal-v5
