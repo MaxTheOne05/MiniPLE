@@ -1,0 +1,50 @@
+[
+  {
+    "prompt_index": 0,
+    "output": {
+      "prompt": "The primary advantage of learning rate warmup in large language models is",
+      "continuations": [
+        " its ability to facilitate the creation of more complex and detailed explanations in large languages. While this capability can enhance the clarity and efficiency of language processing, it can also create complications when the language is too vast and complex for models to handle. This is particularly significant in natural language processing, where large language models often require extensive and extensive training data. In such cases, the use of a large language model becomes a valuable practice, especially when the goal is to achieve more accurate and nuanced explanations, such as those produced by large language models. Therefore, the use of a large language model in the development and deployment of a large language model is justified when"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.31975227699876996,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 400.30989365086646,
+      "tokens_per_second_per_sequence": 400.30989365086646
+    }
+  },
+  {
+    "prompt_index": 1,
+    "output": {
+      "prompt": "Question: Why does water expand when it freezes? Answer:",
+      "continuations": [
+        " Water expands when it freezes because the temperature of the ice melts as it passes through the liquid. This causes the temperature to rise, making the ice colder. The liquid on the outside of the ice contains a solute, like water, which moves to the freezing point to form ice crystals. As the ice crystals grow, their nuclei align into larger, more rigid nuclei, which then move toward the freezing point, forming water droplets on the surface of the ice."
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.2782360940000217,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 460.0409607532444,
+      "tokens_per_second_per_sequence": 460.0409607532444
+    }
+  },
+  {
+    "prompt_index": 2,
+    "output": {
+      "prompt": "def binary_search(arr, target):\n",
+      "continuations": [
+        "return target.read(search)\nreturn target.search(list)\nReturn a binary search string. The default value is\n0x00100100000000000000000010000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      ],
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "seconds_including_prefill": 0.28735912699994515,
+      "computed_tokens": 128,
+      "total_tokens_per_second": 445.4356516750708,
+      "tokens_per_second_per_sequence": 445.4356516750708
+    }
+  }
+]

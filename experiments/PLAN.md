@@ -158,6 +158,42 @@ La verifica viene registrata in `LEDGER.md`. Il corpus non viene rigenerato.
    - l'ablation del cooldown 30% → 40% resta su un seed solo.
 4. **Budget:** circa 24 $ (≈10.1 $ + ≈13.8 $, dai costi registrati delle run con seed 1338), entro i 30 $ di crediti promozionali del nuovo account, con il limite di spesa del workspace impostato a 30 $. Se una run fallisce, non si rilancia senza l'approvazione del gruppo. Ogni tentativo va nel `LEDGER.md`.
 
+**Esito (18/12).** Entrambe le run sono complete, da `cebd20f`, con flag identici alle run con seed 1338 salvo il seed e con hash dei dati invariati. Evidenze in `runs/CD-C0-s1339/`, `runs/A2M32v2-40lin-fullce-LRk4-s1339/` e `runs/_launch_20261214/`.
+
+| Seed | C0 | Modello finale | Δ_s |
+|---|---:|---:|---:|
+| 1337 | 3.0092465 | 2.9099342 | −0.0993122 |
+| 1338 | 3.0056789 | 2.9109076 | −0.0947713 |
+| **1339** | **3.0052113** | **2.9085627** | **−0.0966486** |
+| Media ± SD (n − 1) | 3.006712 ± 0.002207 | 2.909802 ± 0.001178 | −0.096911 ± 0.002282 |
+| Range | 0.004035 | 0.002345 | 0.004541 |
+
+- **Verdetto:** Δ_1339 = −0.0966 ≤ −δ₂ = −0.007135, quindi il risultato è **confermato su 3 seed**.
+- **Benchmark, medie su 3 seed** (C0 → finale): HellaSwag acc_norm 33.12 → 35.66, PIQA acc 63.84 → 65.07, ARC-E acc 53.61 → 56.37, ARC-C acc_norm 25.14 → 26.79. Tutti e quattro migliorano su ogni seed.
+- **Soglia storica:** il modello finale con seed 1339 la supera a 2.580B token (s15750), come gli altri due seed.
+- **Costo:** 23.66 $ (14/12, crediti promozionali).
+
+### 3.10 EXP13: modello finale con LR ×3 a 3B (20/12, da taggare `proposal-v5` prima della run)
+**Motivo.** Il modello finale usa k = 4, scelto dalle prove brevi (sulla sua architettura la migliore era k = 5, e a 3B si è scelto un passo sotto). Nessuna altra LR è stata provata a 3B su questa architettura, mentre C0 ne ha avute due (k = 3 e k = 4, EXP03 ed EXP11). In EXP11 l'ottimo delle prove brevi di C0 (k = 4) non si è confermato a 3B, in linea con Bjorck et al. 2025 (arXiv:2409.19913: l'LR ottimale scende con l'orizzonte). È il "next experiment" indicato nel report e nella presentazione.
+
+**Run.** `A2M32v2-40lin-fullce-LRk3-s1337`: identica a `A2M32v2-40lin-fullce-LRk4-s1337` (flag in `runs/A2M32v2-40lin-fullce-LRk4-s1337/launch_env.json`), tranne `--lr 1.8e-3 --muon-lr 2.4e-3` (k = 3). Seed 1337, corpus `ultrafineweb_3b` invariato, un solo seed. Codice di training identico a quello delle run del modello finale.
+
+**Analisi** (fissata prima di vedere il risultato). Sia Δ = CE(k = 3, s1337) − CE(k = 4, s1337) = CE − 2.9099342, con CE a batch 20, e la stessa soglia δ = 0.005 di §3.8:
+- **Δ ≤ −0.005:** k = 3 è migliore a 3B, ma su un seed solo e scelto dopo aver visto il dato, quindi è un risultato preliminare. Il risultato principale resta quello con k = 4 su 3 seed (EXP12).
+- **|Δ| < 0.005:** inconclusivo (il rumore tra esecuzioni identiche è 0.0017, §5b di EXP03). La scelta di k = 4 resta.
+- **Δ ≥ +0.005:** k = 4 è confermato migliore di k = 3 a 3B.
+
+In ogni caso si riportano anche i 4 benchmark e il punto in cui la run supera la soglia storica (3.0081612).
+
+**Budget.** Circa 14 $ e circa 6.3 h su A100, dai costi registrati delle run del modello finale. La run usa l'account Modal con crediti residui, con il limite di spesa del workspace impostato. Se la run fallisce, non si rilancia senza l'approvazione del gruppo. Ogni tentativo va nel `LEDGER.md`.
+
+**Esito (20/12).** La run è completa, da `8fbe215`, con flag identici a `A2M32v2-40lin-fullce-LRk4-s1337` salvo `--lr 1.8e-3 --muon-lr 2.4e-3`, e con hash dei dati invariati. Evidenze in `runs/A2M32v2-40lin-fullce-LRk3-s1337/` e `runs/_launch_20261220/`.
+- **CE:** 2.9075725 contro 2.9099342 per k = 4. **Δ = −0.0024: inconclusivo** (\|Δ\| < 0.005), e k = 4 resta. Il segno è quello atteso da Bjorck et al. ed EXP11, ma è dentro il rumore: 0.0017 tra esecuzioni identiche, 0.0023 di range tra i 3 seed di k = 4.
+- **Soglia storica:** superata a 2.499B token (s15250), contro 2.580B (s15750) per k = 4.
+- **Benchmark** (k = 4 → k = 3, seed 1337): HellaSwag 35.69 → 35.79, PIQA 64.47 → 65.18, ARC-E 56.94 → 56.02, ARC-C 28.16 → 26.11. Differenze miste e tutte dentro l'errore standard di una singola valutazione.
+- **Taratura:** ora anche il modello finale ha due LR provate a 3B, come C0.
+- **Costo:** 13.79 $.
+
 ## 4. Analisi Parametri & Rischi per Esperimento 2 (`A2-Width`) — accantonato il 28/11
 
 Conteggi verificati istanziando `model.py` (banda Traccia A ±10%: `131,846,415 – 161,145,617`):

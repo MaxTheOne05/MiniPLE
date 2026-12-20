@@ -1,0 +1,4 @@
+requested_ref=run/CD-C0-s1339
+resolved_sha=cebd20f05f256f1b1c68c7092d5cc8942616a967
+utc=2026-12-14T15:56:18.393759+00:00
+proposal-v4

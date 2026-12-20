@@ -1,0 +1,5 @@
+﻿start 2026-12-20T17:22:50.4511689+01:00
+profilo Modal: <workspace>; modal modal client version: 1.6.4
+commit 8fbe215005a1e968cd2a32f48db87a7c4cd8f407, tag OK
+lancio A2M32v2-40lin-fullce-LRk3-s1337 2026-12-20T17:22:59.1374777+01:00: py -m modal run --detach scripts/modal_miniple.py::run_and_harvest_gpu --run-id A2M32v2-40lin-fullce-LRk3-s1337 --git-ref run/A2M32v2-40lin-fullce-LRk3-s1337 --seed 1337 --trunk-run-id A2M32v2-40lin-fullce-LRk3-s1337 --lr 1.8e-3 --muon-lr 2.4e-3 --d-model 768 --n-heads 12 --n-kv-heads 3 --d-ff 3200 --ple-dim 32 --value-residual --value-residual-per-head --x0-residual --unet-skip --branch-scale --sampled-softmax off --lr-decay-start-step 10986
+A2M32v2-40lin-fullce-LRk3-s1337 exit 0 2026-12-20T23:27:04.7429096+01:00
