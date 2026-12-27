@@ -1,0 +1,60 @@
+\section{Results and Discussion}
+\label{sec:results}
+
+\paragraph{Final configuration and 3B ablations.}
+\texttt{Final} (\texttt{A2M32-v2}, 40\% linear cooldown, full softmax, LR $\times 4$) totals 160,429,226 parameters (+9.51\% vs.\ \texttt{C0}; 0 aux heads). Table~\ref{tab:ablations} shows the 3B progression. Across three seeds (1337--1339), \texttt{Final} reaches \textbf{2.90980 $\pm$ 0.00118} vs.\ \textbf{3.00671 $\pm$ 0.00221} for \texttt{C0}, a paired gain of \textbf{$-$0.09691 $\pm$ 0.00228 nats} well above our pre-registered noise threshold ($0.00714$ nats). It crosses 3.0081612 at 2.580B tokens (step 15,750) in 3/3 seeds and beats \texttt{CD-LRk3} by $-0.07717$ nats (2-seed pair). Isolating \texttt{30\%$\to$40\%} cooldown on \texttt{A2M32-v2} adds $-0.008$ nats, while \texttt{v1$\to$v2} ($-0.002$ nats) lies near the noise floor.
+
+\begin{table}[t]
+  \centering
+  \scriptsize
+  \setlength{\tabcolsep}{4pt}
+  \caption{3B validation CE progression (\texttt{bs=20}, seed 1337 unless noted with seed count $n$). $\Delta$ is vs.\ \texttt{C0} paired on matching seeds ($n=1$ vs.\ \texttt{C0}-s1337).}
+  \label{tab:ablations}
+  \begin{tabular}{@{}l r c r r@{}}
+    \toprule
+    Configuration & Params & $n$ & Final CE & $\Delta$ vs.\ \texttt{C0} \\
+    \midrule
+    \texttt{C0} (control) & 146.50M & 3 & 3.00671 & --- \\
+    \texttt{CD-LRk3} (\texttt{C0} + LR $\times 3$) & 146.50M & 2 & 2.98759 & $-$0.01987 \\
+    \texttt{A2H} ($d_{\text{ff}}$ 3584, PLE 64) & 158.29M & 1 & 2.98808 & $-$0.02117 \\
+    \texttt{A2W} ($d_{\text{ff}}$ 4096, PLE 32) & 150.11M & 1 & 2.97992 & $-$0.02933 \\
+    \texttt{A2W+LRk3} & 150.11M & 1 & 2.96570 & $-$0.04355 \\
+    \texttt{A2M32-noVRX0} ($D$=768, $k$=3.5) & 160.43M & 1 & 2.94749 & $-$0.06176 \\
+    \texttt{A2M32+VR+X0} ($k$=3.5) & 160.43M & 1 & 2.91995 & $-$0.08930 \\
+    \texttt{A2M32-v2} (30\% lin, full CE, $k$=4) & 160.43M & 1 & 2.91823 & $-$0.09102 \\
+    \textbf{\texttt{Final}} (\texttt{v2}, 40\% lin, full CE, $k$=4) & \textbf{160.43M} & \textbf{3} & \textbf{2.90980} & \textbf{$-$0.09691} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Downstream zero-shot benchmarks.}
+Table~\ref{tab:benchmarks} reports full-set \texttt{lm\_eval} scores (3-seed mean $\pm$ std) for raw \texttt{acc} and normalized \texttt{acc\_norm}. \texttt{Final} gains $+2.05 \pm 0.25$ pp on protocol-primary \texttt{Mean4*}, led by HellaSwag \texttt{acc\_norm} and ARC-Easy \texttt{acc}, showing that validation CE gains transfer to downstream tasks, while PIQA and ARC-Challenge remain noisier at 160M scale.
+
+\begin{table}[t]
+  \centering
+  \scriptsize
+  \setlength{\tabcolsep}{3.5pt}
+  \caption{Zero-shot \texttt{lm\_eval} (\%, full sets, 3-seed mean $\pm$ std). Asterisks ($^*$) mark protocol-primary task metrics.}
+  \label{tab:benchmarks}
+  \begin{tabular}{@{}l l r r r@{}}
+    \toprule
+    Task & Metric & \texttt{C0} & \texttt{Final} & $\Delta$ (pp) \\
+    \midrule
+    HellaSwag & \texttt{acc\_norm}$^*$ & 33.12$\pm$0.11 & 35.66$\pm$0.06 & +2.54$\pm$0.05 \\
+              & \texttt{acc} (raw) & 29.77$\pm$0.18 & 31.22$\pm$0.08 & +1.45$\pm$0.22 \\
+    PIQA      & \texttt{acc}$^*$ & 63.84$\pm$0.44 & 65.07$\pm$0.60 & +1.23$\pm$0.92 \\
+              & \texttt{acc\_norm} & 63.64$\pm$0.41 & 64.11$\pm$0.86 & +0.47$\pm$1.17 \\
+    ARC-Easy  & \texttt{acc}$^*$ & 53.61$\pm$0.40 & 56.37$\pm$0.50 & +2.76$\pm$0.28 \\
+              & \texttt{acc\_norm} & 46.68$\pm$0.65 & 48.79$\pm$1.06 & +2.12$\pm$1.45 \\
+    ARC-Chall.& \texttt{acc\_norm}$^*$ & 25.14$\pm$0.36 & 26.79$\pm$1.29 & +1.65$\pm$0.97 \\
+              & \texttt{acc} (raw) & 23.18$\pm$0.27 & 23.18$\pm$0.69 & +0.00$\pm$0.97 \\
+    \midrule
+    \textbf{Mean4*} & \textbf{protocol}$^*$ & \textbf{43.93$\pm$0.16} & \textbf{45.97$\pm$0.35} & \textbf{+2.05$\pm$0.25} \\
+    Mean4 & \texttt{acc} (raw) & 42.60$\pm$0.08 & 43.96$\pm$0.17 & +1.36$\pm$0.22 \\
+    Mean4 & \texttt{acc\_norm} & 42.14$\pm$0.28 & 43.84$\pm$0.32 & +1.69$\pm$0.07 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Selection rationale and limitations.}
+We selected \texttt{Final} despite $+38$--$40\%$ GPU time ($5.89$--$5.90\text{ h}$ vs.\ $4.21$--$4.29\text{ h}$ on \texttt{A100-40GB}), higher VRAM ($25.41$ vs.\ $19.25\text{ GiB}$), and $+9.51\%$ parameters because Track~A fixes tokens, not FLOPs, and its 3-seed CE gain far exceeds host/seed noise ($\approx 0.002$--$0.004$ nats; campaign total $\approx 118.6\text{ GPU-h} + 16.92\text{ CPU-h}$). Limitations: (1) \texttt{val\_l2.bin} served as a repeated dev set; (2) \texttt{CD-LRk3} (2 seeds) and intermediate 3B ablations (1 seed) lack a third seed, and \texttt{v1$\to$v2} sits near noise; (3) tuning was partly matched (architecture vs.\ LR-only on \texttt{C0}); (4) $k=4$ on \texttt{Final} was not bracketed vs.\ $k=3$ at 3B; (5) \texttt{A100} timings do not transfer to an RTX~3090.

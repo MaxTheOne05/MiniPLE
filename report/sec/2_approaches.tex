@@ -1,0 +1,21 @@
+\section{Evaluated Approaches}
+\label{sec:approaches}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{ce_vs_tokens.pdf}
+  \caption{Full-vocabulary validation CE (\texttt{val\_l2.bin}, \texttt{bs=20}) vs.\ consumed tokens across seeds 1337--1339 for \texttt{C0}, \texttt{CD-LRk3} (seeds 1337--1338), and \texttt{Final}. The dashed line marks the historical reference ($3.0081612$); \texttt{Final} crosses it at 2.580B tokens (step 15,750) in 3/3 seeds.}
+  \label{fig:ce_vs_tokens}
+\end{figure*}
+
+\paragraph{Control and protocol.}
+\texttt{C0} is an 18-layer decoder-only MiniPLE (146.50M total = trainable = active: 87.74M Muon, 58.76M AdamW; $d_{\text{model}}=640$, 8Q/2KV GQA, $d_{\text{ff}}=3072$, $\text{PLE}=64$, tied 32,768 vocab). It trains in BF16 with Muon ($8\times 10^{-4}$, $\text{wd}=0.1$), AdamW ($6\times 10^{-4}$, $\text{wd}=0$), 62 warmup steps, a 30\% linear cooldown and 50/25/25 L2/L3 mix at step 12,817 (70\%), and progressive sampled softmax until cooldown. Runs fix the corpus, tokenizer, batch ($20\times 2048\times 4$), and Modal \texttt{A100-SXM4-40GB} GPUs (occasional \texttt{80GB}).
+
+\paragraph{LR scaling and why pilots mislead.}
+\texttt{C0}'s baseline LR proved conservative. A 200M-token pilot sweep ($k\in\{0.5..3\}$) selected $k^*=3$, and at 3B \texttt{CD-LRk3} cut CE by $-0.020$ nats over two seeds at zero parameter or compute cost. Holding $\text{lr}\cdot\text{wd}$ fixed on a 200M-token pilot retained 98.6\% of the gain, showing that the larger step size itself---not stronger weight decay~\cite{wang2025weight}---drove the improvement. Yet extending \texttt{C0} to $k\in\{3.5,4,5\}$ picked $k^*=4$ on 200M-token pilots but regressed slightly vs.\ \texttt{CD-LRk3} at 3B ($+0.004$ nats, inconclusive). Because optimal LR shrinks with token horizon~\cite{bjorck2025scaling}, short pilots can overshoot; we thus required 3B confirmation for every promotion.
+
+\paragraph{PLE/FFN re-balancing and width vs.\ depth.}
+Because PLE tables are mostly idle per step, we shifted capacity into dense MLPs: \texttt{A2H} ($d_{\text{ff}}=3584$, $\text{PLE}=64$) improved 3B CE by $-0.021$ nats over \texttt{C0}, while \texttt{A2W} ($d_{\text{ff}}=4096$, $\text{PLE}=32$) reached $-0.029$ nats with fewer parameters (Table~\ref{tab:ablations}), and adding $k=3$ (\texttt{A2W+LRk3}) reached $-0.044$ nats. Shrinking PLE further to 16 was flat on pilot, and decoupling optimizer LRs (Muon $\times 4$, AdamW $\times 2$) hurt. Widening the residual stream to $d_{\text{model}}=768$ (12Q/3KV, $d_{\text{ff}}=3200$, $\text{PLE}=32$, \texttt{A2M32}) beat a 23-layer deep variant on pilot because a wider backbone absorbs capacity at 3B without optimization drag, reaching $-0.062$ nats vs.\ \texttt{C0} at $k=3.5$.
+
+\paragraph{Residuals and extended linear cooldown.}
+Widening the network and raising LR induces gradient-norm instability and representation drift across depth. Adding value residuals (VR)~\cite{zhou2024resformer} and $x_0$ residuals~\cite{jordan2024modded} stabilized gradient norms (driven entirely by VR on pilot) and cut 3B CE by $-0.028$ nats vs.\ \texttt{A2M32-noVRX0}. Extending to \texttt{A2M32-v2} (per-KV-head VR, U-Net skips $\text{L13..17}\leftarrow\text{L4..0}$~\cite{jordan2024modded}, branch scales~\cite{touvron2021layerscale}) with full softmax, 40\% linear cooldown~\cite{hagele2024scaling,hu2024minicpm} (step 10,986; data switch kept at 12,817), and $k=4$ won our schedule sweep. Under WSD, decaying linearly to zero averages out late gradient noise~\cite{bergsma2025straight}: starting decay at 40\% gave the model longer to settle without cutting short high-LR exploration, whereas a 0.1 floor ($+0.004$ nats) left noise unaveraged and $1-\sqrt{\cdot}$, cosine, \texttt{pow-1.5}, and \texttt{linear-tail-sqrt} either stalled or regressed.
