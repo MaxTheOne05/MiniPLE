@@ -84,6 +84,7 @@ def count_shard_tokens(
         per_file[path.name] = n_tokens
         if n_tokens == 0:
             continue
+        # Read the shard in chunks through a memory map to keep RAM bounded.
         mm = np.memmap(path, dtype=np.uint16, mode="r", shape=(n_tokens,))
         for start in range(0, n_tokens, chunk_tokens):
             chunk = mm[start : start + chunk_tokens]
@@ -107,6 +108,8 @@ def compute_frequency_stats(
     total_tokens = int(counts.sum())
     sorted_counts = np.sort(counts).astype(np.float64)
 
+    # Gini coefficient of token usage: 0 = every token equally frequent,
+    # close to 1 = a few tokens dominate the corpus.
     if total_tokens > 0:
         idx = np.arange(1, vocab_size + 1, dtype=np.float64)
         gini = float((2.0 * np.sum(idx * sorted_counts) / (vocab_size * total_tokens)) - (vocab_size + 1.0) / vocab_size)
@@ -116,6 +119,7 @@ def compute_frequency_stats(
     def _share(num_tokens: float) -> float:
         return float(num_tokens / total_tokens) if total_tokens > 0 else 0.0
 
+    # Vocabulary rows (tokens) seen fewer than n times in the whole corpus.
     rarity = {}
     for n in thresholds:
         below = int(np.sum(counts < n))
@@ -125,6 +129,7 @@ def compute_frequency_stats(
             "vocab_fraction_below": float(below / vocab_size),
         }
 
+    # Share of corpus tokens covered by the rarest / most frequent vocabulary rows.
     tail_mass = {
         "bottom_10pct_vocab_token_share": _share(float(sorted_counts[: max(1, vocab_size // 10)].sum())),
         "bottom_25pct_vocab_token_share": _share(float(sorted_counts[: max(1, vocab_size // 4)].sum())),

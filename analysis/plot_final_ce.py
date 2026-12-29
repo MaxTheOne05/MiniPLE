@@ -26,6 +26,7 @@ INK, INK2, GRID = "#1f1f1f", "#6b6b6b", "#e6e6e6"
 
 
 def validation(run_id):
+    # Sorted (step, validation CE) pairs from the run's metrics log.
     pts = {}
     for line in (ROOT / "experiments/runs" / run_id / "metrics.jsonl").open():
         e = json.loads(line)
