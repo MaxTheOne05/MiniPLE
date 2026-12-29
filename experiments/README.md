@@ -61,10 +61,8 @@ experiments/
 ├── PLAN.md                            # Piano operativo & regole pre-registrate proposal-v2 (§3)
 ├── PROPOSAL_EXP1.md                   # Copia congelata di proposal-v1
 ├── PROPOSAL_EXP2.md                   # Bozza storica A2-Width (accantonata il 28/11, riaperta in EXP04 come esplorativa)
-├── LR_STUDY_REVIEW.md                 # Review tecnica pre-lancio LR-2 (29/11)
 ├── MODAL_WORKFLOW.md                  # Comandi e workflow Modal (`scripts/modal_miniple.py`)
-├── DRIVE_AND_MODAL_MIGRATION.md       # Guida migrazione corpus 3B (Google Drive ↔ Modal Volume)
-└── archive/                           # Documenti storici superati (sola lettura)
+└── DRIVE_AND_MODAL_MIGRATION.md       # Guida migrazione corpus 3B (Google Drive ↔ Modal Volume)
 ```
 
 **Report estesi in `docs/experiments/`:**

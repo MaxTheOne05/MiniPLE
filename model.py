@@ -26,6 +26,8 @@ except Exception:
 
 def default_attention_pattern(n_layers: int) -> str:
     """Return the default G/L attention layout for `n_layers`."""
+    # G = global (full causal) layer, L = local (sliding-window) layer.
+    # Always starts with GG and ends with G; 18 layers give the course layout.
     if n_layers == 18:
         return "GGLLLGLLLGLLLGLLLG"
     if n_layers < 2:
@@ -58,6 +60,11 @@ class MiniPLEConfig:
     ple_dim: int = 64
 
     # Zero/tiny-param residual & value-mixing extensions (opt-in, default False).
+    # All False reproduces the original MiniPLE (C0); the final model enables all.
+    # value_residual: mix layer-0 values into every later attention layer.
+    # x0_residual: re-inject the scaled input embedding at each block.
+    # unet_skip: add early-layer states to the last quarter of the layers.
+    # branch_scale: one learnable scalar per attn/MLP/PLE branch.
     value_residual: bool = False
     value_residual_per_head: bool = False
     x0_residual: bool = False
@@ -66,6 +73,7 @@ class MiniPLEConfig:
 
     @property
     def unet_skip_start(self) -> int:
+        # First layer that receives a U-Net skip (13 of 18).
         return (self.n_layers * 3) // 4
 
     dropout: float = 0.0
@@ -134,6 +142,7 @@ class MiniPLEConfig:
             raise ValueError("loss_backend must be one of: auto, torch, liger, chunked")
 
 
+# Track A allows +-10% parameters around the unchanged course model (C0).
 C0_NUM_PARAMETERS = 146_496_016
 TRACK_A_MIN_PARAMETERS = 131_846_415
 TRACK_A_MAX_PARAMETERS = 161_145_617

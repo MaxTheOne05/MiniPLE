@@ -37,7 +37,7 @@ La ricetta di riferimento da 3B usa esattamente gli stessi peak LR della run da 
 - **Soglia di attivazione `LR-3` (`PLAN.md` §3.4):** `CE(CD-LRk3-s1337) ≤ CE(C0) − 0.0025 = 3.0067464611`.
 
 ## 3. Dati Grezzi
-- Regole pre-registrate: [`../PLAN.md`](../PLAN.md) (§3.2–3.6) e review pre-lancio: [`../LR_STUDY_REVIEW.md`](../LR_STUDY_REVIEW.md)
+- Regole pre-registrate: [`../PLAN.md`](../PLAN.md) (§3.2–3.6)
 - Pilot `mini_200m`: [`../runs/PILOT-LR-k0.5-s1337/`](../runs/PILOT-LR-k0.5-s1337/) … [`../runs/PILOT-LR-k3-s1337/`](../runs/PILOT-LR-k3-s1337/)
 - Run completa 3B: [`../runs/CD-LRk3-s1337/`](../runs/CD-LRk3-s1337/)
 - Report completo: [`../../docs/experiments/EXP02_HYBRID_PLE_LRK3_REPORT.md`](../../docs/experiments/EXP02_HYBRID_PLE_LRK3_REPORT.md)
