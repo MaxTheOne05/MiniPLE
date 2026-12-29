@@ -351,9 +351,10 @@ def wsd_lr(
     # First decay step is close to base_lr; final step reaches the floor.
     if decay_steps == 1:
         return base_lr * decay_floor
-    frac = min(1.0, decay_index / (decay_steps - 1))
+    frac = min(1.0, decay_index / (decay_steps - 1))  # cooldown progress in [0, 1]
     if decay_shape == "linear" and decay_floor == 0.0:
         return base_lr * (1.0 - frac)  # v1.0.2 reference, unchanged arithmetic
+    # Cooldown multiplier, from 1 at the start to 0 at the end.
     if decay_shape == "linear":
         shape = 1.0 - frac
     elif decay_shape == "1-sqrt":
@@ -363,12 +364,14 @@ def wsd_lr(
     elif decay_shape == "pow-1.5":
         shape = (1.0 - frac) ** 1.5
     elif decay_shape == "linear-tail-sqrt":
+        # Linear for the first 75%, then a 1-sqrt tail down to 0.
         if frac <= 0.75:
             shape = 1.0 - frac
         else:
             shape = 0.25 * (1.0 - math.sqrt((frac - 0.75) / 0.25))
     else:
         shape = (1.0 - frac) ** 2.0
+    # Rescale so the LR ends at decay_floor * base_lr instead of 0.
     return base_lr * (decay_floor + (1.0 - decay_floor) * shape)
 
 
@@ -378,6 +381,7 @@ def update_cpu_ema(
     decay: float,
 ) -> None:
     """Update CPU FP32 EMA shadow weights in place from `state_dict`."""
+    # shadow = decay * shadow + (1 - decay) * weights, kept on CPU to save VRAM.
     for key, val in state_dict.items():
         src = val.detach().to(device="cpu", dtype=torch.float32)
         shadow[key].mul_(decay).add_(src, alpha=1.0 - decay)
