@@ -172,6 +172,7 @@ def parse_args():
     p.add_argument("--n-heads", type=int, default=8)
     p.add_argument("--n-kv-heads", type=int, default=2)
     p.add_argument("--n-layers", type=int, default=18)
+    # Architecture options; the defaults reproduce the course model (C0).
     p.add_argument("--attention-pattern", default="",
                    help="Layer layout of L/G; empty uses default_attention_pattern(n_layers)")
     p.add_argument("--value-residual", action="store_true",
@@ -692,7 +693,7 @@ def main():
     cfg.ce_chunk_size = args.ce_chunk_size
     raw_model = MiniPLE(cfg).to(device)
     n_params = raw_model.num_parameters()
-    check_track_a_parameter_band(n_params)
+    check_track_a_parameter_band(n_params)  # stop early if outside the Track A band
     print(f"device: {device}; autocast dtype: {dtype}")
     print(
         f"trainable parameters: {n_params:,} ({n_params/1e6:.3f}M) | "
@@ -795,6 +796,8 @@ def main():
             f"Warmup ({warmup_steps:,} steps / {warmup_scheduled_tokens:,} tokens) must finish before "
             f"the stable stage ends ({stage1_steps:,} steps). Reduce --warmup-tokens."
         )
+    # Cooldown start is independent of the data schedule: an earlier start
+    # (e.g. 40% instead of 30% of training) leaves the data mixture unchanged.
     lr_decay_start_step = stage1_steps if args.lr_decay_start_step < 0 else args.lr_decay_start_step
     if not warmup_steps <= lr_decay_start_step < total_steps:
         raise ValueError(
@@ -1055,6 +1058,7 @@ def main():
         scaler.update()
         optimizer.zero_grad(set_to_none=True)
 
+        # Optional EMA of the weights (tested in pilots, off in the final model).
         if args.ema_decay > 0.0 and step >= ema_start_step:
             if ema_shadow is None:
                 ema_shadow = {
