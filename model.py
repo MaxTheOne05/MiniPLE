@@ -207,6 +207,8 @@ class GQAAttention(nn.Module):
             if is_local or not cfg.global_nope else None
         )
         self.sink_logits = nn.Parameter(torch.zeros(cfg.n_heads))
+        # Value residual: learnable mixing logit, one per KV head or shared.
+        # Layer 0 has none, since it produces the values the others reuse.
         self.v_res_logit = (
             nn.Parameter(
                 torch.zeros(cfg.n_kv_heads if cfg.value_residual_per_head else 1)
@@ -248,6 +250,8 @@ class GQAAttention(nn.Module):
         k = k.view(b, t, self.cfg.n_kv_heads, self.cfg.head_dim)
         v_raw = v.view(b, t, self.cfg.n_kv_heads, self.cfg.head_dim)
 
+        # Value residual: layer 0 passes its values on; later layers use
+        # v = (1 - a) * v + a * v0, with a = sigmoid(logit), 0.5 at init.
         if self.cfg.value_residual:
             if self.layer_idx == 0:
                 v0_out = v_raw
@@ -273,6 +277,7 @@ class GQAAttention(nn.Module):
                 rotary_sin=self.rope.sin if self.rope is not None else None,
             )
             proj = self.out_proj(out.reshape(b, t, self.q_width))
+            # With value residual, also return v0 so the next layers can reuse it.
             return (proj, v0_out) if self.cfg.value_residual else proj
 
         if self.rope is not None:
