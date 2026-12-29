@@ -350,6 +350,7 @@ class MiniPLEBlock(nn.Module):
         self.attn = GQAAttention(cfg, is_local=is_local, layer_idx=layer_idx)
         self.mlp = ReLU2MLP(cfg)
         self.ple = PLEInjection(cfg)
+        # x0 residual: block input becomes resid_lambda * x + x0_lambda * x0.
         if cfg.x0_residual:
             self.resid_lambda = nn.Parameter(torch.ones(1))
             self.x0_lambda = nn.Parameter(
@@ -358,7 +359,9 @@ class MiniPLEBlock(nn.Module):
         else:
             self.resid_lambda = None
             self.x0_lambda = None
+        # U-Net skip weight starts at 0, so the skip is off at initialization.
         self.u_lambda = nn.Parameter(torch.zeros(1)) if self.unet_skip else None
+        # Branch scales start at 1 (identical to no scaling) and are learned.
         if cfg.branch_scale:
             self.attn_lambda = nn.Parameter(torch.ones(1))
             self.mlp_lambda = nn.Parameter(torch.ones(1))
@@ -379,6 +382,7 @@ class MiniPLEBlock(nn.Module):
         v0: Optional[torch.Tensor] = None,
         u_skip: Optional[torch.Tensor] = None,
     ):
+        # Optional extra inputs: initial embedding (x0) and U-Net skip.
         if self.x0_residual:
             if x0 is None:
                 raise RuntimeError("x0_residual requires x0")
@@ -497,8 +501,9 @@ class MiniPLE(nn.Module):
 
         token_emb = self._cast_embedding_activation(self.token_embedding(input_ids))
         x = token_emb * math.sqrt(self.cfg.d_model)
-        x0 = x if self.cfg.x0_residual else None
-        v0 = None
+        x0 = x if self.cfg.x0_residual else None  # kept for the x0 residual
+        v0 = None  # layer-0 values, filled after the first block
+        # U-Net (18 layers): outputs of layers 0..4 are added to layers 17..13.
         unet_skip_start = self.cfg.unet_skip_start
         unet_save_limit = self.cfg.n_layers - unet_skip_start
         unet_states: list[torch.Tensor] = []
